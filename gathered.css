@@ -2223,7 +2223,8 @@ h2 em {
   font-size: clamp(2rem, 6vw, 2.75rem);
 }
 
-/* "Monthly Gathering" and "Experiences" keep their italic accent */
+/* "Monthly Gathering" and "Experiences": the whole heading in
+   brass italic (the only headings with an accent) */
 .gather-part__title em {
   font-style: italic;
   font-weight: 400;
@@ -2234,6 +2235,14 @@ h2 em {
   max-width: 30rem;
   margin: 1rem 0 1.75rem;
   color: var(--on-dark-soft);
+}
+
+/* "New Experiences are announced about two months ahead."
+   until the first Experience is in data.js */
+.gather-part__none {
+  margin: 0;
+  max-width: 30rem;
+  font-size: 1.1875rem;
 }
 
 .gather-part__label {
@@ -2962,12 +2971,6 @@ h2 em {
 
 /* ---------- a. PLANS ----------
    Phones: one under the other. 760px and up: three in a row. */
-.plans__intro {
-  max-width: 36rem;
-  margin: 1.5rem 0 0;
-  font-size: 1.1875rem;
-}
-
 .plans {
   display: grid;
   gap: 1rem;
@@ -2997,7 +3000,7 @@ h2 em {
 /* Prices are in DM Sans, where the comma is easy to see */
 /* The price per month, large */
 .plan__amount {
-  margin: 1.25rem 0 0;
+  margin: 1.25rem 0 1.5rem; /* room above the button when there's no total */
   font-size: clamp(1.75rem, 5vw, 2.25rem);
   font-weight: 500;
   line-height: 1.1;
@@ -3005,11 +3008,11 @@ h2 em {
 
 /* The total, underneath */
 .plan__total {
-  margin: 0.5rem 0 1.5rem;
+  margin: -1rem 0 1.5rem; /* tucks up under the price */
   color: var(--brown-soft);
 }
 
-/* "By paying for any of these plans..." under the intro */
+/* "By joining, you confirm you're 18 or older..." under the title */
 .pay-note {
   max-width: 36rem;
   margin: 0.75rem 0 0;
@@ -3185,6 +3188,11 @@ h2 em {
 .join-steps p {
   margin: 0.6rem 0 0;
   color: var(--on-dark-soft);
+}
+
+/* The "Apply to join" button under step 1 */
+.join-steps__button {
+  margin-top: 1rem;
 }
 
 /* ---------- e. MAKE YOUR GATHERED CARD ----------

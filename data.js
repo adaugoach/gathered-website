@@ -42,7 +42,11 @@ const SITE = {
 
     suggestionForm: "https://tally.so/r/4aL9Mk", // also embedded on Get involved
 
-    // Paystack payment links: the "Pay" buttons (Membership)
+    // The application form: every "Apply to join" button (Membership)
+    applyForm: "https://tally.so/r/NqLMYW",
+
+    // Paystack payment links. Not on the site any more: people get
+    // their payment link after sending the application form.
     paystackMonthly: "https://paystack.shop/pay/gathered-monthly",
     paystackTwoMonths: "https://paystack.shop/pay/gathered-2months",
     paystackAnnual: "https://paystack.shop/pay/gathered-annual",
@@ -98,8 +102,9 @@ const SITE = {
         ticketLink: null,
       },
 
-    PLACEHOLDER: while this list is empty, the Events page shows one
-    "The next Experience: name, date and venue to come" card.
+    While this list is empty, the Events page shows "New Experiences
+    are announced about two months ahead." and no Experience on the
+    calendar.
     Past Experiences drop off by themselves after their date.
   */
   experiences: [],
@@ -110,14 +115,14 @@ const SITE = {
       name      the plan's name
       perMonth  the price per month, shown large
       total     the total price, shown underneath
-      payLink   which Paystack link (in links, above) its "Pay"
-                button opens
+      total     leave it out ("") when it would repeat perMonth
+      Every plan's "Apply to join" button opens applyForm (in links).
     Write prices with commas: "₦10,000".
   */
   plans: [
-    { name: "Monthly", perMonth: "₦10,000 / month", total: "₦10,000 a month", payLink: "paystackMonthly" },
-    { name: "Two months", perMonth: "₦9,000 / month", total: "₦18,000 for two months", payLink: "paystackTwoMonths" },
-    { name: "Annual", perMonth: "₦8,333 / month", total: "₦100,000 a year", payLink: "paystackAnnual" },
+    { name: "Monthly", perMonth: "₦10,000 / month", total: "" },
+    { name: "Two months", perMonth: "₦9,000 / month", total: "₦18,000 for two months" },
+    { name: "Annual", perMonth: "₦8,333 / month", total: "₦100,000 a year" },
   ],
 
   /*
@@ -134,8 +139,7 @@ const SITE = {
     },
     {
       question: "How do I join?",
-      answer: "Choose your plan, tap Pay and pay securely on Paystack. Then check your email for your welcome message with the WhatsApp channel and members' group links.",
-      draft: true, // rewritten for the new way of joining
+      answer: "Fill in a short form telling us a little about you. When you submit the form, you'll get the payment link for the plan you chose. Straight after paying, you'll see your welcome message with the links to our WhatsApp channel and members' group.",
     },
     {
       question: "Do I need to come with a friend?",

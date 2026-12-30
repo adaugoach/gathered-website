@@ -123,7 +123,7 @@
           <div class="gather-parts js-only">
             <article class="gather-part gather-part--monthly" aria-labelledby="monthly-title">
               <p class="gather-part__when">First Saturday of every month</p>
-              <h3 id="monthly-title" class="gather-part__title">Monthly <em>Gathering</em></h3>
+              <h3 id="monthly-title" class="gather-part__title"><em>Monthly Gathering</em></h3>
               <p class="gather-part__text">
                 A relaxed meetup with small chops, drinks and a few light
                 activities to get people talking.
@@ -140,8 +140,12 @@
                 we announce each one about two months ahead so you can plan
                 for it.
               </p>
-              <p class="gather-part__label">The next Experience</p>
-              <div class="event-cards" id="experience-cards"></div>
+              <!-- Until an Experience is in data.js, gathered.js shows
+                   the line below instead of cards -->
+              <p class="gather-part__label" id="experience-label" hidden>The next Experience</p>
+              <div class="event-cards" id="experience-cards">
+                <p class="gather-part__none">New Experiences are announced about two months ahead.</p>
+              </div>
             </article>
           </div>
 
@@ -181,7 +185,7 @@
 
               <ul class="calendar__key">
                 <li><span class="calendar__swatch calendar__swatch--monthly" aria-hidden="true"></span> Monthly Gathering</li>
-                <li><span class="calendar__swatch calendar__swatch--experience" aria-hidden="true"></span> Experience</li>
+                <li id="calendar-key-experience" hidden><span class="calendar__swatch calendar__swatch--experience" aria-hidden="true"></span> Experience</li>
               </ul>
             </div>
 

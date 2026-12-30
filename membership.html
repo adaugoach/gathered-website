@@ -112,8 +112,8 @@
            Wording and prices from "Membership" in the copy.
            The three plan cards are filled in by gathered.js
            (section 13) from plans in data.js: change a price
-           there. Each card has a "Pay" button that opens its
-           Paystack link (also in data.js).
+           there. Each card has an "Apply to join" button that
+           opens the application form (applyForm in data.js).
            Every "Become a member" button on the site comes here
            (membership.html#plans).
       ====================================================== -->
@@ -124,13 +124,9 @@
       >
         <div class="container">
           <h2 id="plans-title" class="section-title">Membership plans</h2>
-          <p class="plans__intro">
-            Members get every Monthly Gathering included, plus a discount
-            and early access to Experiences.
-          </p>
           <p class="pay-note">
-            By paying for any of these plans, you confirm you're 18 or
-            older and agree to our <a href="about.html#house-rules">house rules</a>.
+            By joining, you confirm you're 18 or older and agree to our
+            <a href="about.html#house-rules">house rules</a>.
           </p>
 
           <!-- gathered.js puts the plan cards in here -->
@@ -144,8 +140,8 @@
               The first 20 people to join pay ₦8,000 a month for their
               first two months.
             </p>
-            <a class="button button--solid" data-link="paystackFounding" target="_blank" rel="noopener">
-              Pay
+            <a class="button button--solid" data-link="applyForm" target="_blank" rel="noopener">
+              Apply to join
             </a>
           </div>
 
@@ -181,9 +177,9 @@
 
       <!-- =====================================================
            HOW TO JOIN  (olive)
-           The steps from the copy, without the old "Get your
-           link" step: members now pay right here on the website.
-           The button goes back up to the plans.
+           Apply with the form, then pay with the link the form
+           gives you. The button at the bottom goes back up to
+           the plans.
       ====================================================== -->
       <section
         class="section section--olive"
@@ -191,20 +187,21 @@
         aria-labelledby="how-to-join-title"
       >
         <div class="container">
-          <h2 id="how-to-join-title" class="section-title">How to <em>join</em></h2>
+          <h2 id="how-to-join-title" class="section-title">How to join</h2>
 
           <ol class="join-steps">
             <li>
               <h3 class="join-steps__title">Apply</h3>
-              <p>Fill in a short form telling us a little about you and why you want to join.</p>
+              <p>Fill in a short form telling us a little about you.</p>
+              <a class="button button--solid join-steps__button" data-link="applyForm" target="_blank" rel="noopener">Apply to join</a>
             </li>
             <li>
               <h3 class="join-steps__title">Pay</h3>
-              <p><span class="draft">Choose your plan above and tap Pay.</span> Payments go through Paystack, so you can pay by card or bank transfer and your money is handled securely.</p>
+              <p>When you submit the form, you'll get the payment link for the plan you chose. Payments go through Paystack, so your money is handled securely.</p>
             </li>
             <li>
               <h3 class="join-steps__title">Welcome in</h3>
-              <p>Once you've paid, you'll get a welcome email with links to our WhatsApp channel and the members' group chat, plus the details of the next Monthly Gathering.</p>
+              <p>Straight after paying, you'll see your welcome message with the links to our WhatsApp channel and members' group.</p>
             </li>
           </ol>
 
