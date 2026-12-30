@@ -677,6 +677,7 @@ h2 em {
    - .visually-hidden  read by screen readers, not shown
    - .js-only          only shown when JavaScript runs
    - .text-link        an underlined link with an arrow
+   - .awning, .menu-card  stripes with a cream card on top
    - .ticker           the band of text that flows slowly
 ========================================================= */
 .visually-hidden {
@@ -724,6 +725,51 @@ h2 em {
 
 .text-link:hover {
   color: var(--oxblood);
+}
+
+/* STRIPES AND A CREAM CARD (like inspiration 14)
+   Vertical awning stripes with a cream card on top: soft
+   shadow, no border. Only on Home ("How it works" and "Become
+   a member") and Get involved ("Volunteer with us").
+   class="section awning awning--sky" (or --oxblood, --olive),
+   and the card inside is class="menu-card". */
+.awning {
+  --stripe: clamp(1.5rem, 3.6vw, 2.75rem); /* the width of one stripe */
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--stripe-colour) 0 var(--stripe),
+    var(--cream) var(--stripe) calc(var(--stripe) * 2)
+  );
+  background-color: var(--cream);
+  color: var(--brown);
+  overflow-x: clip; /* nothing tilted pokes past the screen edge */
+}
+
+.awning--sky {
+  --stripe-colour: var(--sky);
+}
+
+.awning--oxblood {
+  --stripe-colour: var(--oxblood);
+}
+
+.awning--olive {
+  --stripe-colour: var(--olive);
+}
+
+.menu-card {
+  position: relative;
+  width: min(100%, 40rem);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 7vw, 4rem) clamp(1.5rem, 6vw, 4rem);
+  background-color: var(--cream);
+  background-image: var(--linen);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(35, 24, 21, 0.22);
+}
+
+.menu-card__title {
+  font-size: clamp(2rem, 6vw, 3rem);
 }
 
 /* TICKER BAND: light blue, with the words flowing slowly to
@@ -1409,45 +1455,9 @@ h2 em {
   text-align: center;
 }
 
-/* ---------- c. HOW IT WORKS: AWNING STRIPES AND A MENU CARD ----------
-   Like inspiration 14. Only this section and "Become a member"
-   (12f) have stripes. The card is cream with a soft shadow and
-   no border. The menu card styles are shared by both. */
-.awning {
-  --stripe: clamp(1.5rem, 3.6vw, 2.75rem); /* the width of one stripe */
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--stripe-colour) 0 var(--stripe),
-    var(--cream) var(--stripe) calc(var(--stripe) * 2)
-  );
-  background-color: var(--cream);
-  color: var(--brown);
-  overflow-x: clip; /* nothing tilted pokes past the screen edge */
-}
-
-.awning--sky {
-  --stripe-colour: var(--sky);
-}
-
-.awning--oxblood {
-  --stripe-colour: var(--oxblood);
-}
-
-.menu-card {
-  position: relative;
-  width: min(100%, 40rem);
-  margin-inline: auto;
-  padding: clamp(2.5rem, 7vw, 4rem) clamp(1.5rem, 6vw, 4rem);
-  background-color: var(--cream);
-  background-image: var(--linen);
-  text-align: center;
-  box-shadow: 0 24px 60px rgba(35, 24, 21, 0.22);
-}
-
-.menu-card__title {
-  font-size: clamp(2rem, 6vw, 3rem);
-}
-
+/* ---------- c. HOW IT WORKS: A MENU CARD ON STRIPES ----------
+   Like inspiration 14. The stripes and the card are in 11; here
+   are the menu list and the photo-booth strip. */
 .menu-card__list {
   margin: 2.25rem 0 2.5rem;
   padding: 0;
@@ -1482,8 +1492,8 @@ h2 em {
 }
 
 /* The photo-booth strip: three photos on a white strip, slightly
-   tilted, tucked at the card's top right on phones and at its
-   bottom left on wider screens (like the reference). */
+   tilted: sideways along the card's top edge on phones, and
+   upright at its bottom left on wider screens (like the reference). */
 .photo-booth {
   position: absolute;
   top: -2.5rem;
@@ -1517,13 +1527,25 @@ h2 em {
   color: var(--brown);
 }
 
-/* Phones: room at the top of the card for the strip */
+/* Phones: the strip lies sideways along the top of the card,
+   with room under it for the words */
 @media (max-width: 759px) {
-  .menu-card {
-    padding-top: 4.5rem;
+  .photo-booth {
+    top: -2.75rem;
+    right: 0.75rem;
+    width: 11.5rem;
+    rotate: 4deg;
   }
 
-  .awning {
+  .photo-booth__frames {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .intro .menu-card {
+    padding-top: 4.25rem;
+  }
+
+  .intro.awning {
     padding-top: calc(var(--section-space) + 1rem);
   }
 }
@@ -1533,7 +1555,8 @@ h2 em {
     top: auto;
     right: auto;
     bottom: -2.5rem;
-    left: -4rem;
+    /* 4rem past the card, but never past the screen edge */
+    left: max(-4rem, calc((100% - 100vw) / 2 + 1rem));
     width: 7.5rem;
     padding: 0.45rem 0.45rem 0;
     rotate: -7deg;
@@ -3419,6 +3442,16 @@ h2 em {
 /* Every third tag in light blue, for a little colour */
 .teams li:nth-child(3n + 1) {
   background-color: var(--sky);
+}
+
+/* The volunteer card: text and tags centred, like the Home cards */
+.volunteer-card .involved__text {
+  margin: 1.25rem auto 1.75rem;
+}
+
+.volunteer-card .teams {
+  justify-content: center;
+  margin-bottom: 2.25rem;
 }
 
 /* ---------- c. THE PARTNER EMAIL ---------- */
