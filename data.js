@@ -40,4 +40,34 @@ const SITE = {
     paystackTwoMonths: null,
     paystackAnnual: null,
   },
+
+  /*
+    WELCOME DOOR (Home)
+    The playful line shown when someone taps "Maybe later".
+    After it appears, the door opens by itself a moment later.
+    DRAFT: built from "No pressure, no agenda" in the copy.
+  */
+  doorLaterLine: "No pressure, no agenda. We'll let you in anyway.",
+
+  /*
+    CONVERSATION CARDS (Home)
+    One question per line, in quotes, each followed by a comma.
+    Every question is drawn once before any repeats.
+
+    PLACEHOLDERS: these are stand-ins until Adaugo sends the real
+    questions. While questionsArePlaceholders is true (and review
+    marks are on), each card says "Placeholder question".
+    Set it to false once the real questions are in.
+  */
+  questionsArePlaceholders: true,
+  conversationQuestions: [
+    "What's something you've always wanted to try but never had the people to do it with?",
+    "What's your favourite spot in Abuja that most people don't know about?",
+    "What did you love doing as a child that you'd still enjoy now?",
+    "What's the best meal you've had this year?",
+    "If you could learn one new skill this month, what would it be?",
+    "What's a small thing that always makes your week better?",
+    "Where would you go on a road trip from Abuja?",
+    "What's something you changed your mind about recently?",
+  ],
 };

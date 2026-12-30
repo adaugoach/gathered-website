@@ -15,6 +15,8 @@
     8. Footer
     9. Review marks (drafts and placeholders)
    10. Reduce motion
+   11. Shared pieces (helpers, text links, ticker)
+   12. Home page
 
    MOVEMENT RULE: the page itself stays still (no fade-ins, no
    sliding menus, no lifting buttons). Movement is kept only for
@@ -666,4 +668,617 @@ h2 em {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* =========================================================
+   11. SHARED PIECES
+   Small parts any page can use.
+   - .visually-hidden  read by screen readers, not shown
+   - .js-only          only shown when JavaScript runs
+   - .text-link        an underlined link with an arrow
+   - .ticker           the still band of text
+========================================================= */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Features that need JavaScript stay hidden without it
+   (the "js" class is added by the tiny script in <head>) */
+.js-only {
+  display: none;
+}
+
+.js .js-only {
+  display: block;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px; /* big enough to tap */
+  margin-top: 2.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.text-link::after {
+  content: "→";
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.text-link:hover {
+  color: var(--oxblood);
+}
+
+/* STILL TICKER BAND: light blue, with the words in a row.
+   It doesn't move: extra copies only fill wide screens, and
+   anything past the edge is simply cut off. */
+.ticker {
+  overflow: hidden;
+  padding-block: 0.9rem;
+  background-color: var(--sky);
+  color: var(--brown);
+  border-block: 1px solid rgba(35, 24, 21, 0.18);
+}
+
+.ticker__text {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0;
+  padding-left: var(--gutter);
+  white-space: nowrap;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* A small star between the repeats */
+.ticker__text span + span::before {
+  content: "✦";
+  margin-right: 1.25rem;
+  color: var(--oxblood);
+}
+
+/* =========================================================
+   12. HOME PAGE
+   a. Welcome door
+   b. Hero line
+   c. Short intro and "two ways to gather"
+   d. Countdown
+   e. A few photos
+   f. Conversation card shuffler
+   g. Become a member
+========================================================= */
+
+/* ---------- a. WELCOME DOOR ----------
+   Hidden unless <html> has the class "door-open" (added by the
+   script in index.html's <head>, once per visit).
+   A SIGNATURE MOMENT: the two panels slide apart when the
+   visitor comes in. 0.9s must match DOOR_OPEN_TIME in gathered.js. */
+.welcome-door {
+  display: none;
+}
+
+.door-open .welcome-door {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: var(--gutter);
+  color: var(--on-dark);
+}
+
+/* The page behind the door can't scroll while it's closed */
+.door-open body {
+  overflow: hidden;
+}
+
+.welcome-door__panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%; /* a hair over half, so no gap shows in the middle */
+  background-color: var(--brown);
+  background-image:
+    radial-gradient(
+      ellipse 90% 50% at 100% 30%,
+      rgba(184, 146, 90, 0.22),
+      transparent 70%
+    ),
+    var(--linen-dark);
+  transition: transform 0.9s var(--ease);
+}
+
+.welcome-door__panel--left {
+  left: 0;
+}
+
+.welcome-door__panel--right {
+  right: 0;
+  transform: scaleX(-1); /* mirrors the candlelight glow */
+}
+
+/* A thin brass frame on each panel, like a panelled door */
+.welcome-door__panel::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem 1.25rem 1.25rem 1.25rem;
+  border: 1px solid rgba(184, 146, 90, 0.45);
+}
+
+/* A small brass handle on the middle edge of each panel,
+   low enough to stay clear of the welcome text */
+.welcome-door__panel::after {
+  content: "";
+  position: absolute;
+  top: 78%;
+  right: 2.25rem;
+  width: 4px;
+  height: 3.5rem;
+  border-radius: 2px;
+  background: var(--brass);
+}
+
+/* Opening: the panels slide out to the sides */
+.welcome-door.is-opening .welcome-door__panel--left {
+  transform: translateX(-100%);
+}
+
+.welcome-door.is-opening .welcome-door__panel--right {
+  transform: scaleX(-1) translateX(-100%);
+}
+
+.welcome-door__content {
+  position: relative; /* sits above the panels */
+  max-width: 26rem;
+  text-align: center;
+  transition: opacity 0.3s ease;
+}
+
+.welcome-door.is-opening .welcome-door__content {
+  opacity: 0;
+}
+
+/* The round "G", like the monogram on the welcome sign */
+.welcome-door__monogram {
+  display: inline-grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--brass);
+  border-radius: 50%;
+  color: var(--brass);
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.welcome-door__title {
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.welcome-door__name {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: clamp(2.1rem, 10vw, 4.5rem);
+  letter-spacing: 0.1em;
+  margin-right: -0.1em; /* balances the space after the last letter */
+}
+
+.welcome-door__line {
+  margin: 1.25rem 0 2.25rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--on-dark-soft);
+}
+
+.welcome-door__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (min-width: 480px) {
+  .welcome-door__buttons {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+/* On the dark door, the solid button is brass (as on dark sections) */
+.welcome-door .button--solid {
+  background-color: var(--brass);
+  color: var(--brown);
+}
+
+.welcome-door .button--solid:hover {
+  background-color: var(--cream);
+}
+
+/* The playful "Maybe later" line. min-height stops the buttons
+   jumping up and down when it appears. */
+.welcome-door__later {
+  min-height: 3.5rem;
+  margin: 1.5rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--brass);
+}
+
+/* ---------- b. HERO LINE ---------- */
+.hero .hero__title {
+  margin-bottom: 1.5rem;
+}
+
+.hero__line {
+  max-width: 30rem;
+  margin: 0 0 2.25rem;
+  font-size: clamp(1.0625rem, 2.6vw, 1.25rem);
+  color: var(--on-dark-soft);
+}
+
+/* ---------- c. SHORT INTRO ---------- */
+.intro__lead {
+  max-width: 30ch;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5vw, 2.75rem);
+  line-height: 1.25;
+}
+
+.intro__lead em,
+.two-ways__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--oxblood);
+}
+
+.intro__subhead {
+  margin: 3.5rem 0 1.5rem;
+  color: var(--brown-soft);
+}
+
+.two-ways {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 760px) {
+  .two-ways {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.two-ways__item {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(35, 24, 21, 0.2);
+}
+
+.two-ways__item p {
+  margin: 0;
+}
+
+.two-ways__when {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+}
+
+.two-ways__title {
+  margin: 0.6rem 0 0.9rem;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+}
+
+/* ---------- d. COUNTDOWN ----------
+   A cream "calendar page" card on the olive section.
+   A SIGNATURE MOMENT: the number of days counts up once,
+   when the card comes into view. */
+.countdown__inner {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .countdown__inner {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+.countdown__note {
+  max-width: 28rem;
+  margin: 1.5rem 0 2rem;
+  color: var(--on-dark-soft);
+}
+
+.countdown__card {
+  width: min(100%, 20rem);
+  padding: 1.75rem 1.5rem 1.5rem;
+  background-color: var(--cream);
+  background-image: var(--linen);
+  color: var(--brown);
+  text-align: center;
+  border-top: 0.5rem solid var(--oxblood);
+  box-shadow: 0 18px 40px rgba(20, 14, 6, 0.3);
+}
+
+@media (min-width: 860px) {
+  .countdown__card {
+    justify-self: center;
+  }
+}
+
+.countdown__date {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(35, 24, 21, 0.2);
+}
+
+.countdown__weekday {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+}
+
+.countdown__day {
+  font-family: var(--font-serif);
+  font-size: clamp(5rem, 22vw, 7rem);
+  line-height: 1;
+  margin-block: 0.25rem;
+}
+
+.countdown__month {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--oxblood);
+}
+
+.countdown__days {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0;
+}
+
+.countdown__number {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums; /* digits don't jiggle while counting */
+}
+
+.countdown__unit {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- e. A FEW PHOTOS ----------
+   Phones: one under the other. Tablets and up: the group photo
+   across the top, two tall photos side by side below it.
+   The tall photos are cropped to 4:5; object-position chooses
+   which part of each photo stays in view. */
+.photo-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 600px) {
+  .photo-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 1.25rem;
+  }
+
+  .photo--wide {
+    grid-column: 1 / -1; /* spans both columns */
+  }
+}
+
+@media (min-width: 960px) {
+  .photo-grid {
+    max-width: 58rem;
+  }
+
+  /* An editorial stagger: the last photo sits a little lower */
+  .photo-grid .photo:last-child {
+    margin-top: 4rem;
+  }
+}
+
+.photo {
+  margin: 0;
+}
+
+.photo img {
+  width: 100%;
+  background-color: var(--cream-deep); /* shows while loading */
+}
+
+.photo:not(.photo--wide) img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* Keep the guest in view in the picnic photo, and the sign in
+   the welcome sign photo */
+.photo img[src*="picnic-guest"] {
+  object-position: 50% 62%;
+}
+
+.photo img[src*="welcome-sign"] {
+  object-position: 72% 78%;
+}
+
+.photo figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+}
+
+/* ---------- f. CONVERSATION CARD SHUFFLER ----------
+   Light blue cards (the small accent colour) on oxblood.
+   A SIGNATURE MOMENT: when tapped, the front card lifts, swaps
+   its question and settles back at a slightly different tilt.
+   The tilt uses "rotate" and the lift uses "transform", so the
+   two can move separately without jumping. */
+.cards__inner {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .cards__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.cards__intro {
+  max-width: 26rem;
+  margin: 1.5rem 0 0;
+  color: var(--on-dark-soft);
+}
+
+.deck {
+  position: relative;
+  width: min(100%, 21rem);
+  margin-inline: auto;
+}
+
+.deck__card {
+  border-radius: 14px;
+  background-color: var(--sky);
+  background-image: var(--linen);
+  color: var(--brown);
+  box-shadow: 0 14px 30px rgba(15, 4, 5, 0.35);
+}
+
+/* The two cards behind: still, just peeking out */
+.deck__card--back-1,
+.deck__card--back-2 {
+  position: absolute;
+  inset: 0;
+}
+
+.deck__card--back-2 {
+  background-color: var(--cream-deep);
+  rotate: 5deg;
+}
+
+.deck__card--back-1 {
+  background-color: #c3d2e3; /* a paler light blue */
+  rotate: -4deg;
+}
+
+.deck__card--front {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 1.75rem 1.6rem;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  rotate: var(--tilt, -1.5deg);
+  transition: rotate 0.4s var(--ease);
+}
+
+/* A thin inner border, like a printed card */
+.deck__card--front::before {
+  content: "";
+  position: absolute;
+  inset: 0.6rem;
+  border: 1px solid rgba(35, 24, 21, 0.3);
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.deck__card--front:focus-visible {
+  outline-color: var(--cream);
+  outline-offset: 6px;
+}
+
+.deck__label,
+.deck__count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.deck__question {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 6vw, 1.9rem);
+  line-height: 1.2;
+}
+
+/* Before the first draw, the prompt is in italic */
+.deck__card--front:not(.has-question) .deck__question {
+  font-style: italic;
+}
+
+.deck__card--front.is-drawing {
+  animation: deck-draw 0.5s var(--ease);
+}
+
+@keyframes deck-draw {
+  45% {
+    transform: translate(16px, -24px) rotate(4deg);
+  }
+}
+
+/* ---------- g. BECOME A MEMBER ---------- */
+.join__line {
+  max-width: 34rem;
+  margin: 1.5rem 0 1.25rem;
+  font-size: 1.1875rem;
+}
+
+/* The founding offer, with a thin brass line down the side */
+.join__offer {
+  max-width: 34rem;
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--cream-deep);
+  border-left: 3px solid var(--brass);
 }

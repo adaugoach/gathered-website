@@ -11,6 +11,22 @@
       content="Gathered is an experiential social club in Abuja. We make meeting new people feel natural, fun and easy."
     />
 
+    <!--
+      THIS PAGE ONLY: should the Welcome door show?
+      It shows once per visit. "sessionStorage" remembers that the
+      visitor has come in, until they close the browser tab.
+      This runs before the page appears, so the door doesn't flash.
+      (try/catch: some private-browsing modes block sessionStorage;
+      then the door simply doesn't show.)
+    -->
+    <script>
+      try {
+        if (!sessionStorage.getItem("gathered-door-seen")) {
+          document.documentElement.classList.add("door-open");
+        }
+      } catch (error) {}
+    </script>
+
     <!-- =====================================================
          SHARED HEAD: the same on all 5 pages.
          If you change this, change it on all 5 pages.
@@ -41,6 +57,49 @@
   </head>
 
   <body>
+    <!-- =====================================================
+         WELCOME DOOR  (Home only, once per visit)
+         Two dark door panels with a welcome in the middle.
+         "Come in" opens the doors. "Maybe later" shows a
+         playful line, then lets the visitor in anyway.
+         Hidden unless the little script in <head> added
+         "door-open" (so without JavaScript, there's no door).
+         The behaviour is in gathered.js, section 6.
+    ====================================================== -->
+    <div
+      class="welcome-door"
+      id="welcome-door"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="door-title"
+    >
+      <div class="welcome-door__panel welcome-door__panel--left" aria-hidden="true"></div>
+      <div class="welcome-door__panel welcome-door__panel--right" aria-hidden="true"></div>
+
+      <div class="welcome-door__content">
+        <span class="welcome-door__monogram" aria-hidden="true">G</span>
+        <h2 class="welcome-door__title" id="door-title">
+          Welcome to <span class="welcome-door__name">Gathered</span>
+        </h2>
+        <!-- From the welcome sign at the Sunday Lunch Table -->
+        <p class="welcome-door__line">
+          <span class="draft">You're in good company.</span>
+        </p>
+
+        <div class="welcome-door__buttons">
+          <button class="button button--solid" type="button" id="door-come-in">
+            Come in
+          </button>
+          <button class="button button--outline" type="button" id="door-later">
+            Maybe later
+          </button>
+        </div>
+
+        <!-- Shown after "Maybe later". Read out by screen readers. -->
+        <p class="welcome-door__later" id="door-later-line" aria-live="polite"></p>
+      </div>
+    </div>
+
     <!-- =====================================================
          SHARED NAVIGATION: the same on all 5 pages.
          If you change this, change it on all 5 pages.
@@ -89,6 +148,7 @@
     <main id="main">
       <!-- =====================================================
            HERO  (dark)
+           The short line is from the copy ("How Gathered works").
       ====================================================== -->
       <section class="section section--dark hero" aria-labelledby="hero-title">
         <div class="container">
@@ -96,8 +156,9 @@
             An <em>experiential</em> social club in Abuja
           </h1>
 
-          <p class="dev-note">
-            Step 3 adds the short line and the Welcome door.
+          <p class="hero__line">
+            Come once and you'll know a few faces. Come every month and
+            you'll have a community.
           </p>
 
           <div class="button-row">
@@ -112,36 +173,114 @@
       </section>
 
       <!-- =====================================================
-           SHORT INTRO  (cream)
+           STILL TICKER BAND
+           A band of text that doesn't move. The text is written
+           once for screen readers; the repeats only fill the width
+           on big screens, so they're hidden from screen readers
+           (aria-hidden). To change the words, change all four.
       ====================================================== -->
-      <section class="section section--cream" id="intro" aria-label="About Gathered">
+      <div class="ticker">
+        <p class="ticker__text">
+          <span>Monthly Gatherings · first Saturday · Abuja</span>
+          <span aria-hidden="true">Monthly Gatherings · first Saturday · Abuja</span>
+          <span aria-hidden="true">Monthly Gatherings · first Saturday · Abuja</span>
+          <span aria-hidden="true">Monthly Gatherings · first Saturday · Abuja</span>
+        </p>
+      </div>
+
+      <!-- =====================================================
+           SHORT INTRO  (cream)
+           Wording from "How Gathered works" in the copy.
+      ====================================================== -->
+      <section class="section section--cream intro" id="intro" aria-labelledby="intro-title">
         <div class="container">
-          <p class="dev-note">
-            Step 3 adds a short intro from "How Gathered works" in the copy.
+          <h2 class="eyebrow" id="intro-title">How Gathered works</h2>
+          <p class="intro__lead">
+            We make meeting new people feel <em>natural, fun and easy</em>,
+            so you can get out of your comfort zone and leave with real
+            friends.
           </p>
+
+          <p class="intro__subhead">There are two ways to gather with us.</p>
+
+          <div class="two-ways">
+            <article class="two-ways__item">
+              <p class="two-ways__when">First Saturday of every month</p>
+              <h3 class="two-ways__title">The Monthly <em>Gathering</em></h3>
+              <p>
+                A relaxed meetup with small chops, drinks and a few light
+                activities to get people talking. No pressure, no agenda.
+              </p>
+            </article>
+
+            <article class="two-ways__item">
+              <p class="two-ways__when">Every two months</p>
+              <h3 class="two-ways__title"><em>Experiences</em></h3>
+              <p>
+                Something bigger to look forward to. A tennis social, an art
+                outing, a road trip: the things you've always wanted to do
+                but never had the people to do them with.
+              </p>
+            </article>
+          </div>
+
+          <a class="text-link" href="about.html">Our story and how it works</a>
         </div>
       </section>
 
       <!-- =====================================================
            COUNTDOWN  (olive)
+           gathered.js (section 7) works out the next first
+           Saturday of the month and fills in the date and the
+           number of days. Nothing to update by hand.
       ====================================================== -->
       <section
-        class="section section--olive"
+        class="section section--olive countdown"
         id="countdown"
         aria-labelledby="countdown-title"
       >
-        <div class="container">
-          <h2 id="countdown-title" class="section-title">
-            <span class="draft">The next Monthly <em>Gathering</em></span>
-          </h2>
-          <p class="dev-note">
-            Step 3 adds the countdown to the next first Saturday.
-          </p>
+        <div class="container countdown__inner">
+          <div>
+            <p class="eyebrow">First Saturday of every month</p>
+            <h2 id="countdown-title" class="section-title">
+              The next Monthly <em>Gathering</em>
+            </h2>
+            <p class="countdown__note">
+              We share the venue with members and ticket holders before
+              each event.
+            </p>
+            <div class="button-row">
+              <a class="button button--solid" href="events.html">
+                See what's coming up
+              </a>
+            </div>
+          </div>
+
+          <!-- Only shown when JavaScript runs (it does the sums) -->
+          <div class="countdown__card js-only">
+            <!-- Screen readers read this one sentence instead of the
+                 card (so they don't hear the number counting up) -->
+            <p class="visually-hidden" id="countdown-sentence"></p>
+
+            <p class="countdown__date" aria-hidden="true">
+              <span class="countdown__weekday">Saturday</span>
+              <span class="countdown__day" id="countdown-day">–</span>
+              <span class="countdown__month" id="countdown-month">–</span>
+            </p>
+            <p class="countdown__days" aria-hidden="true">
+              <span class="countdown__number" id="countdown-number">–</span>
+              <span class="countdown__unit" id="countdown-unit">days to go</span>
+            </p>
+          </div>
         </div>
       </section>
 
       <!-- =====================================================
            A FEW PHOTOS  (cream)
+           Web copies made by tools/make-web-photos.ps1.
+           "srcset" offers two sizes; the browser picks the right
+           one for the screen. "loading=lazy" waits until the
+           visitor scrolls near them, to save mobile data.
       ====================================================== -->
       <section
         class="section section--cream"
@@ -150,41 +289,123 @@
       >
         <div class="container">
           <h2 id="photos-title" class="section-title"><em>Moments</em></h2>
-          <p class="dev-note">
-            Step 3 adds a few warm-graded photos, linking to the Moments
-            journal on Events.
-          </p>
+
+          <div class="photo-grid">
+            <figure class="photo photo--wide">
+              <img
+                src="images/web/lunch-group-640.jpg"
+                srcset="
+                  images/web/lunch-group-640.jpg   640w,
+                  images/web/lunch-group-1280.jpg 1280w
+                "
+                sizes="(min-width: 960px) 66vw, 100vw"
+                width="1280"
+                height="719"
+                loading="lazy"
+                alt="Six guests smiling and posing together in front of a painted mural at the Sunday Lunch Table."
+              />
+              <figcaption>Sunday Lunch Table · October 2026</figcaption>
+            </figure>
+
+            <figure class="photo">
+              <img
+                src="images/web/picnic-guest-640.jpg"
+                srcset="
+                  images/web/picnic-guest-640.jpg   640w,
+                  images/web/picnic-guest-1280.jpg 1000w
+                "
+                sizes="(min-width: 960px) 33vw, (min-width: 600px) 50vw, 100vw"
+                width="1000"
+                height="1781"
+                loading="lazy"
+                alt="A guest in a pink dress and silk scarf at a picnic table with red flowers and a cake stand, on a hilltop above Abuja."
+              />
+              <figcaption>The picnic · August 2026</figcaption>
+            </figure>
+
+            <figure class="photo">
+              <img
+                src="images/web/lunch-welcome-sign-640.jpg"
+                srcset="
+                  images/web/lunch-welcome-sign-640.jpg   640w,
+                  images/web/lunch-welcome-sign-1280.jpg 1150w
+                "
+                sizes="(min-width: 960px) 33vw, (min-width: 600px) 50vw, 100vw"
+                width="1150"
+                height="2048"
+                loading="lazy"
+                alt="A sign on an iron easel reading &quot;Welcome to Gathered. You're in good company&quot;, beside a bamboo plant."
+              />
+              <figcaption>Sunday Lunch Table · October 2026</figcaption>
+            </figure>
+          </div>
+
+          <a class="text-link" href="events.html#moments">See all our moments</a>
         </div>
       </section>
 
       <!-- =====================================================
            CONVERSATION CARD SHUFFLER  (oxblood)
+           Tap the deck to draw a question. The questions live in
+           data.js (conversationQuestions). The behaviour is in
+           gathered.js, section 8.
       ====================================================== -->
       <section
         class="section section--oxblood"
         id="conversation-cards"
         aria-labelledby="cards-title"
       >
-        <div class="container">
-          <h2 id="cards-title" class="section-title">
-            Conversation <em>cards</em>
-          </h2>
-          <p class="dev-note">
-            Step 3 adds the deck: tap it to draw an icebreaker (placeholder
-            questions for now).
-          </p>
+        <div class="container cards__inner">
+          <div>
+            <h2 id="cards-title" class="section-title">
+              Conversation <em>cards</em>
+            </h2>
+            <p class="cards__intro">
+              <span class="draft">Tap the deck to draw a question.</span>
+            </p>
+          </div>
+
+          <div class="deck js-only">
+            <!-- The two cards behind are only for looks -->
+            <span class="deck__card deck__card--back-2" aria-hidden="true"></span>
+            <span class="deck__card deck__card--back-1" aria-hidden="true"></span>
+
+            <!-- The front card is a button, so it works with a
+                 keyboard and screen readers too -->
+            <button
+              class="deck__card deck__card--front"
+              type="button"
+              id="deck-button"
+              aria-label="Draw a conversation card"
+            >
+              <span class="deck__label" id="deck-label">Gathered · Conversation card</span>
+              <span class="deck__question" id="deck-question">Tap to draw a card</span>
+              <span class="deck__count" id="deck-count"></span>
+            </button>
+
+            <!-- Screen readers hear each new question from here -->
+            <p class="visually-hidden" id="deck-announce" aria-live="polite"></p>
+          </div>
         </div>
       </section>
 
       <!-- =====================================================
            BECOME A MEMBER  (cream)
+           Wording from "Membership" in the copy.
       ====================================================== -->
-      <section class="section section--cream" id="join" aria-labelledby="join-title">
-        <div class="container">
+      <section class="section section--cream join" id="join" aria-labelledby="join-title">
+        <div class="container join__inner">
           <h2 id="join-title" class="section-title">
             Become a <em>member</em>
           </h2>
-          <p class="dev-note">Step 3 adds a short line from the copy.</p>
+          <p class="join__line">
+            Members get every Monthly Gathering included, plus a discount
+            and early access to Experiences.
+          </p>
+          <p class="join__offer">
+            <strong>Founding member offer:</strong> the first 20 people to
+            join pay ₦8,000 a month for their first two months.
+          </p>
           <div class="button-row">
             <a class="button button--solid" href="membership.html">
               Become a member
