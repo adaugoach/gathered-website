@@ -1350,12 +1350,12 @@ h2 em {
   object-position: 50% 78%;
 }
 
-.arch img[src*="picnic-talking"] {
-  object-position: 50% 35%;
+.arch img[src*="lunch-group"] {
+  object-position: 45% 50%;
 }
 
-.arch img[src*="picnic-hand-raised"] {
-  object-position: 50% 65%;
+.arch img[src*="lunch-welcome-sign"] {
+  object-position: 75% 70%;
 }
 
 .arch img[src*="lunch-mural"] {
