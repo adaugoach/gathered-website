@@ -3076,9 +3076,11 @@ h2 em {
 }
 
 /* ---------- e. MAKE YOUR GATHERED CARD ----------
-   A SIGNATURE MOMENT. The name box and buttons, and the
-   picture itself (a <canvas>, drawn by gathered.js, section
-   14): a scrapbook card on wood, Instagram story size. */
+   A SIGNATURE MOMENT. The name box and buttons, and the key
+   card: two canvases back to back (drawn by gathered.js,
+   section 14). When a name is typed, gathered.js adds
+   "is-flipped" and the card turns over to show the back.
+   "Reduce motion": it simply shows the other side. */
 
 .js .card-maker {
   display: grid;
@@ -3137,14 +3139,65 @@ h2 em {
   background-color: var(--oxblood);
 }
 
-/* The preview: the whole story-size picture, not too tall */
-.card-maker__canvas {
+.card-maker__preview {
+  text-align: center;
+}
+
+/* The card. Its size: 600 x 950, the shape of the canvases */
+.key-card {
   display: block;
-  width: min(100%, 21rem, 42svh);
-  height: auto;
+  width: min(100%, 18rem, 38svh);
+  aspect-ratio: 600 / 950;
   margin-inline: auto;
-  border-radius: 12px;
-  box-shadow: 0 20px 45px rgba(35, 24, 21, 0.3);
+  padding: 0;
+  border: 0;
+  border-radius: 7.5% / 4.8%; /* the card's rounded corners */
+  background: none;
+  cursor: pointer;
+  perspective: 1600px; /* gives the turn some depth */
+}
+
+.key-card__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease);
+}
+
+.key-card.is-flipped .key-card__inner {
+  transform: rotateY(180deg);
+}
+
+.key-card__face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 7.5% / 4.8%;
+  box-shadow: 0 22px 45px rgba(35, 24, 21, 0.35);
+  backface-visibility: hidden; /* each side hides when turned away */
+}
+
+.key-card__face--back {
+  transform: rotateY(180deg);
+}
+
+.key-card:focus-visible {
+  outline-color: var(--oxblood);
+  outline-offset: 6px;
+}
+
+.card-maker__hint {
+  margin: 1.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--brown-soft);
+}
+
+.card-maker__preview .dev-note {
+  margin-inline: auto;
+  text-align: left;
 }
 
 /* ---------- f. FAQ (oxblood) ----------

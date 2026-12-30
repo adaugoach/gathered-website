@@ -39,11 +39,11 @@
     <link rel="stylesheet" href="gathered.css" />
     <!-- END SHARED HEAD -->
 
-    <!-- THIS PAGE ONLY: Caveat, a handwritten-style free Google Font,
-         used only for the name on the membership card -->
+    <!-- THIS PAGE ONLY: Pinyon Script, an elegant script (free Google
+         Font), used only for "Your key" and the "G" on the Gathered card -->
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap"
     />
   </head>
 
@@ -215,9 +215,12 @@
 
       <!-- =====================================================
            MAKE YOUR GATHERED CARD  (cream)
-           A SIGNATURE MOMENT. Type a first name and a scrapbook
-           card is drawn on a <canvas>, at Instagram story size
-           (1080 x 1920), ready to download or share.
+           A SIGNATURE MOMENT. A key card to Gathered (the site
+           opens with a door). The front shows a brass key; once
+           a name is typed, the card turns over to the back, with
+           the name. Tap the card to turn it by hand.
+           The download is Instagram story size (1080 x 1920):
+           front and back, one above the other, on warm wood.
            All in the browser: nothing is sent anywhere.
            gathered.js, section 14.
       ====================================================== -->
@@ -259,14 +262,31 @@
           </div>
 
           <div class="card-maker__preview">
-            <canvas
-              class="card-maker__canvas"
-              id="card-canvas"
-              width="1080"
-              height="1920"
-              role="img"
-              aria-label="Your Gathered card"
-            ></canvas>
+            <!-- The card: two canvases, back to back. The button
+                 turns it over. -->
+            <button class="key-card" type="button" id="key-card" aria-label="Turn the card over">
+              <span class="key-card__inner">
+                <canvas
+                  class="key-card__face key-card__face--front"
+                  id="card-front"
+                  width="600"
+                  height="950"
+                  role="img"
+                  aria-label="The front of your Gathered card: Gathered, Abuja, a brass key with a G tag, and Your key"
+                ></canvas>
+                <canvas
+                  class="key-card__face key-card__face--back"
+                  id="card-back"
+                  width="600"
+                  height="950"
+                  role="img"
+                  aria-label="The back of your Gathered card, waiting for a name"
+                ></canvas>
+              </span>
+            </button>
+            <p class="card-maker__hint"><span class="draft">Tap the card to turn it over.</span></p>
+            <!-- Review marks only: the line on the back of the card -->
+            <p class="dev-note">DRAFT, on the back of the card: "Open the door. Pull up a chair. Meet your people."</p>
           </div>
         </div>
       </section>

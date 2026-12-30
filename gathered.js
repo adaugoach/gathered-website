@@ -926,34 +926,37 @@ function setUpPlansAndFaq() {
 
 /* ---------------------------------------------------------
    14. MAKE YOUR GATHERED CARD  (Membership)
-   A SIGNATURE MOMENT. The visitor types their first name and
-   a scrapbook card (like inspiration 09) is drawn on the
-   <canvas>: cream paper with washi tape on the corners, a
-   small "Abuja" stamp, a few stickers and the name in Caveat,
-   a handwritten-style font. The picture is Instagram story
-   size (1080 x 1920), with the card in the middle on warm
-   wood. "Download card" saves it; on phones that can,
-   "Share" opens the share menu. Nothing leaves the browser.
+   A SIGNATURE MOMENT: a key card to Gathered, like a classic
+   club card (inspiration 10, 11 and 12). The site opens with
+   a door, and this is the key.
+   - Front: "GATHERED · ABUJA", a brass key with a "G" tag,
+     and "Your key" in Pinyon Script.
+   - Back: the visitor's name, large, with a soft embossed
+     look; three short lines; "Est. 2026 · @ga.club_".
+   On the page, the card shows its front and turns over to
+   the back once a name is typed (the turn is in gathered.css,
+   15e). "Download card" saves an Instagram story picture
+   (1080 x 1920) with the front and back one above the other
+   on warm wood. Nothing leaves the browser.
+   No barcode or member number: anyone can make one.
 --------------------------------------------------------- */
 const CARD = {
-  width: 1080, // Instagram story size
+  width: 1080, // the story picture
   height: 1920,
-  cardWidth: 840, // the paper card in the middle
-  cardHeight: 1180,
+  faceWidth: 600, // one side of the card, drawn at this size
+  faceHeight: 950,
   cream: "#F5EFDF",
-  brown: "#231815",
-  brownSoft: "#5C4A3F",
   oxblood: "#4D0E12",
-  olive: "#55562B",
   brass: "#B8925A",
-  sky: "#A5BCD6",
   serif: '"Bodoni Moda", Georgia, serif',
   sans: '"DM Sans", system-ui, sans-serif',
-  hand: 'Caveat, "Segoe Print", cursive', // only used on this card
+  script: '"Pinyon Script", "Segoe Script", cursive', // only used on this card
+  // DRAFT: the line on the back of the card, one part per line
+  backLines: ["Open the door.", "Pull up a chair.", "Meet your people."],
 };
 
 // "Random" numbers that come out the same every time, so the
-// wood grain and paper flecks don't change as the name is typed
+// wood grain doesn't change as the name is typed
 function makeRandom(seed) {
   return function () {
     seed = (seed + 0x6d2b79f5) | 0;
@@ -963,7 +966,7 @@ function makeRandom(seed) {
   };
 }
 
-// The warm wood background: planks with a soft grain
+// The warm wood background of the story picture
 function drawWood(context) {
   const { width, height } = CARD;
   const random = makeRandom(7);
@@ -1001,204 +1004,262 @@ function drawWood(context) {
   context.fillRect(0, 0, width, height);
 }
 
-// A strip of washi tape, centred on (x, y), with torn ends
-function drawTape(context, x, y, angle, colour, stripes) {
-  const w = 300;
-  const h = 84;
-  context.save();
-  context.translate(x, y);
-  context.rotate(angle);
-
-  // The shape: straight sides, zigzag (torn) ends
-  context.beginPath();
-  context.moveTo(-w / 2, -h / 2);
-  context.lineTo(w / 2, -h / 2);
-  for (let i = 1; i <= 6; i++) context.lineTo(w / 2 + (i % 2 ? 7 : 0), -h / 2 + (h * i) / 6);
-  context.lineTo(-w / 2, h / 2);
-  for (let i = 5; i >= 0; i--) context.lineTo(-w / 2 - (i % 2 ? 7 : 0), -h / 2 + (h * i) / 6);
-  context.closePath();
-
-  context.shadowColor = "rgba(35, 24, 21, 0.18)";
-  context.shadowBlur = 6;
-  context.shadowOffsetY = 2;
-  context.fillStyle = colour;
-  context.fill();
-  context.shadowColor = "transparent";
-
-  // A simple pattern on the tape: stripes or dots
-  context.clip();
-  context.fillStyle = "rgba(255, 250, 240, 0.35)";
-  if (stripes) {
-    for (let sx = -w; sx < w; sx += 28) {
-      context.beginPath();
-      context.moveTo(sx, -h / 2);
-      context.lineTo(sx + 12, -h / 2);
-      context.lineTo(sx + 12 + h, h / 2);
-      context.lineTo(sx + h, h / 2);
-      context.fill();
-    }
+// Letter-spaced text (browsers without letterSpacing just
+// draw it without the spacing)
+function drawSpacedText(context, text, x, y, spacing) {
+  if ("letterSpacing" in context) {
+    context.letterSpacing = `${spacing}px`;
+    // the spacing is also added after the last letter: move half
+    // of it back so centred text stays centred
+    const shift = context.textAlign === "center" ? spacing / 2 : 0;
+    context.fillText(text, x + shift, y);
+    context.letterSpacing = "0px";
   } else {
-    for (let dx = -w / 2 + 14; dx < w / 2; dx += 26) {
-      for (let dy = -h / 2 + 14; dy < h / 2; dy += 22) {
-        context.beginPath();
-        context.arc(dx + (dy % 44 ? 13 : 0), dy, 4, 0, Math.PI * 2);
-        context.fill();
-      }
-    }
+    context.fillText(text, x, y);
   }
-  context.restore();
 }
 
-// A round sticker with a symbol in the middle
-function drawSticker(context, x, y, radius, colour, symbol, symbolColour) {
-  context.save();
-  context.translate(x, y);
-  context.shadowColor = "rgba(35, 24, 21, 0.25)";
-  context.shadowBlur = 10;
-  context.shadowOffsetY = 4;
-  context.fillStyle = colour;
+// One side of the card: oxblood, with rounded corners and a
+// soft sheen. (0, 0) is the card's top left corner.
+function drawCardFace(context) {
+  const w = CARD.faceWidth;
+  const h = CARD.faceHeight;
   context.beginPath();
-  context.arc(0, 0, radius, 0, Math.PI * 2);
+  context.roundRect(0, 0, w, h, 46);
+  const sheen = context.createLinearGradient(0, 0, w, h);
+  sheen.addColorStop(0, "#5E161B");
+  sheen.addColorStop(0.55, CARD.oxblood);
+  sheen.addColorStop(1, "#3E0A0E");
+  context.fillStyle = sheen;
   context.fill();
-  context.shadowColor = "transparent";
-  if (symbol) {
-    context.fillStyle = symbolColour;
-    context.font = `400 ${radius * 1.05}px ${CARD.sans}`;
-    context.textAlign = "center";
-    context.textBaseline = "middle";
-    context.fillText(symbol, 0, radius * 0.06);
-  }
-  context.restore();
 }
 
-// The round ink stamp that says ABUJA
-function drawStamp(context, x, y) {
+// The brass key with its "G" tag, as a simple line drawing,
+// centred on (x, y)
+function drawKey(context, x, y) {
   context.save();
   context.translate(x, y);
-  context.rotate(0.22);
-  context.globalAlpha = 0.82; // ink, slightly see-through
-  context.strokeStyle = CARD.oxblood;
+  context.strokeStyle = CARD.brass;
+  context.fillStyle = CARD.brass;
+  context.lineWidth = 5;
+  context.lineCap = "round";
+  context.lineJoin = "round";
+
+  // The bow (the ring you hold), top right: a ring with a
+  // smaller ring inside and four little petals round it
+  const bowX = 70;
+  const bowY = -120;
+  context.beginPath();
+  context.arc(bowX, bowY, 46, 0, Math.PI * 2);
+  context.stroke();
+  context.beginPath();
+  context.arc(bowX, bowY, 20, 0, Math.PI * 2);
+  context.stroke();
+  for (let i = 0; i < 4; i++) {
+    const angle = Math.PI / 4 + (i * Math.PI) / 2;
+    context.beginPath();
+    context.arc(bowX + Math.cos(angle) * 58, bowY + Math.sin(angle) * 58, 9, 0, Math.PI * 2);
+    context.stroke();
+  }
+
+  // The shaft, down to the left, with two collars near the bow
+  const angle = (3 * Math.PI) / 4; // pointing down and to the left
+  const dx = Math.cos(angle);
+  const dy = Math.sin(angle);
+  const startX = bowX + dx * 46;
+  const startY = bowY + dy * 46;
+  const length = 250;
+  const endX = startX + dx * length;
+  const endY = startY + dy * length;
+  context.beginPath();
+  context.moveTo(startX, startY);
+  context.lineTo(endX, endY);
+  context.stroke();
+
+  // (px, py) points across the shaft
+  const px = -dy;
+  const py = dx;
+  [18, 34].forEach((along) => {
+    const cx = startX + dx * along;
+    const cy = startY + dy * along;
+    context.beginPath();
+    context.moveTo(cx - px * 13, cy - py * 13);
+    context.lineTo(cx + px * 13, cy + py * 13);
+    context.stroke();
+  });
+
+  // The bit (the teeth), at the end, to one side of the shaft
+  const point = (along, across) => [startX + dx * along + px * across, startY + dy * along + py * across];
+  context.beginPath();
+  context.moveTo(...point(length - 70, 0));
+  context.lineTo(...point(length - 70, 46));
+  context.lineTo(...point(length - 48, 46));
+  context.lineTo(...point(length - 48, 30));
+  context.lineTo(...point(length - 30, 30));
+  context.lineTo(...point(length - 30, 46));
+  context.lineTo(...point(length, 46));
+  context.lineTo(...point(length, 0));
+  context.stroke();
+
+  // The tag, hanging from the bow on a short cord
+  const tagX = 112;
+  const tagY = 60;
+  context.lineWidth = 3;
+  context.beginPath();
+  context.moveTo(bowX + 18, bowY + 42);
+  context.quadraticCurveTo(tagX + 18, tagY - 120, tagX, tagY - 80);
+  context.stroke();
+
   context.lineWidth = 5;
   context.beginPath();
-  context.arc(0, 0, 86, 0, Math.PI * 2);
+  context.ellipse(tagX, tagY, 54, 76, 0, 0, Math.PI * 2);
   context.stroke();
   context.lineWidth = 2;
   context.beginPath();
-  context.arc(0, 0, 74, 0, Math.PI * 2);
+  context.ellipse(tagX, tagY, 44, 66, 0, 0, Math.PI * 2);
+  context.stroke();
+  // the hole the cord goes through
+  context.lineWidth = 3;
+  context.beginPath();
+  context.arc(tagX, tagY - 58, 6, 0, Math.PI * 2);
   context.stroke();
 
-  context.fillStyle = CARD.oxblood;
+  // The "G" on the tag
+  context.font = `400 108px ${CARD.script}`;
   context.textAlign = "center";
   context.textBaseline = "middle";
-  context.font = `700 30px ${CARD.sans}`;
-  if ("letterSpacing" in context) context.letterSpacing = "5px";
-  context.fillText("ABUJA", 3, 2);
-  if ("letterSpacing" in context) context.letterSpacing = "0px";
-  context.font = `400 22px ${CARD.sans}`;
-  context.fillText("✦", 0, -40);
-  context.fillText("✦", 0, 42);
+  context.fillText("G", tagX + 4, tagY + 16);
+
   context.restore();
 }
 
-// Draws the whole picture for one name
-function drawGatheredCard(context, name) {
-  const { width, height, cardWidth: cw, cardHeight: ch } = CARD;
-  const random = makeRandom(21);
-  context.clearRect(0, 0, width, height);
-  drawWood(context);
+// FRONT: "GATHERED · ABUJA", the key, "Your key"
+function drawCardFront(context) {
+  const w = CARD.faceWidth;
+  const h = CARD.faceHeight;
+  drawCardFace(context);
 
-  // From here on, (0, 0) is the middle of the card, which is
-  // turned very slightly, as if placed by hand
-  context.save();
-  context.translate(width / 2, height / 2);
-  context.rotate(-0.035);
-
-  // The cream paper, with a soft shadow on the wood
-  context.shadowColor = "rgba(15, 5, 2, 0.55)";
-  context.shadowBlur = 60;
-  context.shadowOffsetY = 28;
   context.fillStyle = CARD.cream;
-  context.fillRect(-cw / 2, -ch / 2, cw, ch);
-  context.shadowColor = "transparent";
+  context.textAlign = "center";
+  context.textBaseline = "alphabetic";
+  context.font = `600 22px ${CARD.sans}`;
+  drawSpacedText(context, "GATHERED · ABUJA", w / 2, 92, 7);
 
-  // Paper texture: tiny flecks, faint ruled lines, a margin line
-  context.save();
-  context.beginPath();
-  context.rect(-cw / 2, -ch / 2, cw, ch);
-  context.clip();
-  for (let i = 0; i < 900; i++) {
-    context.fillStyle = `rgba(92, 74, 63, ${0.04 + random() * 0.07})`;
-    context.fillRect(-cw / 2 + random() * cw, -ch / 2 + random() * ch, 1.5 + random() * 2, 1.5 + random() * 2);
-  }
-  context.fillStyle = "rgba(35, 24, 21, 0.07)";
-  for (let y = -ch / 2 + 120; y < ch / 2 - 40; y += 58) context.fillRect(-cw / 2, y, cw, 2);
-  context.fillStyle = "rgba(77, 14, 18, 0.18)";
-  context.fillRect(-cw / 2 + 70, -ch / 2, 2, ch);
-  context.restore();
+  drawKey(context, w / 2 - 10, h / 2 - 10);
+
+  context.fillStyle = CARD.cream;
+  context.textAlign = "center";
+  context.textBaseline = "alphabetic";
+  context.font = `400 112px ${CARD.script}`;
+  context.fillText("Your key", w / 2, h - 96);
+}
+
+// BACK: the name (embossed), the three lines, "Est. 2026 · @ga.club_"
+function drawCardBack(context, name) {
+  const w = CARD.faceWidth;
+  const h = CARD.faceHeight;
+  drawCardFace(context);
 
   context.textAlign = "center";
   context.textBaseline = "alphabetic";
+  context.fillStyle = CARD.cream;
+  context.font = `600 22px ${CARD.sans}`;
+  drawSpacedText(context, "GATHERED", w / 2, 92, 7);
 
-  // The wordmark at the top, letter spaced
-  context.fillStyle = CARD.brown;
-  context.font = `500 44px ${CARD.serif}`;
-  if ("letterSpacing" in context) context.letterSpacing = "14px";
-  context.fillText("GATHERED", 7, -ch / 2 + 175); // +7 balances the spacing after the last letter
-  if ("letterSpacing" in context) context.letterSpacing = "0px";
-  context.fillStyle = CARD.brass;
-  context.fillRect(-45, -ch / 2 + 210, 90, 3);
-
-  // The name, handwritten, as big as fits
+  // The name: as big as fits
   const shownName = name || "Your name";
-  let size = 250;
-  context.font = `700 ${size}px ${CARD.hand}`;
-  while (context.measureText(shownName).width > cw - 200 && size > 80) {
-    size -= 6;
-    context.font = `700 ${size}px ${CARD.hand}`;
+  let size = 104;
+  context.font = `500 ${size}px ${CARD.serif}`;
+  while (context.measureText(shownName).width > w - 110 && size > 40) {
+    size -= 4;
+    context.font = `500 ${size}px ${CARD.serif}`;
   }
-  context.fillStyle = name ? CARD.oxblood : "rgba(77, 14, 18, 0.3)";
-  context.fillText(shownName, 0, 60);
+  const nameY = 330;
 
-  // A hand-drawn brass squiggle under the name
-  const lineWidth = Math.min(context.measureText(shownName).width, cw - 220);
+  // The embossed look (like inspiration 11): a dark edge below
+  // and to the right, a light edge above and to the left, then
+  // the letters in a soft cream gradient
+  context.fillStyle = "rgba(20, 3, 5, 0.6)";
+  context.fillText(shownName, w / 2 + 2.5, nameY + 3);
+  context.fillStyle = "rgba(255, 245, 225, 0.35)";
+  context.fillText(shownName, w / 2 - 1.5, nameY - 1.5);
+  const letters = context.createLinearGradient(0, nameY - size, 0, nameY);
+  letters.addColorStop(0, "#FFF8EA");
+  letters.addColorStop(1, "#D9CBB0");
+  context.fillStyle = name ? letters : "rgba(245, 239, 223, 0.35)";
+  context.fillText(shownName, w / 2, nameY);
+
+  // A short brass line under the name
+  context.fillStyle = CARD.brass;
+  context.fillRect(w / 2 - 40, nameY + 44, 80, 3);
+
+  // A small brass chevron, then the three lines (DRAFT)
   context.strokeStyle = CARD.brass;
-  context.lineWidth = 7;
+  context.lineWidth = 3;
   context.lineCap = "round";
   context.beginPath();
-  context.moveTo(-lineWidth / 2, 120);
-  context.bezierCurveTo(-lineWidth / 6, 100, lineWidth / 6, 142, lineWidth / 2, 112);
+  context.moveTo(w / 2 - 16, 548);
+  context.lineTo(w / 2, 532);
+  context.lineTo(w / 2 + 16, 548);
   context.stroke();
 
-  // The handle at the bottom
-  context.fillStyle = CARD.brownSoft;
-  context.font = `600 40px ${CARD.sans}`;
-  if ("letterSpacing" in context) context.letterSpacing = "3px";
-  context.fillText("@ga.club_", 0, ch / 2 - 130);
-  if ("letterSpacing" in context) context.letterSpacing = "0px";
+  context.fillStyle = CARD.cream;
+  context.font = `500 24px ${CARD.sans}`;
+  CARD.backLines.forEach((line, i) => {
+    drawSpacedText(context, line.toUpperCase(), w / 2, 600 + i * 42, 4);
+  });
 
-  // The stamp and the stickers
-  drawStamp(context, cw / 2 - 150, -ch / 2 + 330);
-  drawSticker(context, -cw / 2 + 165, ch / 2 - 300, 58, CARD.brass, "✦", CARD.cream);
-  drawSticker(context, cw / 2 - 140, ch / 2 - 250, 42, CARD.sky, "", "");
-  drawSticker(context, -cw / 2 + 175, -ch / 2 + 330, 40, CARD.olive, "✦", CARD.cream);
+  // The bottom line
+  context.fillStyle = "rgba(245, 239, 223, 0.75)";
+  context.font = `500 21px ${CARD.sans}`;
+  drawSpacedText(context, "Est. 2026 · @ga.club_", w / 2, h - 80, 3);
+}
 
-  // Washi tape over three corners
-  drawTape(context, -cw / 2 + 28, -ch / 2 + 28, -0.78, "rgba(165, 188, 214, 0.85)", true);
-  drawTape(context, cw / 2 - 28, -ch / 2 + 28, 0.78, "rgba(184, 146, 90, 0.8)", false);
-  drawTape(context, cw / 2 - 28, ch / 2 - 28, -0.78, "rgba(85, 86, 43, 0.75)", true);
-
+// Draws one side at (x, y), at the given width, with a soft
+// shadow under it (for the story picture)
+function drawFaceAt(context, x, y, width, drawSide) {
+  const scale = width / CARD.faceWidth;
+  context.save();
+  context.translate(x, y);
+  context.scale(scale, scale);
+  context.save();
+  context.shadowColor = "rgba(15, 5, 2, 0.55)";
+  context.shadowBlur = 50;
+  context.shadowOffsetY = 24;
+  context.beginPath();
+  context.roundRect(0, 0, CARD.faceWidth, CARD.faceHeight, 46);
+  context.fillStyle = CARD.oxblood;
+  context.fill();
+  context.restore();
+  drawSide(context);
   context.restore();
 }
 
-function setUpCardMaker() {
-  const canvas = document.querySelector("#card-canvas");
-  if (!canvas || !canvas.getContext) return; // not on this page
+// The story picture: front above back, on wood
+function drawStory(context, name) {
+  drawWood(context);
+  const faceWidth = 520;
+  const faceHeight = (faceWidth / CARD.faceWidth) * CARD.faceHeight; // about 823
+  const gap = 64;
+  const top = (CARD.height - (faceHeight * 2 + gap)) / 2;
+  const left = (CARD.width - faceWidth) / 2;
+  drawFaceAt(context, left, top, faceWidth, drawCardFront);
+  drawFaceAt(context, left, top + faceHeight + gap, faceWidth, (c) => drawCardBack(c, name));
+}
 
-  const context = canvas.getContext("2d");
+function setUpCardMaker() {
+  const frontCanvas = document.querySelector("#card-front");
+  const backCanvas = document.querySelector("#card-back");
+  if (!frontCanvas || !backCanvas || !frontCanvas.getContext) return; // not on this page
+
+  const front = frontCanvas.getContext("2d");
+  const back = backCanvas.getContext("2d");
+  const card = document.querySelector("#key-card");
   const form = document.querySelector("#card-form");
   const input = document.querySelector("#card-name");
   const downloadButton = document.querySelector("#card-download");
   const shareButton = document.querySelector("#card-share");
+  let hadName = false;
 
   // The name as typed, without spaces at either end
   function getName() {
@@ -1207,11 +1268,28 @@ function setUpCardMaker() {
 
   function redraw() {
     const name = getName();
-    drawGatheredCard(context, name);
-    canvas.setAttribute("aria-label", name ? `Your Gathered card, with the name ${name} handwritten on cream paper` : "Your Gathered card, waiting for a name");
+    front.clearRect(0, 0, CARD.faceWidth, CARD.faceHeight);
+    back.clearRect(0, 0, CARD.faceWidth, CARD.faceHeight);
+    drawCardFront(front);
+    drawCardBack(back, name);
+    backCanvas.setAttribute(
+      "aria-label",
+      name
+        ? `The back of your Gathered card: ${name}, then "Open the door. Pull up a chair. Meet your people." and Est. 2026, @ga.club_`
+        : "The back of your Gathered card, waiting for a name",
+    );
     downloadButton.disabled = !name;
     shareButton.disabled = !name;
+
+    // Turn to the back when a name is first typed, and back to
+    // the front if it's cleared
+    if (name && !hadName) card.classList.add("is-flipped");
+    if (!name && hadName) card.classList.remove("is-flipped");
+    hadName = Boolean(name);
   }
+
+  // Tapping the card turns it over by hand
+  card.addEventListener("click", () => card.classList.toggle("is-flipped"));
 
   // A file name like "gathered-card-ada.png"
   function getFileName() {
@@ -1219,9 +1297,14 @@ function setUpCardMaker() {
     return `gathered-card-${safe || "you"}.png`;
   }
 
-  // The canvas as a picture file (a "blob")
+  // The story picture as a file (a "blob"), drawn on a canvas
+  // that isn't on the page
   function getPicture() {
-    return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    const story = document.createElement("canvas");
+    story.width = CARD.width;
+    story.height = CARD.height;
+    drawStory(story.getContext("2d"), getName());
+    return new Promise((resolve) => story.toBlob(resolve, "image/png"));
   }
 
   downloadButton.addEventListener("click", async () => {
@@ -1260,10 +1343,10 @@ function setUpCardMaker() {
   redraw();
   if (document.fonts) {
     Promise.all([
-      document.fonts.load(`500 44px ${CARD.serif}`),
-      document.fonts.load(`700 100px ${CARD.hand}`),
-      document.fonts.load(`600 40px ${CARD.sans}`),
-      document.fonts.load(`700 30px ${CARD.sans}`),
+      document.fonts.load(`500 104px ${CARD.serif}`),
+      document.fonts.load(`400 112px ${CARD.script}`),
+      document.fonts.load(`600 22px ${CARD.sans}`),
+      document.fonts.load(`500 24px ${CARD.sans}`),
     ]).then(redraw, redraw);
   }
 }
