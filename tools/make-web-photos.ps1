@@ -30,7 +30,7 @@ New-Item -ItemType Directory -Force $outFolder | Out-Null
 
 <#
   THE PHOTOS
-  source = the original file in images/
+  source = the original file in images/ (or a folder inside it)
   name   = the start of the new file names (lower case, no spaces)
   bright = 1.0 for most photos. Above 1.0 lifts a photo that came
            out too dark (the welcome sign photo is very dim).
@@ -41,7 +41,17 @@ $photos = @(
   @{ source = "Gathered2700.jpg";     name = "picnic-guest";       bright = 0.95 },
   @{ source = "Gathered(18of37).jpg"; name = "lunch-group";        bright = 1.05 },
   @{ source = "Gathered(4of37).jpg";  name = "lunch-welcome-sign"; bright = 1.3 },
-  @{ source = "IMG_1515.jpg";         name = "lunch-table";        bright = 1.1 }
+  @{ source = "IMG_1515.jpg";         name = "lunch-table";        bright = 1.1 },
+
+  # Added 30 December 2026 (in their own folders)
+  @{ source = "sunday-lunch-table\01-welcome-sign-and-mural.jpg";          name = "lunch-mural";        bright = 1.0 },
+  @{ source = "sunday-lunch-table\02-table-setting-with-gathered-cards.jpg"; name = "lunch-cards";        bright = 1.05 },
+  @{ source = "sunday-lunch-table\03-guests-at-the-table.jpg";             name = "lunch-guests";       bright = 1.0 },
+  @{ source = "picnic\01-standing-and-talking.jpg";                         name = "picnic-talking";     bright = 0.95 },
+  @{ source = "picnic\02-hand-raised-at-the-table.jpg";                     name = "picnic-hand-raised"; bright = 0.95 },
+  @{ source = "picnic\03-listening-at-the-table.jpg";                       name = "picnic-listening";   bright = 0.95 },
+  @{ source = "picnic\04-four-guests-at-the-table.jpg";                     name = "picnic-four-guests"; bright = 0.95 },
+  @{ source = "extra\01-conversation-in-the-park.jpg";                      name = "park-conversation";  bright = 1.0 }
 )
 
 # Each photo is saved at these widths (in pixels). The browser picks

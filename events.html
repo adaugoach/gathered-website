@@ -197,7 +197,9 @@
            TO ADD AN EVENT: copy one <article class="journal-page">
            and change its title, date, caption and photos. Each
            photo button's data-full is the bigger copy shown when
-           it's enlarged.
+           it's enlarged. Use journal-photo--wide for a landscape
+           photo and journal-photo--tall for a portrait one: the
+           photos flow into columns, so any number fits.
       ====================================================== -->
       <section
         class="section section--oxblood moments"
@@ -230,7 +232,21 @@
                 </p>
               </div>
 
-              <div class="journal-page__photos journal-page__photos--one">
+              <div class="journal-page__photos journal-page__photos--many">
+                <button
+                  class="journal-photo journal-photo--wide"
+                  type="button"
+                  data-full="images/web/picnic-four-guests-1280.jpg"
+                >
+                  <span class="visually-hidden">Enlarge photo:</span>
+                  <img
+                    src="images/web/picnic-four-guests-640.jpg"
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                    alt="Four guests seated at the long picnic table on the hilltop, with red flowers on the table and the city behind them."
+                  />
+                </button>
                 <button
                   class="journal-photo journal-photo--tall"
                   type="button"
@@ -243,6 +259,48 @@
                     height="1140"
                     loading="lazy"
                     alt="A guest in a pink dress and silk scarf at a picnic table with red flowers and a cake stand, on a hilltop above Abuja."
+                  />
+                </button>
+                <button
+                  class="journal-photo journal-photo--tall"
+                  type="button"
+                  data-full="images/web/picnic-talking-1280.jpg"
+                >
+                  <span class="visually-hidden">Enlarge photo:</span>
+                  <img
+                    src="images/web/picnic-talking-640.jpg"
+                    width="640"
+                    height="1137"
+                    loading="lazy"
+                    alt="A guest in a blue shirt standing and talking to the picnic table, which is laid with a red cloth and red roses."
+                  />
+                </button>
+                <button
+                  class="journal-photo journal-photo--tall"
+                  type="button"
+                  data-full="images/web/picnic-listening-1280.jpg"
+                >
+                  <span class="visually-hidden">Enlarge photo:</span>
+                  <img
+                    src="images/web/picnic-listening-640.jpg"
+                    width="640"
+                    height="1137"
+                    loading="lazy"
+                    alt="Guests sitting at the picnic table, listening to a man who is standing and speaking."
+                  />
+                </button>
+                <button
+                  class="journal-photo journal-photo--tall"
+                  type="button"
+                  data-full="images/web/picnic-hand-raised-1280.jpg"
+                >
+                  <span class="visually-hidden">Enlarge photo:</span>
+                  <img
+                    src="images/web/picnic-hand-raised-640.jpg"
+                    width="640"
+                    height="1137"
+                    loading="lazy"
+                    alt="Guests sitting on the grass around the long red picnic table, one of them with her hand raised."
                   />
                 </button>
               </div>
@@ -260,7 +318,7 @@
                 <p class="journal-page__caption">You're in good company.</p>
               </div>
 
-              <div class="journal-page__photos journal-page__photos--three">
+              <div class="journal-page__photos journal-page__photos--many">
                 <button
                   class="journal-photo journal-photo--wide"
                   type="button"
@@ -292,6 +350,20 @@
                 <button
                   class="journal-photo journal-photo--tall"
                   type="button"
+                  data-full="images/web/lunch-mural-1280.jpg"
+                >
+                  <span class="visually-hidden">Enlarge photo:</span>
+                  <img
+                    src="images/web/lunch-mural-640.jpg"
+                    width="640"
+                    height="1137"
+                    loading="lazy"
+                    alt="Guests eating at a round marble table under a painted mural, with the Gathered welcome sign by the window."
+                  />
+                </button>
+                <button
+                  class="journal-photo journal-photo--tall"
+                  type="button"
                   data-full="images/web/lunch-table-1280.jpg"
                 >
                   <span class="visually-hidden">Enlarge photo:</span>
@@ -301,6 +373,34 @@
                     height="1138"
                     loading="lazy"
                     alt="A round marble table set for lunch, with bowls of soup, plates of fried rice, orange drinks, a glass jug and a small Gathered card at one place."
+                  />
+                </button>
+                <button
+                  class="journal-photo journal-photo--tall"
+                  type="button"
+                  data-full="images/web/lunch-guests-1280.jpg"
+                >
+                  <span class="visually-hidden">Enlarge photo:</span>
+                  <img
+                    src="images/web/lunch-guests-640.jpg"
+                    width="640"
+                    height="1137"
+                    loading="lazy"
+                    alt="Guests at the table with plates of fried rice, in a warm room with a round lamp on the wall."
+                  />
+                </button>
+                <button
+                  class="journal-photo journal-photo--tall"
+                  type="button"
+                  data-full="images/web/lunch-cards-1280.jpg"
+                >
+                  <span class="visually-hidden">Enlarge photo:</span>
+                  <img
+                    src="images/web/lunch-cards-640.jpg"
+                    width="640"
+                    height="1137"
+                    loading="lazy"
+                    alt="Place settings around the marble table, each with a small oxblood Gathered card."
                   />
                 </button>
               </div>

@@ -1331,15 +1331,35 @@ h2 em {
   height: calc(var(--arch-w) * 0.98);
 }
 
+.arch--edge {
+  height: calc(var(--arch-w) * 0.86);
+}
+
 .arch img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* The group photo is wide: keep the faces in the middle */
-.arch--wide img {
-  object-position: 42% 50%;
+/* Where each photo is cropped, to keep the people in view */
+.arch img[src*="park-conversation"] {
+  object-position: 50% 70%;
+}
+
+.arch img[src*="lunch-guests"] {
+  object-position: 50% 78%;
+}
+
+.arch img[src*="picnic-talking"] {
+  object-position: 50% 35%;
+}
+
+.arch img[src*="picnic-hand-raised"] {
+  object-position: 50% 65%;
+}
+
+.arch img[src*="lunch-mural"] {
+  object-position: 40% 55%;
 }
 
 /* The oxblood card in the middle */
@@ -1353,11 +1373,14 @@ h2 em {
   text-align: center;
 }
 
+/* The line is in the heading serif (an exception to the
+   write-up font rule, asked for by Adaugo) */
 .arch--card p {
-  max-width: 18ch;
+  max-width: 16ch;
   margin: 0;
-  font-size: clamp(1.25rem, 2vw, 1.75rem);
-  line-height: 1.4;
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.4vw, 2.1rem);
+  line-height: 1.25;
 }
 
 .hero__more {
@@ -2614,6 +2637,28 @@ h2 em {
   grid-template-columns: 1fr 1fr;
 }
 
+/* Any number of photos: they flow into columns, like photos
+   stuck into a scrapbook. Two columns on phones, three wider. */
+.journal-page__photos--many {
+  display: block;
+  columns: 2;
+  column-gap: 0.9rem;
+  padding-top: 0.6rem; /* room for the first tape strips */
+}
+
+.journal-page__photos--many .journal-photo {
+  margin-bottom: 1.4rem; /* room for the tape on the photo below */
+  break-inside: avoid;
+}
+
+.journal-page__photos--many .journal-photo:nth-child(4n) {
+  rotate: -1deg;
+}
+
+.journal-page__photos--many .journal-photo:nth-child(5n) {
+  rotate: 1.5deg;
+}
+
 .journal-page__photos--three .journal-photo--wide {
   grid-column: 1 / -1;
 }
@@ -2664,6 +2709,26 @@ h2 em {
 
 .journal-photo img[src*="lunch-table"] {
   object-position: 50% 60%;
+}
+
+.journal-photo img[src*="picnic-talking"] {
+  object-position: 50% 35%;
+}
+
+.journal-photo img[src*="picnic-hand-raised"] {
+  object-position: 50% 65%;
+}
+
+.journal-photo img[src*="picnic-listening"] {
+  object-position: 50% 45%;
+}
+
+.journal-photo img[src*="lunch-mural"] {
+  object-position: 45% 60%;
+}
+
+.journal-photo img[src*="lunch-guests"] {
+  object-position: 50% 75%;
 }
 
 /* The tape: see-through light blue, across the top */
@@ -2744,6 +2809,11 @@ h2 em {
   .journal-page__photos--three .journal-photo--wide {
     grid-column: auto;
     margin-top: 2rem;
+  }
+
+  .journal-page__photos--many {
+    columns: 3;
+    column-gap: 1.25rem;
   }
 }
 
