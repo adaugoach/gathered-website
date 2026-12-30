@@ -168,8 +168,12 @@
 
       <!-- =====================================================
            SUGGESTIONS  (cream)
-           A button to the Tally suggestion form (suggestionForm
-           in data.js: a placeholder until the form is ready).
+           The Tally suggestion form, embedded on the page with a
+           see-through background so it sits on the cream.
+           gathered.js (section 15) loads Tally's small script,
+           which sets the form's height to fit.
+           If the form can't load, the link underneath opens it
+           on Tally (suggestionForm in data.js).
       ====================================================== -->
       <section
         class="section section--cream suggestions"
@@ -177,16 +181,26 @@
         aria-labelledby="suggestions-title"
       >
         <div class="container suggestions__inner">
-          <span class="sticker sticker--star suggestions__star" aria-hidden="true">✦</span>
           <h2 id="suggestions-title" class="section-title">Share an idea</h2>
           <p class="involved__text">
             <span class="draft">Have an idea for a gathering or an
             Experience? Tell us.</span>
           </p>
-          <div class="button-row">
-            <a class="button button--solid" data-link="suggestionForm" target="_blank" rel="noopener">
-              Share an idea
-            </a>
+          <div class="suggestions__form">
+            <iframe
+              data-tally-src="https://tally.so/embed/4aL9Mk?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+              loading="lazy"
+              width="100%"
+              height="420"
+              frameborder="0"
+              marginheight="0"
+              marginwidth="0"
+              title="Share an idea: the Gathered suggestion form"
+            ></iframe>
+            <p class="suggestions__fallback">
+              Form not showing?
+              <a data-link="suggestionForm" target="_blank" rel="noopener">Open it on Tally</a>
+            </p>
           </div>
         </div>
       </section>

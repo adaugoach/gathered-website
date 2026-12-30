@@ -787,7 +787,7 @@ h2 em {
    b. Hero line
    c. Short intro and "two ways to gather"
    d. Countdown
-   e. A few photos
+   e. A few photos (hanging polaroids)
    f. Conversation card shuffler
    g. Become a member
 ========================================================= */
@@ -1407,39 +1407,191 @@ h2 em {
   text-transform: uppercase;
 }
 
-/* ---------- e. A FEW PHOTOS ----------
-   Phones: one under the other. Tablets and up: the group photo
-   across the top, two tall photos side by side below it.
-   The tall photos are cropped to 4:5; object-position chooses
-   which part of each photo stays in view. */
-.photo-grid {
-  display: grid;
-  gap: 1.5rem;
+/* ---------- e. A FEW PHOTOS: HANGING POLAROIDS ----------
+   Each string is a thin brown line that sags a little in the
+   middle (a small SVG drawn in code). The polaroids hang from
+   it on wooden pegs, each slightly tilted from the peg.
+   It's all still: no swinging. Tap a polaroid to enlarge it.
+
+   Phones: two strings, two photos then one.
+   960px and up: the strings melt into one ("display:
+   contents"), with all three photos on a single string. */
+.polaroids {
   margin-top: 2.5rem;
 }
 
-@media (min-width: 600px) {
-  .photo-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem 1.25rem;
-  }
+.photo-string {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  padding-top: 1.1rem; /* room for the string above the pegs */
+}
 
-  .photo--wide {
-    grid-column: 1 / -1; /* spans both columns */
-  }
+.photo-string + .photo-string {
+  margin-top: 2.5rem;
+}
+
+/* The string */
+.photo-string::before,
+.polaroids::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1rem;
+  right: -1rem;
+  height: 2rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q50 22 100 4' fill='none' stroke='%235c3b31' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.polaroids::before {
+  display: none; /* only used on wide screens (below) */
+}
+
+/* A polaroid: off-white paper, a deeper bottom edge for the
+   caption, hanging from its peg */
+.polaroid {
+  position: relative;
+  flex: 0 1 auto;
+  display: block;
+  padding: 0.55rem 0.55rem 0;
+  border: 0;
+  background: #fffaf0;
+  box-shadow: 0 10px 22px rgba(35, 24, 21, 0.22);
+  color: var(--brown);
+  cursor: zoom-in;
+  transform-origin: 50% 0; /* turns from the peg */
+  rotate: -3deg;
+}
+
+.polaroid--last {
+  rotate: 2.5deg;
+}
+
+.polaroid--middle {
+  rotate: -1.5deg;
+}
+
+.polaroid--tall {
+  width: min(44%, 15rem);
+  margin-top: 0.6rem; /* the string is a little lower in the middle */
+}
+
+.polaroid--wide {
+  width: min(86%, 22rem);
+  margin-top: 0.9rem;
+}
+
+.polaroid img {
+  width: 100%;
+  object-fit: cover;
+  background-color: var(--cream-deep);
+}
+
+.polaroid--tall img {
+  aspect-ratio: 4 / 5;
+}
+
+.polaroid--wide img {
+  aspect-ratio: 4 / 3;
+}
+
+.polaroid img[src*="picnic-guest"] {
+  object-position: 50% 62%;
+}
+
+.polaroid img[src*="welcome-sign"] {
+  object-position: 72% 78%;
+}
+
+.polaroid__caption {
+  display: block;
+  padding: 0.7rem 0.2rem 0.9rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  color: var(--brown-soft);
+}
+
+/* The wooden peg, gripping the top edge on the string */
+.polaroid__peg {
+  position: absolute;
+  top: -1.05rem;
+  left: 50%;
+  width: 0.7rem;
+  height: 1.9rem;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8a6440, #c49a68 45%, #9c7448);
+  box-shadow: 0 2px 3px rgba(35, 24, 21, 0.3);
+}
+
+/* The peg's little spring */
+.polaroid__peg::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: -0.12rem;
+  right: -0.12rem;
+  height: 0.2rem;
+  background: #6b6b6b;
+  border-radius: 1px;
+}
+
+.polaroid:focus-visible {
+  outline-color: var(--oxblood);
+  outline-offset: 4px;
 }
 
 @media (min-width: 960px) {
-  .photo-grid {
-    max-width: 58rem;
+  .polaroids {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 3rem;
+    padding-top: 1.1rem;
   }
 
-  /* An editorial stagger: the last photo sits a little lower */
-  .photo-grid .photo:last-child {
-    margin-top: 4rem;
+  .polaroids::before {
+    display: block;
+  }
+
+  .photo-string {
+    display: contents; /* its polaroids join the one string */
+  }
+
+  .photo-string::before {
+    display: none;
+  }
+
+  .polaroid--tall {
+    width: 15rem;
+  }
+
+  .polaroid--wide {
+    width: 22rem;
+    margin-top: 1.6rem; /* lowest, where the string sags */
+  }
+
+  /* Order on the one string: picnic, group, welcome sign */
+  .polaroid--first {
+    order: 1;
+  }
+
+  .polaroid--middle {
+    order: 2;
+  }
+
+  .polaroid--last {
+    order: 3;
   }
 }
 
+/* Shared photo styles (used on About) */
 .photo {
   margin: 0;
 }
@@ -1452,16 +1604,6 @@ h2 em {
 .photo:not(.photo--wide) img {
   aspect-ratio: 4 / 5;
   object-fit: cover;
-}
-
-/* Keep the guest in view in the picnic photo, and the sign in
-   the welcome sign photo */
-.photo img[src*="picnic-guest"] {
-  object-position: 50% 62%;
-}
-
-.photo img[src*="welcome-sign"] {
-  object-position: 72% 78%;
 }
 
 .photo figcaption {
@@ -1489,12 +1631,6 @@ h2 em {
   .cards__inner {
     grid-template-columns: 1fr 1fr;
   }
-}
-
-.cards__intro {
-  max-width: 26rem;
-  margin: 1.5rem 0 0;
-  color: var(--on-dark-soft);
 }
 
 .deck {
@@ -2710,7 +2846,7 @@ h2 em {
    b. Founding member offer
    c. Perks, refer a friend, guests
    d. How to join
-   e. Make your membership card
+   e. Make your Gathered card
    f. FAQ
 ========================================================= */
 
@@ -2748,40 +2884,26 @@ h2 em {
   font-size: 1.75rem;
 }
 
-.plan__price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.6rem;
-  margin: 1.25rem 0 0;
-}
-
 /* Prices are in DM Sans, where the comma is easy to see */
+/* The price per month, large */
 .plan__amount {
-  font-size: clamp(2rem, 6vw, 2.6rem);
-  font-weight: 500;
-  line-height: 1;
-}
-
-.plan__per {
-  color: var(--brown-soft);
-}
-
-.plan__works-out {
   margin: 1.25rem 0 0;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(35, 24, 21, 0.15);
-  font-size: 0.9375rem;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+/* The total, underneath */
+.plan__total {
+  margin: 0.5rem 0 1.5rem;
   color: var(--brown-soft);
 }
 
-/* "By paying, you confirm..." above each Pay button.
-   margin-top: auto pushes it and the button to the bottom of
-   the card, so the three Pay buttons line up. */
+/* "By paying for any of these plans..." under the intro */
 .pay-note {
-  margin: auto 0 0.75rem;
-  padding-top: 1.25rem;
-  font-size: 0.8125rem;
+  max-width: 36rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
   color: var(--brown-soft);
 }
 
@@ -2790,24 +2912,16 @@ h2 em {
   text-underline-offset: 3px;
 }
 
+/* margin-top: auto keeps the three Pay buttons lined up at
+   the bottom of their cards */
 .plan__pay {
   align-self: flex-start;
   min-width: 8rem;
-}
-
-/* On the dark founding offer band */
-.founding .pay-note {
-  max-width: 34rem;
-  margin-top: 1rem;
-  padding-top: 0;
-  color: var(--on-dark-soft);
-}
-
-.founding .pay-note a {
-  color: var(--on-dark);
+  margin-top: auto;
 }
 
 .founding .button--solid {
+  margin-top: 1.25rem;
   min-width: 8rem;
   background-color: var(--brass);
   color: var(--brown);
@@ -2916,8 +3030,8 @@ h2 em {
 }
 
 /* ---------- d. HOW TO JOIN (olive) ----------
-   Three numbered steps. Phones: one under the other.
-   860px and up: three in a row. */
+   Three numbered steps, each with a short title. Phones: one
+   under the other. 860px and up: three in a row. */
 .join-steps {
   display: grid;
   gap: 2rem;
@@ -2952,21 +3066,20 @@ h2 em {
   color: var(--brass);
 }
 
-.join-steps p {
-  max-width: 22rem;
-  margin: 0;
-  font-size: 1.1875rem;
+.join-steps__title {
+  font-size: 1.6rem;
 }
 
-/* ---------- e. MAKE YOUR MEMBERSHIP CARD ----------
+.join-steps p {
+  margin: 0.6rem 0 0;
+  color: var(--on-dark-soft);
+}
+
+/* ---------- e. MAKE YOUR GATHERED CARD ----------
    A SIGNATURE MOMENT. The name box and buttons, and the
    picture itself (a <canvas>, drawn by gathered.js, section
    14): a scrapbook card on wood, Instagram story size. */
-.card-maker__note {
-  margin: 0.75rem 0 0;
-  font-size: 0.9375rem;
-  color: var(--brown-soft);
-}
+
 .js .card-maker {
   display: grid;
   gap: 2.5rem;
@@ -3188,20 +3301,29 @@ h2 em {
 }
 
 /* ---------- d. SHARE AN IDEA ----------
-   Centred, with a brass star sticker above the heading. */
+   The heading and line, then the embedded Tally form. The form
+   has a see-through background, so it sits on the cream. */
 .suggestions__inner {
-  text-align: center;
+  max-width: 40rem;
 }
 
-.suggestions__inner .involved__text {
-  margin-inline: auto;
+.suggestions__form {
+  margin-top: 0.5rem;
 }
 
-.suggestions__inner .button-row {
-  justify-content: center;
+.suggestions__form iframe {
+  display: block;
+  width: 100%;
+  border: 0;
 }
 
-.suggestions__star {
-  position: static;
-  margin: 0 auto 1.25rem;
+.suggestions__fallback {
+  margin: 1rem 0 0;
+  font-size: 0.875rem;
+  color: var(--brown-soft);
+}
+
+.suggestions__fallback a {
+  color: var(--oxblood);
+  text-underline-offset: 3px;
 }

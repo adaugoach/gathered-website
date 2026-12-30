@@ -15,10 +15,11 @@
    9. "Your first Gathering" scroll story (About)
   10. Coming up: calendar and event cards (Events)
   11. Moments journal (Events)
-  12. Enlarged photo (Events)
+  12. Enlarged photo (Home and Events)
   13. Plans and FAQ (Membership)
-  14. Make your membership card (Membership)
-  15. Start everything
+  14. Make your Gathered card (Membership)
+  15. Tally form (Get involved)
+  16. Start everything
 ========================================================= */
 
 /* Is the visitor's phone set to "reduce motion"? The signature
@@ -400,7 +401,7 @@ function setUpCountdown() {
 
 /* ---------------------------------------------------------
    8. CONVERSATION CARD SHUFFLER  (Home)
-   Tap the deck to draw a question from data.js. The questions
+   Tap the deck to draw a card from data.js. The questions
    are shuffled, and every one is drawn once before any repeat.
    Each new card settles at a slightly different tilt.
 --------------------------------------------------------- */
@@ -447,7 +448,8 @@ function setUpConversationCards() {
     const question = drawQuestion();
     cardsDrawn++;
 
-    // Show "Placeholder question" until the real questions are in
+    // While questionsArePlaceholders is true (and review marks are
+    // on), the card says "Placeholder question" as a reminder
     const showPlaceholderLabel = SITE.questionsArePlaceholders && SITE.showReviewMarks;
     labelElement.textContent = showPlaceholderLabel
       ? "Placeholder question"
@@ -851,8 +853,9 @@ function setUpJournal() {
 }
 
 /* ---------------------------------------------------------
-   12. ENLARGED PHOTO  (Events)
-   Tapping a journal photo opens it bigger, in a <dialog>.
+   12. ENLARGED PHOTO  (Home and Events)
+   Tapping a photo button with data-full (the Home polaroids,
+   the journal photos) opens it bigger, in a <dialog>.
    Close it with the Close button, Escape, or by tapping
    the dark area around the photo.
 --------------------------------------------------------- */
@@ -863,7 +866,7 @@ function setUpLightbox() {
   const image = document.querySelector("#lightbox-image");
   const closeButton = document.querySelector("#lightbox-close");
 
-  document.querySelectorAll(".journal-photo").forEach((button) => {
+  document.querySelectorAll("button[data-full]").forEach((button) => {
     button.addEventListener("click", () => {
       const smallImage = button.querySelector("img");
       image.src = button.dataset.full || smallImage.src;
@@ -896,15 +899,8 @@ function setUpPlansAndFaq() {
         (plan) => `
         <li class="plan">
           <h3 class="plan__name">${escapeHtml(plan.name)}</h3>
-          <p class="plan__price">
-            <span class="plan__amount">${escapeHtml(plan.price)}</span>
-            ${plan.per ? `<span class="plan__per">${escapeHtml(plan.per)}</span>` : ""}
-          </p>
-          <p class="plan__works-out">Works out at ${escapeHtml(plan.worksOut)}</p>
-          <p class="pay-note">
-            By paying, you confirm you're 18 or older and agree to our
-            <a href="about.html#house-rules">house rules</a>.
-          </p>
+          <p class="plan__amount">${escapeHtml(plan.perMonth)}</p>
+          <p class="plan__total">${escapeHtml(plan.total)}</p>
           <a class="button button--solid plan__pay" data-link="${escapeHtml(plan.payLink)}" target="_blank" rel="noopener">Pay</a>
         </li>`,
       )
@@ -929,7 +925,7 @@ function setUpPlansAndFaq() {
 }
 
 /* ---------------------------------------------------------
-   14. MAKE YOUR MEMBERSHIP CARD  (Membership)
+   14. MAKE YOUR GATHERED CARD  (Membership)
    A SIGNATURE MOMENT. The visitor types their first name and
    a scrapbook card (like inspiration 09) is drawn on the
    <canvas>: cream paper with washi tape on the corners, a
@@ -938,7 +934,6 @@ function setUpPlansAndFaq() {
    size (1080 x 1920), with the card in the middle on warm
    wood. "Download card" saves it; on phones that can,
    "Share" opens the share menu. Nothing leaves the browser.
-   Just for fun: it isn't a ticket.
 --------------------------------------------------------- */
 const CARD = {
   width: 1080, // Instagram story size
@@ -1106,7 +1101,7 @@ function drawStamp(context, x, y) {
 }
 
 // Draws the whole picture for one name
-function drawMembershipCard(context, name) {
+function drawGatheredCard(context, name) {
   const { width, height, cardWidth: cw, cardHeight: ch } = CARD;
   const random = makeRandom(21);
   context.clearRect(0, 0, width, height);
@@ -1212,16 +1207,16 @@ function setUpCardMaker() {
 
   function redraw() {
     const name = getName();
-    drawMembershipCard(context, name);
-    canvas.setAttribute("aria-label", name ? `Your membership card, with the name ${name} handwritten on cream paper` : "Your membership card, waiting for a name");
+    drawGatheredCard(context, name);
+    canvas.setAttribute("aria-label", name ? `Your Gathered card, with the name ${name} handwritten on cream paper` : "Your Gathered card, waiting for a name");
     downloadButton.disabled = !name;
     shareButton.disabled = !name;
   }
 
-  // A file name like "gathered-membership-card-ada.png"
+  // A file name like "gathered-card-ada.png"
   function getFileName() {
     const safe = getName().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    return `gathered-membership-card-${safe || "you"}.png`;
+    return `gathered-card-${safe || "you"}.png`;
   }
 
   // The canvas as a picture file (a "blob")
@@ -1274,7 +1269,35 @@ function setUpCardMaker() {
 }
 
 /* ---------------------------------------------------------
-   15. START EVERYTHING
+   15. TALLY FORM  (Get involved)
+   The suggestion form is a Tally form in an <iframe>. This
+   loads Tally's own small script, which shows the form and
+   keeps its height fitted to the questions. If the script
+   can't load, the form is shown anyway at a fixed height.
+--------------------------------------------------------- */
+function setUpTallyForm() {
+  const frames = document.querySelectorAll("iframe[data-tally-src]");
+  if (frames.length === 0) return; // not on this page
+
+  function showForms() {
+    if (typeof Tally !== "undefined") {
+      Tally.loadEmbeds();
+    } else {
+      frames.forEach((frame) => {
+        if (!frame.src) frame.src = frame.dataset.tallySrc;
+      });
+    }
+  }
+
+  const script = document.createElement("script");
+  script.src = "https://tally.so/widgets/embed.js";
+  script.onload = showForms;
+  script.onerror = showForms;
+  document.body.append(script);
+}
+
+/* ---------------------------------------------------------
+   16. START EVERYTHING
    Both script tags use "defer", so this runs once the HTML
    has loaded. Features not on the current page simply
    skip themselves.
@@ -1293,3 +1316,4 @@ setUpComingUp();
 setUpJournal();
 setUpLightbox();
 setUpCardMaker();
+setUpTallyForm();

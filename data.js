@@ -39,8 +39,9 @@ const SITE = {
     volunteerForm: "https://tally.so/r/jeLGXR",
     partnerEmail: "mailto:gatheredabuja@gmail.com",
 
+    suggestionForm: "https://tally.so/r/4aL9Mk", // also embedded on Get involved
+
     // PLACEHOLDERS: still to come
-    suggestionForm: null, // a Tally form
 
     // Paystack payment links: the "Pay" buttons (Membership)
     paystackMonthly: null,
@@ -108,17 +109,16 @@ const SITE = {
     MEMBERSHIP PLANS (Membership)
     Prices from the website copy. One plan per { ... }.
       name      the plan's name
-      price     the price, as shown
-      per       what the price is for, e.g. "a month" (or "")
-      worksOut  what it works out at per month
+      perMonth  the price per month, shown large
+      total     the total price, shown underneath
       payLink   which Paystack link (in links, above) its "Pay"
                 button opens
     Write prices with commas: "₦10,000".
   */
   plans: [
-    { name: "Monthly", price: "₦10,000", per: "a month", worksOut: "₦10,000 / month", payLink: "paystackMonthly" },
-    { name: "Two months", price: "₦18,000", per: "for two months", worksOut: "₦9,000 / month", payLink: "paystackTwoMonths" },
-    { name: "Annual", price: "₦100,000", per: "a year", worksOut: "about ₦8,330 / month", payLink: "paystackAnnual" },
+    { name: "Monthly", perMonth: "₦10,000 / month", total: "₦10,000 a month", payLink: "paystackMonthly" },
+    { name: "Two months", perMonth: "₦9,000 / month", total: "₦18,000 for two months", payLink: "paystackTwoMonths" },
+    { name: "Annual", perMonth: "₦8,333 / month", total: "₦100,000 a year", payLink: "paystackAnnual" },
   ],
 
   /*
@@ -169,23 +169,33 @@ const SITE = {
 
   /*
     CONVERSATION CARDS (Home)
-    One question per line, in quotes, each followed by a comma.
-    Every question is drawn once before any repeats.
-
-    PLACEHOLDERS: these are stand-ins until Adaugo sends the real
-    questions. While questionsArePlaceholders is true (and review
-    marks are on), each card says "Placeholder question".
-    Set it to false once the real questions are in.
+    20 questions, one per line, in quotes, each followed by a
+    comma. Every question is drawn once before any repeats.
+    questionsArePlaceholders: set it back to true only if these
+    are ever swapped for stand-ins (cards then say "Placeholder
+    question" while review marks are on).
   */
-  questionsArePlaceholders: true,
+  questionsArePlaceholders: false,
   conversationQuestions: [
-    "What's something you've always wanted to try but never had the people to do it with?",
-    "What's your favourite spot in Abuja that most people don't know about?",
-    "What did you love doing as a child that you'd still enjoy now?",
-    "What's the best meal you've had this year?",
-    "If you could learn one new skill this month, what would it be?",
-    "What's a small thing that always makes your week better?",
-    "Where would you go on a road trip from Abuja?",
-    "What's something you changed your mind about recently?",
+    "If you had a free Saturday in Abuja, how would you spend it?",
+    "What's a small thing that instantly makes your day better?",
+    "What's a song that takes you straight back to a moment in your life?",
+    "What's the most interesting conversation you've had with a stranger?",
+    "What's a hill you're willing to die on?",
+    "What did you want to be as a child, and how close did you get?",
+    "What's something you're quietly proud of?",
+    "What's something people often get wrong about you?",
+    "If your friends described you in three words, what would they say? Would you agree?",
+    "What's harder for you: making new friends or keeping old ones?",
+    "What does a good friendship look like to you?",
+    "What's the best advice you've ever ignored?",
+    "What's something you changed your mind about this past year?",
+    "What's a risk you took that changed your life?",
+    "What's a place that feels like home to you, and why?",
+    "Who shaped who you are today, and do they know it?",
+    "When did you last feel completely like yourself?",
+    "What's the kindest thing a stranger has done for you?",
+    "What's one thing you'd tell yourself a year ago?",
+    "What are you most looking forward to this year?",
   ],
 };
