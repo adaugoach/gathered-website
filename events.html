@@ -96,37 +96,221 @@
       >
         <div class="container">
           <h1 id="page-title" class="page-header__title"><em>Events</em></h1>
-          <p class="dev-note">Step 5 fills in this page.</p>
         </div>
       </section>
 
       <!-- =====================================================
            COMING UP  (cream)
+           gathered.js (section 10) fills in the calendar and the
+           event cards:
+           - Monthly Gatherings come from the same rules as the
+             countdown on Home (monthlyGatherings in data.js),
+             so both pages always agree.
+           - Experiences come from experiences in data.js.
       ====================================================== -->
       <section
-        class="section section--cream"
+        class="section section--cream coming-up"
         id="coming-up"
         aria-labelledby="coming-up-title"
       >
         <div class="container">
+          <p class="eyebrow">First Saturday of every month</p>
           <h2 id="coming-up-title" class="section-title">Coming <em>up</em></h2>
-          <p class="dev-note">Step 5 adds the month calendar and expandable event cards.</p>
+          <p class="coming-up__intro">
+            <span class="draft">There are two ways to gather with us: the
+            Monthly Gathering, on the first Saturday of every month, and
+            Experiences, every two months.</span>
+          </p>
+          <p class="coming-up__hint js-only">
+            <span class="draft">Tap a marked date or a card for the details.</span>
+          </p>
+
+          <div class="coming-up__inner js-only">
+            <!-- THE MONTH CALENDAR -->
+            <div class="calendar" id="calendar">
+              <div class="calendar__head">
+                <button class="calendar__arrow" type="button" id="calendar-prev" aria-label="Previous month">
+                  <span aria-hidden="true">←</span>
+                </button>
+                <!-- aria-live: screen readers hear the new month -->
+                <h3 class="calendar__month" id="calendar-month" aria-live="polite">Month</h3>
+                <button class="calendar__arrow" type="button" id="calendar-next" aria-label="Next month">
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <!-- gathered.js puts the days of the month in here -->
+              <table class="calendar__grid" aria-labelledby="calendar-month">
+                <thead>
+                  <tr>
+                    <th scope="col"><abbr title="Monday">Mon</abbr></th>
+                    <th scope="col"><abbr title="Tuesday">Tue</abbr></th>
+                    <th scope="col"><abbr title="Wednesday">Wed</abbr></th>
+                    <th scope="col"><abbr title="Thursday">Thu</abbr></th>
+                    <th scope="col"><abbr title="Friday">Fri</abbr></th>
+                    <th scope="col"><abbr title="Saturday">Sat</abbr></th>
+                    <th scope="col"><abbr title="Sunday">Sun</abbr></th>
+                  </tr>
+                </thead>
+                <tbody id="calendar-days"></tbody>
+              </table>
+
+              <ul class="calendar__key">
+                <li><span class="calendar__swatch calendar__swatch--monthly" aria-hidden="true"></span> Monthly Gathering</li>
+                <li><span class="calendar__swatch calendar__swatch--experience" aria-hidden="true"></span> Experience</li>
+              </ul>
+            </div>
+
+            <!-- THE EVENT CARDS: each one opens to show its details -->
+            <div class="event-cards" id="event-cards"></div>
+          </div>
         </div>
       </section>
 
       <!-- =====================================================
-           MOMENTS  (oxblood)
+           MOMENTS JOURNAL  (oxblood)
+           A SIGNATURE MOMENT. Past events as pages in a scrapbook
+           journal: swipe sideways (or use the arrows), and tap a
+           photo to enlarge it. gathered.js, sections 11 and 12.
+
+           TO ADD AN EVENT: copy one <article class="journal-page">
+           and change its title, date, caption and photos. Each
+           photo button's data-full is the bigger copy shown when
+           it's enlarged.
       ====================================================== -->
       <section
-        class="section section--oxblood"
+        class="section section--oxblood moments"
         id="moments"
         aria-labelledby="moments-title"
       >
         <div class="container">
           <h2 id="moments-title" class="section-title"><em>Moments</em></h2>
-          <p class="dev-note">Step 5 adds the journal: the picnic (August 2026) and the Sunday Lunch Table (October 2026).</p>
+          <p class="moments__intro">
+            We hosted our first gathering, a picnic, in August 2026,
+            followed by our Sunday Lunch Table in October.
+          </p>
+        </div>
+
+        <div class="journal" id="journal">
+          <div
+            class="journal__pages"
+            id="journal-pages"
+            role="region"
+            aria-label="Moments journal: swipe sideways or use the arrows"
+            tabindex="0"
+          >
+            <!-- PAGE: THE PICNIC -->
+            <article class="journal-page" aria-labelledby="moment-picnic">
+              <div class="journal-page__words">
+                <p class="journal-page__stamp">August<br />2026</p>
+                <h3 class="journal-page__title" id="moment-picnic">The <em>picnic</em></h3>
+                <p class="journal-page__caption">
+                  <span class="draft">Our first gathering.</span>
+                </p>
+              </div>
+
+              <div class="journal-page__photos journal-page__photos--one">
+                <button
+                  class="journal-photo journal-photo--tall"
+                  type="button"
+                  data-full="images/web/picnic-guest-1280.jpg"
+                >
+                  <span class="visually-hidden">Enlarge photo:</span>
+                  <img
+                    src="images/web/picnic-guest-640.jpg"
+                    width="640"
+                    height="1140"
+                    loading="lazy"
+                    alt="A guest in a pink dress and silk scarf at a picnic table with red flowers and a cake stand, on a hilltop above Abuja."
+                  />
+                </button>
+              </div>
+
+              <!-- Stickers: only for looks -->
+              <span class="sticker sticker--star" aria-hidden="true">✦</span>
+              <span class="sticker sticker--dot" aria-hidden="true"></span>
+            </article>
+
+            <!-- PAGE: THE SUNDAY LUNCH TABLE -->
+            <article class="journal-page" aria-labelledby="moment-lunch">
+              <div class="journal-page__words">
+                <p class="journal-page__stamp">October<br />2026</p>
+                <h3 class="journal-page__title" id="moment-lunch">Sunday Lunch <em>Table</em></h3>
+                <p class="journal-page__caption">You're in good company.</p>
+              </div>
+
+              <div class="journal-page__photos journal-page__photos--three">
+                <button
+                  class="journal-photo journal-photo--wide"
+                  type="button"
+                  data-full="images/web/lunch-group-1280.jpg"
+                >
+                  <span class="visually-hidden">Enlarge photo:</span>
+                  <img
+                    src="images/web/lunch-group-640.jpg"
+                    width="640"
+                    height="360"
+                    loading="lazy"
+                    alt="Six guests smiling and posing together in front of a painted mural at the Sunday Lunch Table."
+                  />
+                </button>
+                <button
+                  class="journal-photo journal-photo--tall"
+                  type="button"
+                  data-full="images/web/lunch-welcome-sign-1280.jpg"
+                >
+                  <span class="visually-hidden">Enlarge photo:</span>
+                  <img
+                    src="images/web/lunch-welcome-sign-640.jpg"
+                    width="640"
+                    height="1140"
+                    loading="lazy"
+                    alt="A sign on an iron easel reading &quot;Welcome to Gathered. You're in good company&quot;, beside a bamboo plant."
+                  />
+                </button>
+                <button
+                  class="journal-photo journal-photo--tall"
+                  type="button"
+                  data-full="images/web/lunch-table-1280.jpg"
+                >
+                  <span class="visually-hidden">Enlarge photo:</span>
+                  <img
+                    src="images/web/lunch-table-640.jpg"
+                    width="640"
+                    height="1138"
+                    loading="lazy"
+                    alt="A round marble table set for lunch, with bowls of soup, plates of fried rice, orange drinks, a glass jug and a small Gathered card at one place."
+                  />
+                </button>
+              </div>
+
+              <span class="sticker sticker--star sticker--right" aria-hidden="true">✦</span>
+              <span class="sticker sticker--dot sticker--low" aria-hidden="true"></span>
+            </article>
+          </div>
+
+          <!-- The arrows and the page count (only with JavaScript) -->
+          <div class="journal__nav container js-only">
+            <button class="journal__arrow" type="button" id="journal-prev" aria-label="Previous page">
+              <span aria-hidden="true">←</span>
+            </button>
+            <p class="journal__count" id="journal-count" aria-live="polite">Page 1 of 2</p>
+            <button class="journal__arrow" type="button" id="journal-next" aria-label="Next page">
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
       </section>
+
+      <!-- =====================================================
+           ENLARGED PHOTO
+           A <dialog>: the browser keeps keyboard focus inside it
+           and closes it with Escape. gathered.js, section 12.
+      ====================================================== -->
+      <dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
+        <button class="lightbox__close" type="button" id="lightbox-close">Close</button>
+        <img class="lightbox__image" id="lightbox-image" src="data:," alt="" />
+      </dialog>
     </main>
 
     <!-- =====================================================

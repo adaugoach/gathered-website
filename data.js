@@ -4,8 +4,12 @@
    This is the file to edit when details change.
    You shouldn't need to touch gathered.js for everyday updates.
 
-   Later steps will add events, plans, FAQ and conversation
-   questions here too.
+   What is where:
+   - links             every link on the site
+   - monthlyGatherings the dates (Home countdown and Events calendar)
+   - experiences       the Experiences (Events)
+   - doorLaterLine     the Welcome door (Home)
+   - conversationQuestions  the conversation cards (Home)
 ========================================================= */
 
 const SITE = {
@@ -63,6 +67,38 @@ const SITE = {
     skip: [],
     changes: {},
   },
+
+  /*
+    EXPERIENCES (Events: the calendar and the event cards)
+    One Experience per { ... }, each followed by a comma.
+    Dates are written year-month-day: "2027-03-20".
+    Leave out anything you don't know yet, or write null.
+
+      name      what it is, e.g. "Tennis social"
+      date      the day: it's marked on the calendar
+      time      e.g. "4pm" (optional)
+      venue     where (optional; the copy says venues are shared
+                with members and ticket holders before each event)
+      price     the ticket price, e.g. "₦..." (optional)
+      details   a sentence or two about it (optional)
+      ticketLink  a link to buy tickets, or null (optional)
+
+    Example, ready to copy:
+      {
+        name: "Tennis social",
+        date: "2027-03-20",
+        time: "4pm",
+        venue: null,
+        price: null,
+        details: "An afternoon of doubles, then drinks.",
+        ticketLink: null,
+      },
+
+    PLACEHOLDER: while this list is empty, the Events page shows one
+    "The next Experience: name, date and venue to come" card.
+    Past Experiences drop off by themselves after their date.
+  */
+  experiences: [],
 
   /*
     WELCOME DOOR (Home)

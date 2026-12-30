@@ -13,7 +13,10 @@
    7. Countdown (Home)
    8. Conversation card shuffler (Home)
    9. "Your first Gathering" scroll story (About)
-  10. Start everything
+  10. Coming up: calendar and event cards (Events)
+  11. Moments journal (Events)
+  12. Enlarged photo (Events)
+  13. Start everything
 ========================================================= */
 
 /* Is the visitor's phone set to "reduce motion"? The signature
@@ -250,8 +253,8 @@ function setUpWelcomeDoor() {
    - months listed in "skip" are left out
    - months listed in "changes" use that date instead
    If today IS the day, it shows "Today".
-   (The Events calendar in a later step will use the same
-   getNextMonthlyGathering function, so both always agree.)
+   (The Events calendar uses the same getMonthlyGatheringInMonth
+   function, so both pages always agree.)
 --------------------------------------------------------- */
 
 // Turns "2027-02-06" into a date (at midnight, local time).
@@ -279,51 +282,67 @@ function getMonthKey(year, month) {
   return `${year}-${String(month + 1).padStart(2, "0")}`;
 }
 
-// Returns { date, days } for the next Monthly Gathering from today
-// on, or null if there isn't one in the next two years (for
-// example, if every month is skipped).
-function getNextMonthlyGathering(today) {
+// The Monthly Gathering in one month (month: 0 = January), using
+// the rules in data.js, or null if that month has none.
+// The countdown (Home) and the calendar (Events) both use this,
+// so they always agree.
+function getMonthlyGatheringInMonth(year, month) {
   const settings = SITE.monthlyGatherings || {};
   const skip = settings.skip || [];
   const changes = settings.changes || {};
   const startDate = parseDate(settings.startDate) || new Date(0);
+  const key = getMonthKey(year, month);
 
-  // Start of today (midnight), so the time of day doesn't matter
-  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  if (skip.includes(key)) return null;
 
-  // Check month by month, beginning with whichever is later:
-  // this month, or the month of the start date
-  const from = start > startDate ? start : startDate;
-
-  for (let monthsAhead = 0; monthsAhead < 24; monthsAhead++) {
-    // The month we're checking. (Date() turns "month 13" into
-    // February of the next year, so this works across new year.)
-    const monthStart = new Date(from.getFullYear(), from.getMonth() + monthsAhead, 1);
-    const year = monthStart.getFullYear();
-    const month = monthStart.getMonth();
-    const key = getMonthKey(year, month);
-
-    if (skip.includes(key)) continue;
-
-    let date = getFirstSaturday(year, month);
-    if (changes[key]) {
-      const changed = parseDate(changes[key]);
-      if (changed) {
-        date = changed;
-      } else {
-        console.warn(`data.js: "${changes[key]}" for ${key} isn't a date like "2027-05-08", so the first Saturday is used.`);
-      }
-    }
-
-    if (date >= startDate && date >= start) {
-      // Whole days between the two dates (Math.round copes with
-      // clocks changing for summer time in some countries)
-      const days = Math.round((date - start) / (1000 * 60 * 60 * 24));
-      return { date: date, days: days };
+  let date = getFirstSaturday(year, month);
+  if (changes[key]) {
+    const changed = parseDate(changes[key]);
+    if (changed) {
+      date = changed;
+    } else {
+      console.warn(`data.js: "${changes[key]}" for ${key} isn't a date like "2027-05-08", so the first Saturday is used.`);
     }
   }
 
-  return null;
+  // Nothing before the start date
+  return date >= startDate ? date : null;
+}
+
+// Start of a day (midnight), so the time of day doesn't matter
+function startOfDay(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+// The next few Monthly Gatherings from today on (today included),
+// as a list of dates. Looks up to two years ahead.
+function getUpcomingMonthlyGatherings(today, howMany) {
+  const start = startOfDay(today);
+  const found = [];
+
+  for (let monthsAhead = 0; monthsAhead < 24 && found.length < howMany; monthsAhead++) {
+    // The month we're checking. (Date() turns "month 13" into
+    // February of the next year, so this works across new year.)
+    const monthStart = new Date(start.getFullYear(), start.getMonth() + monthsAhead, 1);
+    const date = getMonthlyGatheringInMonth(monthStart.getFullYear(), monthStart.getMonth());
+    if (date && date >= start) found.push(date);
+  }
+
+  return found;
+}
+
+// Whole days from one date to another (Math.round copes with
+// clocks changing for summer time in some countries)
+function daysBetween(from, to) {
+  return Math.round((startOfDay(to) - startOfDay(from)) / (1000 * 60 * 60 * 24));
+}
+
+// Returns { date, days } for the next Monthly Gathering, or null
+// if there isn't one in the next two years (for example, if
+// every month is skipped).
+function getNextMonthlyGathering(today) {
+  const [date] = getUpcomingMonthlyGatherings(today, 1);
+  return date ? { date: date, days: daysBetween(today, date) } : null;
 }
 
 function setUpCountdown() {
@@ -516,7 +535,348 @@ function setUpScrollStory() {
 }
 
 /* ---------------------------------------------------------
-   10. START EVERYTHING
+   10. COMING UP: CALENDAR AND EVENT CARDS  (Events)
+   - The calendar shows one month at a time, starting with
+     the month of the next Monthly Gathering. The arrows go
+     back to this month and up to a year ahead.
+   - Monthly Gatherings come from getMonthlyGatheringInMonth
+     (section 7), the same rules as the Home countdown.
+   - Experiences come from SITE.experiences in data.js. While
+     that list is empty, one placeholder card is shown.
+   - The cards are <details> elements: the browser opens and
+     closes them. Tapping a marked date opens its card.
+--------------------------------------------------------- */
+const UPCOMING_GATHERING_CARDS = 3; // how many Monthly Gathering cards to show
+const CALENDAR_MONTHS_AHEAD = 12; // how far ahead the arrows go
+
+// Makes text from data.js safe to put inside HTML
+function escapeHtml(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+// "2027-02-06": used for card ids, so a date can link to its card
+function getDateKey(date) {
+  return `${getMonthKey(date.getFullYear(), date.getMonth())}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+function formatLongDate(date) {
+  return date.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+
+// Builds the list of upcoming events, in date order:
+// { type, date, key, ...details }. Undated (placeholder)
+// Experiences go at the end.
+function getUpcomingEvents(today) {
+  const events = [];
+
+  getUpcomingMonthlyGatherings(today, UPCOMING_GATHERING_CARDS).forEach((date) => {
+    events.push({ type: "monthly", date: date, key: getDateKey(date) });
+  });
+
+  const experiences = SITE.experiences || [];
+  experiences.forEach((experience, index) => {
+    const date = experience.date ? parseDate(experience.date) : null;
+    if (experience.date && !date) {
+      console.warn(`data.js: the Experience date "${experience.date}" isn't a date like "2027-03-20".`);
+    }
+    if (date && date < startOfDay(today)) return; // already happened
+    events.push({ type: "experience", date: date, key: date ? getDateKey(date) : `experience-${index}`, ...experience });
+  });
+
+  // No Experiences in data.js yet: one placeholder card
+  if (experiences.length === 0) {
+    events.push({ type: "experience", date: null, key: "experience-next", isPlaceholder: true });
+  }
+
+  // Dated events first, earliest first; undated at the end
+  events.sort((a, b) => {
+    if (!a.date) return 1;
+    if (!b.date) return -1;
+    return a.date - b.date;
+  });
+
+  return events;
+}
+
+// The HTML for one event card
+function makeEventCard(event) {
+  const isMonthly = event.type === "monthly";
+  const day = event.date ? event.date.getDate() : "–";
+  const month = event.date ? event.date.toLocaleDateString("en-GB", { month: "short" }) : "Soon";
+
+  let title;
+  let when;
+  let body;
+
+  if (isMonthly) {
+    // All wording from the copy
+    title = "The Monthly <em>Gathering</em>";
+    when = formatLongDate(event.date);
+    body = `
+      <p>A relaxed meetup with small chops, drinks and a few light activities to get people talking. No pressure, no agenda.</p>
+      <dl class="event-card__facts">
+        <div><dt>Where</dt><dd>We share the venue with members and ticket holders before each event.</dd></div>
+        <div><dt>Members</dt><dd>Included</dd></div>
+        <div><dt>Guests</dt><dd>₦15,000</dd></div>
+      </dl>
+      <a class="button button--solid" href="membership.html">Become a member</a>`;
+  } else if (event.isPlaceholder) {
+    // PLACEHOLDER until the first Experience is in data.js
+    title = "The next <em>Experience</em>";
+    when = `<span class="draft">Name, date and venue to come</span>`;
+    body = `
+      <p>Something bigger to look forward to. Spots are limited, and we announce each one about two months ahead so you can plan for it.</p>
+      <dl class="event-card__facts">
+        <div><dt>Members</dt><dd>10% off Experience tickets, and first access before they open to everyone</dd></div>
+        <div><dt>Guests</dt><dd>Experiences are ticketed separately for everyone.</dd></div>
+      </dl>`;
+  } else {
+    // An Experience from data.js
+    title = escapeHtml(event.name || "Experience");
+    when = event.date ? formatLongDate(event.date) : "Date to come";
+    if (event.time) when += ` · ${escapeHtml(event.time)}`;
+
+    const facts = [];
+    facts.push(`<div><dt>Where</dt><dd>${event.venue ? escapeHtml(event.venue) : "We share the venue with members and ticket holders before each event."}</dd></div>`);
+    if (event.price) facts.push(`<div><dt>Tickets</dt><dd>${escapeHtml(event.price)}</dd></div>`);
+    facts.push(`<div><dt>Members</dt><dd>10% off, and first access before tickets open to everyone</dd></div>`);
+
+    body = `
+      ${event.details ? `<p>${escapeHtml(event.details)}</p>` : ""}
+      <dl class="event-card__facts">${facts.join("")}</dl>
+      ${event.ticketLink ? `<a class="button button--solid" href="${escapeHtml(event.ticketLink)}" target="_blank" rel="noopener">Get tickets</a>` : ""}`;
+  }
+
+  return `
+    <details class="event-card event-card--${event.type}" id="event-${event.key}">
+      <summary class="event-card__summary">
+        <span class="event-card__date" aria-hidden="true">
+          <span class="event-card__day">${day}</span>
+          <span class="event-card__month">${month}</span>
+        </span>
+        <span class="event-card__heading">
+          <span class="event-card__type">${isMonthly ? "Monthly Gathering" : "Experience"}</span>
+          <span class="event-card__title">${title}</span>
+          <span class="event-card__when">${when}</span>
+        </span>
+        <span class="event-card__toggle" aria-hidden="true"></span>
+      </summary>
+      <div class="event-card__body">${body}</div>
+    </details>`;
+}
+
+// Opens a card and brings it into view (used by the calendar dates)
+function openEventCard(id) {
+  const card = document.getElementById(id);
+  if (!card) return false;
+  card.open = true;
+  card.scrollIntoView({ block: "nearest" });
+  card.querySelector("summary").focus();
+  return true;
+}
+
+function setUpComingUp() {
+  const cardsElement = document.querySelector("#event-cards");
+  if (!cardsElement) return; // not on this page
+
+  const today = new Date();
+  const events = getUpcomingEvents(today);
+
+  // 1. The cards
+  cardsElement.innerHTML = events.map(makeEventCard).join("");
+
+  // 2. The calendar
+  const daysElement = document.querySelector("#calendar-days");
+  const monthElement = document.querySelector("#calendar-month");
+  const prevButton = document.querySelector("#calendar-prev");
+  const nextButton = document.querySelector("#calendar-next");
+
+  // The months the arrows can reach: from this month to a year ahead
+  const firstMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  const lastMonth = new Date(today.getFullYear(), today.getMonth() + CALENDAR_MONTHS_AHEAD, 1);
+
+  // Start on the month of the next event, if there is one
+  const firstDated = events.find((event) => event.date);
+  let shown = firstDated ? new Date(firstDated.date.getFullYear(), firstDated.date.getMonth(), 1) : firstMonth;
+  if (shown > lastMonth) shown = firstMonth;
+
+  function showMonth() {
+    const year = shown.getFullYear();
+    const month = shown.getMonth();
+    monthElement.textContent = shown.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+
+    // What's on, day by day, this month
+    const onThisMonth = {};
+    const gathering = getMonthlyGatheringInMonth(year, month);
+    if (gathering) onThisMonth[gathering.getDate()] = { type: "monthly", label: "Monthly Gathering", key: getDateKey(gathering) };
+
+    (SITE.experiences || []).forEach((experience) => {
+      const date = experience.date ? parseDate(experience.date) : null;
+      if (date && date.getFullYear() === year && date.getMonth() === month) {
+        onThisMonth[date.getDate()] = { type: "experience", label: experience.name || "Experience", key: getDateKey(date) };
+      }
+    });
+
+    // Monday is the first column. getDay(): Sunday = 0 ... Saturday = 6
+    const blanksBefore = (new Date(year, month, 1).getDay() + 6) % 7;
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const todayKey = getDateKey(today);
+
+    let html = "<tr>";
+    for (let i = 0; i < blanksBefore; i++) html += "<td></td>";
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const column = (blanksBefore + day - 1) % 7;
+      if (column === 0 && day !== 1) html += "</tr><tr>";
+
+      const date = new Date(year, month, day);
+      const isToday = getDateKey(date) === todayKey;
+      const event = onThisMonth[day];
+      const todayClass = isToday ? " is-today" : "";
+
+      if (event) {
+        // Only past events have no card; those aren't links
+        const hasCard = Boolean(document.getElementById(`event-${event.key}`));
+        const label = `<span class="visually-hidden">, ${escapeHtml(event.label)}</span>`;
+        const mark = `<span class="calendar__label" aria-hidden="true">${event.type === "monthly" ? "Gathering" : "Experience"}</span>`;
+        html += hasCard
+          ? `<td class="calendar__day calendar__day--${event.type}${todayClass}"><a href="#event-${event.key}" data-card="event-${event.key}"><span class="calendar__number">${day}</span>${label}${mark}</a></td>`
+          : `<td class="calendar__day calendar__day--${event.type} is-past${todayClass}"><span class="calendar__number">${day}</span>${label}${mark}</td>`;
+      } else {
+        html += `<td class="calendar__day${todayClass}"><span class="calendar__number">${day}</span>${isToday ? '<span class="visually-hidden">, today</span>' : ""}</td>`;
+      }
+    }
+
+    const blanksAfter = (7 - ((blanksBefore + daysInMonth) % 7)) % 7;
+    for (let i = 0; i < blanksAfter; i++) html += "<td></td>";
+    html += "</tr>";
+    daysElement.innerHTML = html;
+
+    prevButton.disabled = shown <= firstMonth;
+    nextButton.disabled = shown >= lastMonth;
+  }
+
+  prevButton.addEventListener("click", () => {
+    shown = new Date(shown.getFullYear(), shown.getMonth() - 1, 1);
+    showMonth();
+  });
+
+  nextButton.addEventListener("click", () => {
+    shown = new Date(shown.getFullYear(), shown.getMonth() + 1, 1);
+    showMonth();
+  });
+
+  // Tapping a marked date opens its card
+  daysElement.addEventListener("click", (event) => {
+    const link = event.target.closest("a[data-card]");
+    if (!link) return;
+    event.preventDefault();
+    openEventCard(link.dataset.card);
+  });
+
+  showMonth();
+
+  // A link from another page straight to a card (events.html#event-...)
+  if (location.hash.startsWith("#event-")) openEventCard(location.hash.slice(1));
+}
+
+/* ---------------------------------------------------------
+   11. MOMENTS JOURNAL  (Events)
+   A SIGNATURE MOMENT. The pages sit in a row that scrolls
+   sideways: a swipe on phones, or the arrows. CSS "scroll
+   snap" makes each page settle in the middle, and the page
+   in view straightens up (the others keep a slight tilt).
+--------------------------------------------------------- */
+function setUpJournal() {
+  const pagesElement = document.querySelector("#journal-pages");
+  if (!pagesElement) return; // not on this page
+
+  const pages = [...pagesElement.querySelectorAll(".journal-page")];
+  const prevButton = document.querySelector("#journal-prev");
+  const nextButton = document.querySelector("#journal-next");
+  const countElement = document.querySelector("#journal-count");
+  let current = 0;
+
+  function goToPage(index) {
+    const page = pages[index];
+    if (!page) return;
+    // Scroll the row so the page sits in the middle
+    const left = page.offsetLeft - (pagesElement.clientWidth - page.offsetWidth) / 2;
+    pagesElement.scrollTo({ left: left, behavior: prefersReducedMotion ? "auto" : "smooth" });
+  }
+
+  function markCurrent(index) {
+    current = index;
+    pages.forEach((page, i) => page.classList.toggle("is-current", i === index));
+    countElement.textContent = `Page ${index + 1} of ${pages.length}`;
+    prevButton.disabled = index === 0;
+    nextButton.disabled = index === pages.length - 1;
+  }
+
+  // Watch which page is mostly in view
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) markCurrent(pages.indexOf(entry.target));
+      });
+    },
+    { root: pagesElement, threshold: 0.6 },
+  );
+  pages.forEach((page) => observer.observe(page));
+
+  prevButton.addEventListener("click", () => goToPage(current - 1));
+  nextButton.addEventListener("click", () => goToPage(current + 1));
+
+  // Arrow keys work when the journal has keyboard focus
+  pagesElement.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goToPage(current + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goToPage(current - 1);
+    }
+  });
+
+  markCurrent(0);
+}
+
+/* ---------------------------------------------------------
+   12. ENLARGED PHOTO  (Events)
+   Tapping a journal photo opens it bigger, in a <dialog>.
+   Close it with the Close button, Escape, or by tapping
+   the dark area around the photo.
+--------------------------------------------------------- */
+function setUpLightbox() {
+  const lightbox = document.querySelector("#lightbox");
+  if (!lightbox) return; // not on this page
+
+  const image = document.querySelector("#lightbox-image");
+  const closeButton = document.querySelector("#lightbox-close");
+
+  document.querySelectorAll(".journal-photo").forEach((button) => {
+    button.addEventListener("click", () => {
+      const smallImage = button.querySelector("img");
+      image.src = button.dataset.full || smallImage.src;
+      image.alt = smallImage.alt;
+      lightbox.showModal();
+    });
+  });
+
+  closeButton.addEventListener("click", () => lightbox.close());
+
+  // A tap on the dark area (the dialog itself, not the photo) closes it
+  lightbox.addEventListener("click", (event) => {
+    if (event.target === lightbox) lightbox.close();
+  });
+}
+
+/* ---------------------------------------------------------
+   13. START EVERYTHING
    Both script tags use "defer", so this runs once the HTML
    has loaded. Features not on the current page simply
    skip themselves.
@@ -530,3 +890,6 @@ setUpWelcomeDoor();
 setUpCountdown();
 setUpConversationCards();
 setUpScrollStory();
+setUpComingUp();
+setUpJournal();
+setUpLightbox();

@@ -18,6 +18,7 @@
    11. Shared pieces (helpers, text links, ticker)
    12. Home page
    13. About page
+   14. Events page
 
    MOVEMENT RULE: the page itself stays still (no fade-ins, no
    sliding menus, no lifting buttons). Movement is kept only for
@@ -1938,4 +1939,714 @@ h2 em {
 
 .sharing__text .button-row {
   margin-top: 2rem;
+}
+
+/* =========================================================
+   14. EVENTS PAGE
+   a. Coming up: layout
+   b. The month calendar
+   c. The event cards
+   d. Moments journal
+   e. Enlarged photo
+========================================================= */
+
+/* ---------- a. COMING UP: LAYOUT ----------
+   Phones: the calendar, then the cards.
+   960px and up: the calendar on the left, the cards on the right. */
+.coming-up__intro {
+  max-width: 36rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.1875rem;
+}
+
+.coming-up__hint {
+  margin: 0.75rem 0 0;
+  color: var(--brown-soft);
+}
+
+.coming-up__inner {
+  margin-top: 2.5rem;
+}
+
+.js .coming-up__inner {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 960px) {
+  .js .coming-up__inner {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
+/* ---------- b. THE MONTH CALENDAR ----------
+   Thin lines like a printed calendar (inspiration 07), on a
+   slightly darker cream. Monthly Gatherings are oxblood circles,
+   Experiences light blue. */
+.calendar {
+  padding: 1.25rem 1rem 1rem;
+  background-color: var(--cream-deep);
+  border: 1px solid rgba(35, 24, 21, 0.15);
+}
+
+.calendar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.calendar__month {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  text-align: center;
+}
+
+.calendar__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(35, 24, 21, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background-color 0.2s ease;
+}
+
+.calendar__arrow:hover:not(:disabled) {
+  background-color: var(--cream);
+}
+
+.calendar__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.calendar__grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* seven equal columns */
+}
+
+.calendar__grid th {
+  padding-bottom: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+}
+
+.calendar__grid abbr {
+  text-decoration: none;
+}
+
+.calendar__grid td {
+  height: 3.25rem;
+  padding: 0.3rem;
+  border: 1px solid rgba(35, 24, 21, 0.14);
+  vertical-align: top;
+  font-size: 0.8125rem;
+}
+
+.calendar__number {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Today: a thin ring */
+.calendar__day.is-today .calendar__number {
+  box-shadow: inset 0 0 0 1px var(--brown);
+}
+
+/* A marked date: the whole square is the link */
+.calendar__day a {
+  display: block;
+  height: 100%;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.calendar__day--monthly .calendar__number {
+  background-color: var(--oxblood);
+  color: var(--cream);
+}
+
+.calendar__day--experience .calendar__number {
+  background-color: var(--sky);
+  color: var(--brown);
+}
+
+.calendar__day a:hover .calendar__number {
+  background-color: var(--brown);
+  color: var(--cream);
+}
+
+.calendar__day.is-past .calendar__number {
+  opacity: 0.45;
+}
+
+/* The small word under a marked date: only on wider screens */
+.calendar__label {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .calendar {
+    padding: 1.75rem 1.5rem 1.25rem;
+  }
+
+  .calendar__grid td {
+    height: 4.75rem;
+  }
+
+  .calendar__label {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--oxblood);
+  }
+}
+
+.calendar__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8125rem;
+  color: var(--brown-soft);
+}
+
+.calendar__key li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.calendar__swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+}
+
+.calendar__swatch--monthly {
+  background-color: var(--oxblood);
+}
+
+.calendar__swatch--experience {
+  background-color: var(--sky);
+  box-shadow: inset 0 0 0 1px rgba(35, 24, 21, 0.3);
+}
+
+/* ---------- c. THE EVENT CARDS ----------
+   <details>: tap the top (the <summary>) to open or close.
+   The "+" turns into a "–" when open. */
+.event-cards {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.event-card {
+  background-color: var(--cream);
+  border: 1px solid rgba(35, 24, 21, 0.18);
+  border-left: 4px solid var(--oxblood);
+}
+
+.event-card--experience {
+  border-left-color: var(--sky);
+}
+
+/* Opened from a calendar date: a short highlight */
+.event-card:target {
+  border-color: var(--brown);
+}
+
+.event-card__summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 1rem 1.1rem;
+  cursor: pointer;
+  list-style: none; /* hides the browser's own triangle */
+}
+
+.event-card__summary::-webkit-details-marker {
+  display: none; /* the same, for Safari */
+}
+
+.event-card__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 3rem;
+  line-height: 1;
+}
+
+.event-card__day {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+}
+
+.event-card__month {
+  margin-top: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+}
+
+.event-card__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.event-card__type {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+
+.event-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  line-height: 1.15;
+}
+
+.event-card__title em {
+  font-style: italic;
+  color: var(--oxblood);
+}
+
+.event-card__when {
+  font-size: 0.9375rem;
+  color: var(--brown-soft);
+}
+
+/* The + / – sign */
+.event-card__toggle {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+}
+
+.event-card__toggle::before,
+.event-card__toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: currentColor;
+}
+
+.event-card__toggle::after {
+  rotate: 90deg;
+}
+
+.event-card[open] .event-card__toggle::after {
+  rotate: 0deg;
+}
+
+.event-card__body {
+  padding: 0 1.1rem 1.4rem;
+  border-top: 1px solid rgba(35, 24, 21, 0.12);
+}
+
+.event-card__body p {
+  margin: 1.1rem 0 0;
+}
+
+.event-card__facts {
+  margin: 1rem 0 0;
+}
+
+.event-card__facts div {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(35, 24, 21, 0.1);
+}
+
+.event-card__facts dt {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown-soft);
+  padding-top: 0.15rem;
+}
+
+.event-card__facts dd {
+  margin: 0;
+}
+
+.event-card__body .button {
+  margin-top: 1.4rem;
+}
+
+/* ---------- d. MOMENTS JOURNAL ----------
+   A SIGNATURE MOMENT, like a scrapbook (inspiration 09), kept
+   simple so it runs smoothly on mid-range phones:
+   - the pages sit in a row that scrolls sideways
+   - "scroll-snap" settles each page in the middle
+   - every page has a slight tilt; the one in view straightens
+   - photos are "taped" on, with a few small stickers
+   --page-w is a page's width. */
+.moments__intro {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  color: var(--on-dark-soft);
+}
+
+.journal {
+  --page-w: min(86vw, 44rem);
+  margin-top: 2.5rem;
+}
+
+.journal__pages {
+  display: flex;
+  gap: clamp(1rem, 4vw, 2.5rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  /* Room round the pages, so the tilted corners aren't cut off,
+     and so the first and last pages can sit in the middle */
+  padding: 1.5rem max(var(--gutter), calc((100% - var(--page-w)) / 2)) 2rem;
+  scrollbar-width: none; /* hides the scrollbar: the arrows and swipe do the job */
+}
+
+.journal__pages::-webkit-scrollbar {
+  display: none;
+}
+
+.journal__pages:focus-visible {
+  outline-color: var(--cream);
+  outline-offset: -6px;
+}
+
+.journal-page {
+  position: relative;
+  flex: 0 0 var(--page-w);
+  scroll-snap-align: center;
+  padding: 1.5rem 1.25rem 1.75rem;
+  background-color: var(--cream);
+  background-image: var(--linen);
+  color: var(--brown);
+  border-radius: 4px;
+  box-shadow: 0 18px 40px rgba(15, 4, 5, 0.4);
+  rotate: -1.5deg;
+  transition: rotate 0.45s var(--ease);
+}
+
+.journal-page:nth-child(even) {
+  rotate: 1.5deg;
+}
+
+.journal-page.is-current {
+  rotate: 0deg;
+}
+
+/* A faint ruled line down the left, like a journal's margin */
+.journal-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.6rem;
+  border-left: 1px solid rgba(77, 14, 18, 0.18);
+  pointer-events: none;
+}
+
+.journal-page__words {
+  position: relative;
+  padding-right: 5.5rem; /* room for the date stamp */
+}
+
+/* The date, as a round ink stamp */
+.journal-page__stamp {
+  position: absolute;
+  top: -0.25rem;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  margin: 0;
+  border: 2px solid var(--oxblood);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px var(--cream), inset 0 0 0 4px rgba(77, 14, 18, 0.6);
+  color: var(--oxblood);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  rotate: -10deg;
+}
+
+.journal-page__title {
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+}
+
+.journal-page__title em {
+  font-style: italic;
+  color: var(--oxblood);
+}
+
+.journal-page__caption {
+  margin: 0.6rem 0 0;
+  color: var(--brown-soft);
+}
+
+.journal-page__photos {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.journal-page__photos--three {
+  grid-template-columns: 1fr 1fr;
+}
+
+.journal-page__photos--three .journal-photo--wide {
+  grid-column: 1 / -1;
+}
+
+/* A photo: a white border, slightly turned, with a strip of tape */
+.journal-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0.45rem 0.45rem 1.1rem;
+  border: 0;
+  background: #fffaf0;
+  box-shadow: 0 6px 14px rgba(35, 24, 21, 0.2);
+  cursor: zoom-in;
+  rotate: 1deg;
+}
+
+.journal-photo:nth-child(2) {
+  rotate: -1.5deg;
+}
+
+.journal-photo:nth-child(3) {
+  rotate: 2deg;
+}
+
+.journal-photo img {
+  width: 100%;
+  object-fit: cover;
+  background-color: var(--cream-deep);
+}
+
+.journal-photo--tall img {
+  aspect-ratio: 4 / 5;
+}
+
+.journal-page__photos--one .journal-photo--tall {
+  width: min(100%, 22rem, 46svh); /* not taller than the screen */
+  margin-inline: auto;
+}
+
+.journal-photo img[src*="picnic-guest"] {
+  object-position: 50% 62%;
+}
+
+.journal-photo img[src*="welcome-sign"] {
+  object-position: 72% 78%;
+}
+
+.journal-photo img[src*="lunch-table"] {
+  object-position: 50% 60%;
+}
+
+/* The tape: see-through light blue, across the top */
+.journal-photo::before {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  z-index: 1;
+  width: 4.5rem;
+  height: 1.3rem;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: rgba(165, 188, 214, 0.75);
+  box-shadow: 0 1px 2px rgba(35, 24, 21, 0.15);
+}
+
+.journal-photo:focus-visible {
+  outline-color: var(--oxblood);
+}
+
+/* Stickers: a brass star and a light blue dot */
+.sticker {
+  position: absolute;
+  pointer-events: none;
+}
+
+.sticker--star {
+  top: 45%;
+  left: -0.8rem;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--brass);
+  color: var(--cream);
+  font-size: 1.1rem;
+  box-shadow: 0 3px 6px rgba(35, 24, 21, 0.25);
+  rotate: -12deg;
+}
+
+.sticker--right {
+  left: auto;
+  right: -0.8rem;
+  top: 30%;
+}
+
+.sticker--dot {
+  bottom: 1.25rem;
+  right: 1.5rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow:
+    0 0 0 3px #fffaf0,
+    0 3px 6px rgba(35, 24, 21, 0.25);
+}
+
+.sticker--low {
+  right: auto;
+  left: 1.75rem;
+  bottom: 0.6rem;
+}
+
+@media (min-width: 760px) {
+  .journal-page {
+    padding: 2rem 2.25rem 2.25rem;
+  }
+
+  /* Wider pages: the three photos side by side, wide one first */
+  .journal-page__photos--three {
+    grid-template-columns: 1.6fr 1fr 1fr;
+    align-items: start;
+  }
+
+  .journal-page__photos--three .journal-photo--wide {
+    grid-column: auto;
+    margin-top: 2rem;
+  }
+}
+
+.journal__nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.js .journal__nav {
+  display: flex;
+}
+
+.journal__arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid rgba(245, 239, 223, 0.6);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--on-dark);
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background-color 0.2s ease;
+}
+
+.journal__arrow:hover:not(:disabled) {
+  background-color: rgba(245, 239, 223, 0.12);
+}
+
+.journal__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.journal__count {
+  min-width: 7rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--on-dark-soft);
+}
+
+/* ---------- e. ENLARGED PHOTO ---------- */
+.lightbox {
+  max-width: min(94vw, 60rem);
+  max-height: 92svh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+.lightbox::backdrop {
+  background: rgba(20, 10, 8, 0.88);
+}
+
+.lightbox__image {
+  width: auto;
+  max-width: 100%;
+  max-height: calc(92svh - 4rem);
+  margin-inline: auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox__close {
+  display: block;
+  min-height: 44px;
+  margin: 0 0 0.75rem auto;
+  padding: 0 1rem;
+  border: 1px solid rgba(245, 239, 223, 0.6);
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lightbox__close:hover {
+  background-color: rgba(245, 239, 223, 0.12);
 }
