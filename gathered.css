@@ -17,6 +17,7 @@
    10. Reduce motion
    11. Shared pieces (helpers, text links, ticker)
    12. Home page
+   13. About page
 
    MOVEMENT RULE: the page itself stays still (no fade-ins, no
    sliding menus, no lifting buttons). Movement is kept only for
@@ -1577,4 +1578,341 @@ h2 em {
   padding: 0.9rem 1.1rem;
   background-color: var(--cream-deep);
   border-left: 3px solid var(--brass);
+}
+
+/* =========================================================
+   13. ABOUT PAGE
+   a. Our story
+   b. How Gathered works (on olive)
+   c. "Your first Gathering" scroll story
+   d. House rules
+   e. Photos and sharing
+========================================================= */
+
+/* ---------- a. OUR STORY ----------
+   Phones: text, then the photo. 860px and up: side by side. */
+.story__inner {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 860px) {
+  .story__inner {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 4.5rem;
+    align-items: start;
+  }
+
+  /* The photo starts level with the first paragraph */
+  .story__photo {
+    margin-top: 7rem;
+  }
+}
+
+.story__text p {
+  max-width: 36rem;
+  margin: 0 0 1.25rem;
+}
+
+.story__text .story__lead {
+  margin-top: 2rem;
+  font-size: 1.1875rem;
+}
+
+/* "I couldn't find it, so I started it. That's Gathered." */
+.story__text .story__turn {
+  margin-block: 2.25rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  line-height: 1.2;
+}
+
+.story__turn em {
+  font-style: italic;
+  color: var(--oxblood);
+}
+
+/* The signature, with a short brass line before it */
+.story__text .story__signature {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--brown-soft);
+}
+
+.story__signature::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--brass);
+}
+
+/* Keep the table and the Gathered card in view */
+.story__photo img {
+  object-position: 50% 60%;
+}
+
+/* ---------- b. HOW GATHERED WORKS (olive) ----------
+   Reuses the "two ways" pieces from Home (12c), in light
+   colours for the dark section. */
+.how__lead {
+  max-width: 32ch;
+  margin: 2rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 4.2vw, 2.25rem);
+  line-height: 1.3;
+}
+
+.how .intro__subhead,
+.how .two-ways__when {
+  color: var(--on-dark-soft);
+}
+
+.how .two-ways__item {
+  border-top-color: rgba(245, 239, 223, 0.3);
+}
+
+.how .two-ways__title em {
+  color: var(--brass);
+}
+
+/* ---------- c. "YOUR FIRST GATHERING" SCROLL STORY ----------
+   A SIGNATURE MOMENT. The table drawing stays in view (sticky)
+   while the steps scroll past. gathered.js (section 9) adds
+   "is-shown" to each layer of the drawing as its step is
+   reached, and "is-current" to the step being read.
+
+   Phones: the drawing sticks at the top of the screen and the
+   steps scroll up underneath it.
+   860px and up: steps on the left, drawing on the right. */
+.first-gathering {
+  margin-top: 5rem;
+  padding-top: 4rem;
+  border-top: 1px solid rgba(184, 146, 90, 0.45); /* thin brass line */
+}
+
+.first-gathering__title {
+  font-size: clamp(2rem, 6.5vw, 3.25rem);
+}
+
+.first-gathering__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brass);
+}
+
+.first-gathering__hint {
+  margin: 1rem 0 0;
+  color: var(--on-dark-soft);
+}
+
+.first-gathering__body {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+/* The sticky drawing. Its olive background hides the steps as
+   they scroll up behind it. */
+.scene-wrap {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 1;
+  padding-block: 1rem;
+  background-color: var(--olive);
+  background-image: var(--linen-dark);
+}
+
+.scene {
+  display: block;
+  width: min(100%, 40svh, 26rem);
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+/* Each layer (chairs, drinks...) settles onto the table: it
+   starts slightly larger and see-through. Only with JavaScript:
+   without it, the whole table is simply shown. */
+.js .scene__layer {
+  opacity: 0;
+  transform: scale(1.06);
+  transform-origin: 200px 200px; /* the middle of the table */
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.5s var(--ease);
+}
+
+.js .scene__layer.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* The candle in the middle flickers very softly */
+.scene__candle-glow {
+  animation: candle-flicker 4s ease-in-out infinite;
+}
+
+.story-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each step is tall, so there's room to scroll between them */
+.story-step {
+  min-height: 55svh;
+  padding-top: 2.5rem;
+}
+
+.story-step__label {
+  margin: 0 0 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.story-step__line {
+  max-width: 22ch;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 5.5vw, 2.4rem);
+  line-height: 1.2;
+  transition: opacity 0.3s ease;
+}
+
+/* With JavaScript, the steps not being read are a little quieter */
+.js .story-step:not(.is-current) .story-step__line {
+  opacity: 0.5;
+}
+
+.first-gathering__end {
+  margin-top: 1rem;
+}
+
+.first-gathering__end p {
+  max-width: 28rem;
+  margin: 0 0 1.75rem;
+  color: var(--on-dark-soft);
+}
+
+@media (min-width: 860px) {
+  .first-gathering__body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start; /* needed for sticky inside a grid */
+  }
+
+  .scene-wrap {
+    order: 2; /* the drawing on the right */
+    top: calc(var(--nav-height) + 8vh);
+    padding: 0;
+    background: none;
+  }
+
+  .scene {
+    width: min(100%, 30rem, 70vh);
+  }
+
+  .story-step {
+    min-height: 70vh;
+    padding-top: 10vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__candle-glow {
+    animation: none;
+  }
+}
+
+/* ---------- d. HOUSE RULES ---------- */
+.rules__intro {
+  max-width: 36rem;
+  margin: 1.75rem 0 2.5rem;
+  font-size: 1.1875rem;
+}
+
+.rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+}
+
+/* Each rule, with its number in italic serif on the left */
+.rules li {
+  position: relative;
+  padding: 1.25rem 0 1.25rem 3rem;
+  border-top: 1px solid rgba(35, 24, 21, 0.15);
+  counter-increment: rule;
+  color: var(--brown-soft);
+}
+
+.rules li::before {
+  content: counter(rule);
+  position: absolute;
+  left: 0;
+  top: 1.05rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--oxblood);
+}
+
+/* The first sentence of each rule */
+.rules__main {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  color: var(--brown);
+}
+
+@media (min-width: 860px) {
+  .rules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+  }
+}
+
+/* The last line, with a thin brass line down the side */
+.rules__note {
+  max-width: 36rem;
+  margin: 2.5rem 0 0;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--cream-deep);
+  border-left: 3px solid var(--brass);
+}
+
+/* ---------- e. PHOTOS AND SHARING (oxblood) ---------- */
+.sharing__inner {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 860px) {
+  .sharing__inner {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 4rem;
+  }
+}
+
+.sharing__text p {
+  max-width: 34rem;
+  margin: 0 0 1.25rem;
+  color: var(--on-dark-soft);
+}
+
+.sharing__text .button-row {
+  margin-top: 2rem;
 }

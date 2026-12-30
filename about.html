@@ -96,40 +96,308 @@
       >
         <div class="container">
           <h1 id="page-title" class="page-header__title">About <em>Gathered</em></h1>
-          <p class="dev-note">Step 4 fills in this page.</p>
         </div>
       </section>
 
       <!-- =====================================================
-           STORY  (cream)
+           OUR STORY  (cream)
+           The founder's story, word for word from the copy.
+           Phones: the text, then the photo. 860px and up: the
+           photo sits beside the text.
       ====================================================== -->
       <section
-        class="section section--cream"
+        class="section section--cream story"
         id="story"
         aria-labelledby="story-title"
       >
-        <div class="container">
-          <h2 id="story-title" class="section-title">Our <em>story</em></h2>
-          <p class="dev-note">Step 4 adds the founder's story from the copy.</p>
+        <div class="container story__inner">
+          <div class="story__text">
+            <h2 id="story-title" class="section-title">Our <em>story</em></h2>
+
+            <p class="story__lead">
+              When I moved back to Abuja after years away at university, I
+              felt like a foreigner in my own city. Most of my friends had
+              moved abroad or drifted away, and making new ones felt almost
+              impossible. Abuja is a close-knit city, but it isn't always
+              easy to walk up to someone and start a conversation.
+            </p>
+
+            <p>
+              I eventually found a book club, and I loved the people. But
+              every meeting revolved around the books, and I started wanting
+              something more varied: a way of meeting people that felt fun,
+              natural and different every time.
+            </p>
+
+            <!-- The turning point of the story, set larger -->
+            <p class="story__turn">
+              I couldn't find it, so I started it. That's <em>Gathered.</em>
+            </p>
+
+            <p>
+              We hosted our first gathering, a picnic, in August 2026,
+              followed by our Sunday Lunch Table in October. Now we're
+              building something regular: a monthly meetup you can count on,
+              and experiences worth looking forward to.
+            </p>
+
+            <!-- DRAFT: the copy doesn't sign the story. Remove this line
+                 if you'd rather not, or change the wording. -->
+            <p class="story__signature"><span class="draft">Adaugo, founder</span></p>
+          </div>
+
+          <figure class="photo story__photo">
+            <img
+              src="images/web/lunch-table-640.jpg"
+              srcset="
+                images/web/lunch-table-640.jpg   640w,
+                images/web/lunch-table-1280.jpg 1280w
+              "
+              sizes="(min-width: 860px) 40vw, 100vw"
+              width="1280"
+              height="2276"
+              loading="lazy"
+              alt="A round marble table set for lunch, with bowls of soup, plates of fried rice, orange drinks, a glass jug and a small Gathered card at one place."
+            />
+            <figcaption>Sunday Lunch Table · October 2026</figcaption>
+          </figure>
         </div>
       </section>
 
       <!-- =====================================================
-           HOW IT WORKS  (olive)
+           STILL TICKER BAND
+           The same still band as on Home (see gathered.css, 11).
+           To change the words, change all four.
+      ====================================================== -->
+      <div class="ticker">
+        <p class="ticker__text">
+          <span>Monthly Gathering · first Saturday · Experiences · every two months</span>
+          <span aria-hidden="true">Monthly Gathering · first Saturday · Experiences · every two months</span>
+          <span aria-hidden="true">Monthly Gathering · first Saturday · Experiences · every two months</span>
+          <span aria-hidden="true">Monthly Gathering · first Saturday · Experiences · every two months</span>
+        </p>
+      </div>
+
+      <!-- =====================================================
+           HOW GATHERED WORKS  (olive)
+           Wording from "How Gathered works" in the copy.
+           Then the "Your first Gathering" scroll story.
       ====================================================== -->
       <section
-        class="section section--olive"
+        class="section section--olive how"
         id="how-it-works"
         aria-labelledby="how-it-works-title"
       >
         <div class="container">
           <h2 id="how-it-works-title" class="section-title">How Gathered <em>works</em></h2>
-          <p class="dev-note">Step 4 adds the Monthly Gathering, Experiences and the "Your first Gathering" scroll story.</p>
+
+          <p class="how__lead">
+            Gathered is an experiential social club in Abuja. We make
+            meeting new people feel natural, fun and easy, so you can get
+            out of your comfort zone and leave with real friends.
+          </p>
+
+          <p class="intro__subhead">There are two ways to gather with us.</p>
+
+          <div class="two-ways">
+            <article class="two-ways__item">
+              <p class="two-ways__when">First Saturday of every month</p>
+              <h3 class="two-ways__title">The Monthly <em>Gathering</em></h3>
+              <p>
+                A relaxed meetup with small chops, drinks and a few light
+                activities to get people talking. No pressure, no agenda.
+                Just good people and good conversation. Come once and you'll
+                know a few faces. Come every month and you'll have a
+                community.
+              </p>
+            </article>
+
+            <article class="two-ways__item">
+              <p class="two-ways__when">Every two months</p>
+              <h3 class="two-ways__title"><em>Experiences</em></h3>
+              <p>
+                Something bigger to look forward to. A tennis social, an art
+                outing, a road trip: the things you've always wanted to do
+                but never had the people to do them with. Spots are limited,
+                and we announce each one about two months ahead so you can
+                plan for it.
+              </p>
+            </article>
+          </div>
+
+          <!-- ===================================================
+               "YOUR FIRST GATHERING" SCROLL STORY
+               A SIGNATURE MOMENT. As the visitor scrolls past each
+               step, the table in the picture gets one more layer:
+               chairs, drinks, small chops, conversation cards, then
+               people. gathered.js (section 9) does this.
+
+               To add or change a step: each <li> has data-step="1",
+               "2"... and shows the scene layer with the same
+               data-layer number. The lines are from the copy.
+
+               Without JavaScript, the whole table is simply shown.
+          ==================================================== -->
+          <div class="first-gathering" id="first-gathering">
+            <div class="first-gathering__intro">
+              <h3 class="first-gathering__title">Your first <em>Gathering</em></h3>
+              <p class="first-gathering__hint js-only">
+                <span class="draft">Scroll down to set the table.</span>
+              </p>
+            </div>
+
+            <div class="first-gathering__body">
+              <!-- The table scene. It stays in view (sticky) while the
+                   steps scroll past. Drawn as an SVG, seen from above. -->
+              <div class="scene-wrap">
+                <svg
+                  class="scene"
+                  id="table-scene"
+                  viewBox="0 0 400 400"
+                  role="img"
+                  aria-label="A drawing of a round table seen from above, set for a Monthly Gathering with six chairs, drinks, small chops, conversation cards and people."
+                >
+                  <!-- Shapes used more than once (drawn at the top of
+                       the table, then turned round it with rotate) -->
+                  <defs>
+                    <g id="scene-chair">
+                      <rect x="174" y="12" width="52" height="11" rx="5" fill="#3d3e1e" />
+                      <rect x="170" y="22" width="60" height="44" rx="11" fill="#55562b" />
+                      <rect x="178" y="28" width="44" height="32" rx="8" fill="#6a6b3a" />
+                    </g>
+                    <g id="scene-glass">
+                      <circle cx="232" cy="112" r="9" fill="#f5efdf" stroke="#b8925a" stroke-width="1.5" />
+                      <circle cx="232" cy="112" r="6" fill="#e8a545" />
+                    </g>
+                    <g id="scene-card">
+                      <rect x="164" y="104" width="17" height="23" rx="2" fill="#a5bcd6" stroke="#231815" stroke-opacity=".35" transform="rotate(-12 172 115)" />
+                    </g>
+                    <!-- A person seen from above: shoulders and a head.
+                         The shoulders take the colour given on <use fill>. -->
+                    <g id="scene-person">
+                      <ellipse cx="200" cy="60" rx="32" ry="17" />
+                      <circle cx="200" cy="57" r="13" fill="#231815" />
+                      <circle cx="200" cy="55" r="9" fill="#3a2418" />
+                    </g>
+                    <g id="scene-platter">
+                      <circle cx="200" cy="148" r="24" fill="#f5efdf" stroke="#b8925a" stroke-width="2" />
+                      <circle cx="192" cy="142" r="5" fill="#b8925a" />
+                      <circle cx="205" cy="140" r="5" fill="#9a6a3a" />
+                      <circle cx="210" cy="152" r="5" fill="#b8925a" />
+                      <circle cx="196" cy="155" r="5" fill="#9a6a3a" />
+                      <circle cx="200" cy="148" r="4" fill="#c27a3a" />
+                    </g>
+                  </defs>
+
+                  <!-- Always there: the floor rug and the table, with a candle -->
+                  <circle cx="200" cy="200" r="196" fill="#ece3cc" />
+                  <circle cx="200" cy="200" r="186" fill="none" stroke="#b8925a" stroke-opacity=".5" stroke-dasharray="2 6" />
+                  <circle cx="200" cy="204" r="122" fill="#231815" fill-opacity=".12" />
+                  <circle cx="200" cy="200" r="120" fill="#5c3b31" />
+                  <circle cx="200" cy="200" r="112" fill="#f5efdf" />
+                  <circle cx="200" cy="200" r="104" fill="none" stroke="#4d0e12" stroke-opacity=".25" />
+                  <circle class="scene__candle-glow" cx="200" cy="200" r="22" fill="#ffd99a" fill-opacity=".45" />
+                  <circle cx="200" cy="200" r="7" fill="#b8925a" />
+                  <circle cx="200" cy="200" r="3" fill="#fff3da" />
+
+                  <!-- Layer 1: chairs -->
+                  <g class="scene__layer" data-layer="1">
+                    <use href="#scene-chair" />
+                    <use href="#scene-chair" transform="rotate(60 200 200)" />
+                    <use href="#scene-chair" transform="rotate(120 200 200)" />
+                    <use href="#scene-chair" transform="rotate(180 200 200)" />
+                    <use href="#scene-chair" transform="rotate(240 200 200)" />
+                    <use href="#scene-chair" transform="rotate(300 200 200)" />
+                  </g>
+
+                  <!-- Layer 2: drinks -->
+                  <g class="scene__layer" data-layer="2">
+                    <use href="#scene-glass" />
+                    <use href="#scene-glass" transform="rotate(60 200 200)" />
+                    <use href="#scene-glass" transform="rotate(120 200 200)" />
+                    <use href="#scene-glass" transform="rotate(180 200 200)" />
+                    <use href="#scene-glass" transform="rotate(240 200 200)" />
+                    <use href="#scene-glass" transform="rotate(300 200 200)" />
+                  </g>
+
+                  <!-- Layer 3: small chops, on three platters -->
+                  <g class="scene__layer" data-layer="3">
+                    <use href="#scene-platter" transform="rotate(30 200 200)" />
+                    <use href="#scene-platter" transform="rotate(150 200 200)" />
+                    <use href="#scene-platter" transform="rotate(270 200 200)" />
+                  </g>
+
+                  <!-- Layer 4: conversation cards, at every other seat -->
+                  <g class="scene__layer" data-layer="4">
+                    <use href="#scene-card" />
+                    <use href="#scene-card" transform="rotate(120 200 200)" />
+                    <use href="#scene-card" transform="rotate(240 200 200)" />
+                  </g>
+
+                  <!-- Layer 5: people, one on each chair -->
+                  <g class="scene__layer" data-layer="5">
+                    <use href="#scene-person" fill="#7a2a2e" />
+                    <use href="#scene-person" fill="#a5bcd6" transform="rotate(60 200 200)" />
+                    <use href="#scene-person" fill="#b8925a" transform="rotate(120 200 200)" />
+                    <use href="#scene-person" fill="#f5efdf" stroke="#231815" stroke-opacity=".2" transform="rotate(180 200 200)" />
+                    <use href="#scene-person" fill="#231815" transform="rotate(240 200 200)" />
+                    <use href="#scene-person" fill="#8a3a2c" transform="rotate(300 200 200)" />
+                  </g>
+                </svg>
+              </div>
+
+              <!-- The steps: lines from the copy -->
+              <ol class="story-steps" id="story-steps">
+                <li class="story-step" data-step="1">
+                  <p class="story-step__label">Chairs</p>
+                  <p class="story-step__line">
+                    Come as you are. Coming alone is completely normal here.
+                  </p>
+                </li>
+                <li class="story-step" data-step="2">
+                  <p class="story-step__label">Drinks</p>
+                  <p class="story-step__line">No pressure, no agenda.</p>
+                </li>
+                <li class="story-step" data-step="3">
+                  <p class="story-step__label">Small chops</p>
+                  <p class="story-step__line">
+                    There's no pressure to perform. Just come and meet people.
+                  </p>
+                </li>
+                <li class="story-step" data-step="4">
+                  <p class="story-step__label">Conversation cards</p>
+                  <p class="story-step__line">
+                    A few light activities to help people connect.
+                  </p>
+                </li>
+                <li class="story-step" data-step="5">
+                  <p class="story-step__label">People</p>
+                  <p class="story-step__line">
+                    Just good people and good conversation.
+                  </p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="first-gathering__end">
+              <p>
+                We share the venue with members and ticket holders before
+                each event.
+              </p>
+              <div class="button-row">
+                <a class="button button--solid" href="events.html">
+                  See what's coming up
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- =====================================================
            HOUSE RULES  (cream)
+           Word for word from "House rules" in the copy.
+           In each rule, the first sentence is in the serif font.
       ====================================================== -->
       <section
         class="section section--cream"
@@ -138,7 +406,95 @@
       >
         <div class="container">
           <h2 id="house-rules-title" class="section-title">House <em>rules</em></h2>
-          <p class="dev-note">Step 4 adds the seven house rules and "Photos and sharing".</p>
+
+          <p class="rules__intro">
+            <strong>Come as you are.</strong> Coming alone is completely
+            normal here. To keep Gathered a place where everyone feels
+            welcome, we ask every member and guest to:
+          </p>
+
+          <ol class="rules">
+            <li>
+              <span class="rules__main">Be kind and respectful to everyone, whoever they are.</span>
+            </li>
+            <li>
+              <span class="rules__main">Respect consent.</span>
+              No means no, whether it's about a photo, a phone number, a
+              conversation or physical contact.
+            </li>
+            <li>
+              <span class="rules__main">Leave harassment and hate at the door.</span>
+              No harassment, bullying or discrimination, in person or in our
+              group chats.
+            </li>
+            <li>
+              <span class="rules__main">Keep it social, not sales.</span>
+              Please don't promote your business or sell to other members
+              without asking us first.
+            </li>
+            <li>
+              <span class="rules__main">Respect privacy.</span>
+              What people share in conversation stays with them, and ask
+              before posting a close-up photo of someone.
+            </li>
+            <li>
+              <span class="rules__main">Enjoy responsibly.</span>
+              Drink in moderation and look out for each other.
+            </li>
+            <li>
+              <span class="rules__main">Show up, or pass it on.</span>
+              If you've booked and can't make it, transfer your spot to
+              someone else.
+            </li>
+          </ol>
+
+          <p class="rules__note">
+            Anyone who breaks these rules may be asked to leave, or removed
+            from Gathered, without a refund.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           PHOTOS AND SHARING  (oxblood)
+           Word for word from "Photos and sharing" in the copy.
+           The two buttons get their links from data.js.
+      ====================================================== -->
+      <section
+        class="section section--oxblood sharing"
+        id="photos-and-sharing"
+        aria-labelledby="sharing-title"
+      >
+        <div class="container sharing__inner">
+          <h2 id="sharing-title" class="section-title">Photos and <em>sharing</em></h2>
+
+          <div class="sharing__text">
+            <p>
+              We take photos and videos at every gathering and share some of
+              them on our socials. By attending, you agree that you may
+              appear in them.
+            </p>
+            <p>
+              If you'd rather not appear, tell the host when you arrive and
+              we'll keep you out of anything we post. If a photo of you goes
+              up and you'd like it taken down, message us and we'll remove
+              it.
+            </p>
+            <p>
+              Take your own pictures too. Post your moments and tag us at
+              @ga.club_ on Instagram and @GatheredAbuja on X, so we can share
+              them with the community.
+            </p>
+
+            <div class="button-row">
+              <a class="button button--solid" data-link="instagram" target="_blank" rel="noopener">
+                Instagram @ga.club_
+              </a>
+              <a class="button button--outline" data-link="x" target="_blank" rel="noopener">
+                X @GatheredAbuja
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </main>

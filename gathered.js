@@ -12,11 +12,12 @@
    6. Welcome door (Home)
    7. Countdown (Home)
    8. Conversation card shuffler (Home)
-   9. Start everything
+   9. "Your first Gathering" scroll story (About)
+  10. Start everything
 ========================================================= */
 
 /* Is the visitor's phone set to "reduce motion"? The signature
-   interactive moments (added in later steps) check this. */
+   interactive moments check this. */
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
@@ -459,7 +460,63 @@ function setUpConversationCards() {
 }
 
 /* ---------------------------------------------------------
-   9. START EVERYTHING
+   9. "YOUR FIRST GATHERING" SCROLL STORY  (About)
+   As the visitor scrolls, each step (<li data-step="1">...)
+   that has passed a line 65% of the way down the screen
+   counts as "reached". The drawing then shows every layer
+   up to that number (<g data-layer="1">...), so the table
+   fills up going down and empties again going back up.
+   The step being read gets "is-current".
+   The movement itself is in gathered.css (13c), and "reduce
+   motion" turns it off there: layers simply appear.
+--------------------------------------------------------- */
+const STORY_LINE = 0.65; // where the line sits: 0 = top of the screen, 1 = bottom
+
+function setUpScrollStory() {
+  const scene = document.querySelector("#table-scene");
+  if (!scene) return; // not on this page
+
+  const steps = document.querySelectorAll(".story-step");
+  const layers = scene.querySelectorAll(".scene__layer");
+  let isWaiting = false;
+
+  function update() {
+    isWaiting = false;
+    const line = window.innerHeight * STORY_LINE;
+
+    // The highest step number whose top has passed the line
+    let reached = 0;
+    steps.forEach((step) => {
+      if (step.getBoundingClientRect().top < line) {
+        reached = Number(step.dataset.step);
+      }
+    });
+
+    layers.forEach((layer) => {
+      layer.classList.toggle("is-shown", Number(layer.dataset.layer) <= reached);
+    });
+
+    steps.forEach((step) => {
+      step.classList.toggle("is-current", Number(step.dataset.step) === reached);
+    });
+  }
+
+  // Scrolling fires many times a second, so the work waits for
+  // the browser's next frame (requestAnimationFrame) and runs
+  // at most once per frame. This keeps it smooth on phones.
+  function requestUpdate() {
+    if (isWaiting) return;
+    isWaiting = true;
+    window.requestAnimationFrame(update);
+  }
+
+  update();
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+}
+
+/* ---------------------------------------------------------
+   10. START EVERYTHING
    Both script tags use "defer", so this runs once the HTML
    has loaded. Features not on the current page simply
    skip themselves.
@@ -472,3 +529,4 @@ updateFooterYear();
 setUpWelcomeDoor();
 setUpCountdown();
 setUpConversationCards();
+setUpScrollStory();
