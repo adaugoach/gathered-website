@@ -33,7 +33,8 @@
 
    MOVEMENT RULE: the page itself stays still (no fade-ins, no
    sliding menus, no lifting buttons). Movement is kept only for
-   the signature interactive moments, and kept subtle.
+   the signature interactive moments and the slow ticker band,
+   and kept subtle. "Reduce motion" stops all of it.
 ========================================================= */
 
 /* =========================================================
@@ -676,7 +677,7 @@ h2 em {
    - .visually-hidden  read by screen readers, not shown
    - .js-only          only shown when JavaScript runs
    - .text-link        an underlined link with an arrow
-   - .ticker           the still band of text
+   - .ticker           the band of text that flows slowly
 ========================================================= */
 .visually-hidden {
   position: absolute;
@@ -725,9 +726,12 @@ h2 em {
   color: var(--oxblood);
 }
 
-/* STILL TICKER BAND: light blue, with the words in a row.
-   It doesn't move: extra copies only fill wide screens, and
-   anything past the edge is simply cut off. */
+/* TICKER BAND: light blue, with the words flowing slowly to
+   the left. The text is written four times, all the same, each
+   ending in a dot. The row moves left by exactly one copy (a
+   quarter of its width) and starts again, so the loop never
+   shows a jump. It pauses while the pointer is over it, and
+   stays still when "reduce motion" is on. */
 .ticker {
   overflow: hidden;
   padding-block: 0.9rem;
@@ -737,31 +741,47 @@ h2 em {
 
 .ticker__text {
   display: flex;
-  gap: 1.25rem;
+  width: max-content;
   margin: 0;
-  padding-left: var(--gutter);
   white-space: nowrap;
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  animation: ticker-flow 32s linear infinite; /* slower: a bigger number */
 }
 
-/* A small star between the repeats */
-.ticker__text span + span::before {
-  content: "✦";
-  margin-right: 1.25rem;
+.ticker:hover .ticker__text {
+  animation-play-state: paused;
+}
+
+/* A dot after each copy, so the copies join up */
+.ticker__text span::after {
+  content: "·";
+  margin-inline: 1.25rem;
   color: var(--oxblood);
+}
+
+@keyframes ticker-flow {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__text {
+    animation: none;
+    padding-left: var(--gutter);
+  }
 }
 
 /* =========================================================
    12. HOME PAGE
    a. Welcome door
    b. Hero: name, buttons and the arched photo row
-   c. Short intro and "two ways to gather"
+   c. How it works: awning stripes and a menu card
    d. Countdown
    e. Conversation card shuffler
-   f. Become a member
+   f. Become a member (stripes)
 ========================================================= */
 
 /* ---------- a. WELCOME DOOR ----------
@@ -1389,127 +1409,144 @@ h2 em {
   text-align: center;
 }
 
-/* ---------- c. SHORT INTRO ----------
-   One large sentence (a heading, so it's in the serif), then
-   the two ways to gather as two small linked cards. */
-.intro__sentence {
-  max-width: 26ch;
-  margin: 1rem 0 0;
-  font-size: clamp(1.85rem, 5.2vw, 3.4rem);
-  line-height: 1.18;
+/* ---------- c. HOW IT WORKS: AWNING STRIPES AND A MENU CARD ----------
+   Like inspiration 14. Only this section and "Become a member"
+   (12f) have stripes. The card is cream with a soft shadow and
+   no border. The menu card styles are shared by both. */
+.awning {
+  --stripe: clamp(1.5rem, 3.6vw, 2.75rem); /* the width of one stripe */
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--stripe-colour) 0 var(--stripe),
+    var(--cream) var(--stripe) calc(var(--stripe) * 2)
+  );
+  background-color: var(--cream);
+  color: var(--brown);
+  overflow-x: clip; /* nothing tilted pokes past the screen edge */
 }
 
-.intro__subhead {
-  margin: clamp(2.5rem, 6vw, 3.5rem) 0 1.25rem;
-  color: var(--brown-soft);
+.awning--sky {
+  --stripe-colour: var(--sky);
 }
 
-.two-ways {
-  display: grid;
-  gap: 0.9rem;
-  margin: 0 0 2.5rem;
+.awning--oxblood {
+  --stripe-colour: var(--oxblood);
+}
+
+.menu-card {
+  position: relative;
+  width: min(100%, 40rem);
+  margin-inline: auto;
+  padding: clamp(2.5rem, 7vw, 4rem) clamp(1.5rem, 6vw, 4rem);
+  background-color: var(--cream);
+  background-image: var(--linen);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(35, 24, 21, 0.22);
+}
+
+.menu-card__title {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+
+.menu-card__list {
+  margin: 2.25rem 0 2.5rem;
   padding: 0;
   list-style: none;
 }
 
-@media (min-width: 700px) and (max-width: 1023px) {
-  .two-ways {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
-  }
+.menu-card__item {
+  font-size: clamp(1.6rem, 4.5vw, 2.1rem);
 }
 
-/* Laptops: the sentence on the left, the two cards on the right */
-@media (min-width: 1024px) {
-  .intro .container {
-    display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-    column-gap: clamp(3rem, 6vw, 6rem);
-    align-items: end;
-  }
-
-  .intro .eyebrow,
-  .intro__sentence {
-    grid-column: 1;
-  }
-
-  .intro__ways {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-self: end;
-  }
-
-  .intro__subhead {
-    margin-top: 0;
-  }
-
-  .two-ways {
-    margin-bottom: 0;
-  }
-
-  .intro .text-link {
-    grid-column: 1;
-    margin-top: 2.5rem;
-    justify-self: start;
-  }
-}
-
-.way-card {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
-  height: 100%;
-  padding: 1.15rem 1.25rem;
-  background-color: var(--cream-deep);
-  color: var(--brown);
-  text-decoration: none;
-  transition: background-color 0.2s var(--ease);
-}
-
-.way-card:hover {
-  background-color: #e4d8bb;
-}
-
-.way-card__icon {
-  flex: 0 0 auto;
-  width: 2.75rem;
-  height: 2.75rem;
-  fill: none;
-  stroke: var(--oxblood);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.way-card__text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  flex: 1;
-}
-
-.way-card__title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 3.5vw, 1.55rem);
-  line-height: 1.2;
-}
-
-.way-card__title em {
+.menu-card__item em {
   font-style: italic;
+  font-weight: 400;
   color: var(--oxblood);
 }
 
-.way-card__when {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+.menu-card__list p {
+  margin: 0.5rem 0 0;
   color: var(--brown-soft);
 }
 
-.way-card__arrow {
-  font-size: 1.25rem;
-  color: var(--oxblood);
+/* Between the two ways: a thin line with a small dot in the middle */
+.menu-card__list li + li::before {
+  content: "";
+  display: block;
+  width: min(70%, 16rem);
+  height: 7px;
+  margin: 1.75rem auto;
+  background:
+    radial-gradient(circle, var(--brown) 0 2.5px, transparent 3px) center / 7px 7px no-repeat,
+    linear-gradient(rgba(35, 24, 21, 0.35), rgba(35, 24, 21, 0.35)) center / 100% 1px no-repeat;
+}
+
+/* The photo-booth strip: three photos on a white strip, slightly
+   tilted, tucked at the card's top right on phones and at its
+   bottom left on wider screens (like the reference). */
+.photo-booth {
+  position: absolute;
+  top: -2.5rem;
+  right: 0.6rem;
+  width: 4.75rem;
+  padding: 0.3rem 0.3rem 0;
+  background: #fffaf0;
+  box-shadow: 0 10px 22px rgba(35, 24, 21, 0.28);
+  rotate: 7deg;
+}
+
+.photo-booth__frames {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.photo-booth img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.photo-booth__name {
+  display: block;
+  padding: 0.2rem 0 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--brown);
+}
+
+/* Phones: room at the top of the card for the strip */
+@media (max-width: 759px) {
+  .menu-card {
+    padding-top: 4.5rem;
+  }
+
+  .awning {
+    padding-top: calc(var(--section-space) + 1rem);
+  }
+}
+
+@media (min-width: 760px) {
+  .photo-booth {
+    top: auto;
+    right: auto;
+    bottom: -2.5rem;
+    left: -4rem;
+    width: 7.5rem;
+    padding: 0.45rem 0.45rem 0;
+    rotate: -7deg;
+  }
+
+  .photo-booth__frames {
+    gap: 0.4rem;
+  }
+
+  .photo-booth__name {
+    font-size: 0.75rem;
+    padding: 0.35rem 0 0.45rem;
+  }
 }
 
 /* ---------- d. COUNTDOWN ----------
@@ -1694,19 +1731,18 @@ h2 em {
   }
 }
 
-/* ---------- f. BECOME A MEMBER ---------- */
+/* ---------- f. BECOME A MEMBER (oxblood and cream stripes) ----------
+   The stripes and the card are from 12c; the founding offer and
+   its sticker are styled in 15b (shared with Membership). */
 .join__line {
-  max-width: 34rem;
-  margin: 1.5rem 0 1.25rem;
+  max-width: 30rem;
+  margin: 1.25rem auto 0;
   font-size: 1.1875rem;
 }
 
-/* The founding offer, with a thin brass line down the side */
-.join__offer {
-  max-width: 34rem;
-  margin: 0 0 2rem;
-  padding: 0.9rem 1.1rem;
-  background-color: var(--cream-deep);
+.join .founding {
+  margin: 2rem 0;
+  text-align: left;
 }
 
 /* =========================================================
@@ -2750,31 +2786,10 @@ h2 em {
   outline-color: var(--oxblood);
 }
 
-/* Stickers: a brass star and a light blue dot */
+/* Stickers: a light blue dot */
 .sticker {
   position: absolute;
   pointer-events: none;
-}
-
-.sticker--star {
-  top: 45%;
-  left: -0.8rem;
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  border-radius: 50%;
-  background: var(--brass);
-  color: var(--cream);
-  font-size: 1.1rem;
-  box-shadow: 0 3px 6px rgba(35, 24, 21, 0.25);
-  rotate: -12deg;
-}
-
-.sticker--right {
-  left: auto;
-  right: -0.8rem;
-  top: 30%;
 }
 
 .sticker--dot {
@@ -3073,7 +3088,7 @@ h2 em {
   color: var(--oxblood);
 }
 
-/* The perks, each with a small light blue star */
+/* The perks, each with a small dot */
 .perks__list {
   margin: 0.9rem 0 0;
   padding: 0;
@@ -3086,12 +3101,14 @@ h2 em {
 }
 
 .perks__list li::before {
-  content: "✦";
+  content: "";
   position: absolute;
-  left: 0;
-  color: var(--oxblood);
-  font-size: 0.85rem;
-  top: 0.6rem;
+  left: 0.3rem;
+  top: 1.05rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--oxblood);
 }
 
 /* ---------- d. HOW TO JOIN (olive) ----------
