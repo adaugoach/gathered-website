@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- THIS PAGE: its title and description (for Google and link previews) -->
+    <title>Membership · Gathered</title>
+    <meta
+      name="description"
+      content="Membership plans, perks and how to join Gathered, an experiential social club in Abuja."
+    />
+
+    <!-- =====================================================
+         SHARED HEAD: the same on all 5 pages.
+         If you change this, change it on all 5 pages.
+    ====================================================== -->
+    <!-- Colours the phone's browser bar to match the cream navigation. -->
+    <meta name="theme-color" content="#F5EFDF" />
+
+    <!--
+      This tiny script runs first and adds the class "js" to <html>.
+      Interactive features that need JavaScript (like the Welcome door)
+      only appear when "js" is there, so if JavaScript ever fails, the
+      visitor still gets a normal, working page.
+    -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <!-- Fonts (free, Google Fonts): Bodoni Moda for headings, DM Sans for text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&display=swap"
+    />
+
+    <link rel="stylesheet" href="gathered.css" />
+    <!-- END SHARED HEAD -->
+  </head>
+
+  <body>
+    <!-- =====================================================
+         SHARED NAVIGATION: the same on all 5 pages.
+         If you change this, change it on all 5 pages.
+         The only difference per page: aria-current="page" goes on
+         the link for the page you're on (here: Membership).
+    ====================================================== -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+      <nav class="nav container" aria-label="Main">
+        <a class="wordmark" href="index.html" aria-label="Gathered, home">
+          Gathered
+        </a>
+
+        <button
+          class="menu-button"
+          id="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="menu-button__label">Menu</span>
+          <span class="menu-button__icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="membership.html" aria-current="page">Membership</a></li>
+            <li><a href="get-involved.html">Get involved</a></li>
+          </ul>
+
+          <a class="button button--solid nav-cta" href="membership.html">
+            Become a member
+          </a>
+        </div>
+      </nav>
+    </header>
+    <!-- END SHARED NAVIGATION -->
+
+    <main id="main">
+      <!-- =====================================================
+           PAGE HEADER  (dark)
+      ====================================================== -->
+      <section
+        class="section section--dark page-header"
+        aria-labelledby="page-title"
+      >
+        <div class="container">
+          <h1 id="page-title" class="page-header__title"><em>Membership</em></h1>
+          <p class="dev-note">Step 6 fills in this page.</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           PLANS  (cream)
+      ====================================================== -->
+      <section
+        class="section section--cream"
+        id="plans"
+        aria-labelledby="plans-title"
+      >
+        <div class="container">
+          <h2 id="plans-title" class="section-title"><em>Plans</em></h2>
+          <p class="dev-note">Step 6 adds the three plans, founding member offer, perks, refer a friend and guests.</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           HOW TO JOIN  (olive)
+      ====================================================== -->
+      <section
+        class="section section--olive"
+        id="how-to-join"
+        aria-labelledby="how-to-join-title"
+      >
+        <div class="container">
+          <h2 id="how-to-join-title" class="section-title">How to <em>join</em></h2>
+          <p class="dev-note">Step 6 adds the four steps and the apply button.</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           GATHERED CARD  (cream)
+      ====================================================== -->
+      <section
+        class="section section--cream"
+        id="gathered-card"
+        aria-labelledby="gathered-card-title"
+      >
+        <div class="container">
+          <h2 id="gathered-card-title" class="section-title">Make your Gathered <em>card</em></h2>
+          <p class="dev-note">Step 6 adds the card maker.</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           FAQ  (oxblood)
+      ====================================================== -->
+      <section
+        class="section section--oxblood"
+        id="faq"
+        aria-labelledby="faq-title"
+      >
+        <div class="container">
+          <h2 id="faq-title" class="section-title">Frequently asked <em>questions</em></h2>
+          <p class="dev-note">Step 6 adds the FAQ accordion.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================
+         SHARED FOOTER: the same on all 5 pages.
+         If you change this, change it on all 5 pages.
+         Links get their address from data.js (data-link="...").
+    ====================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="wordmark wordmark--large">Gathered</p>
+        <p class="footer-tagline">An experiential social club in Abuja</p>
+
+        <ul class="footer-links">
+          <li>
+            <a data-link="whatsappChannel" target="_blank" rel="noopener">
+              WhatsApp channel
+            </a>
+          </li>
+          <li>
+            <a data-link="instagram" target="_blank" rel="noopener">
+              Instagram <span class="handle">@ga.club_</span>
+            </a>
+          </li>
+          <li>
+            <a data-link="x" target="_blank" rel="noopener">
+              X <span class="handle">@GatheredAbuja</span>
+            </a>
+          </li>
+          <li>
+            <a data-link="partnerEmail">gatheredabuja@gmail.com</a>
+          </li>
+        </ul>
+
+        <p class="copyright">
+          © <span id="copyright-year">2026</span> Gathered. All rights
+          reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- data.js must load first: gathered.js reads the links from it. -->
+    <script src="data.js" defer></script>
+    <script src="gathered.js" defer></script>
+    <!-- END SHARED FOOTER -->
+  </body>
+</html>

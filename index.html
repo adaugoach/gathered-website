@@ -4,14 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- THIS PAGE: its title and description (for Google and link previews) -->
     <title>Gathered · An experiential social club in Abuja</title>
-
-    <!-- Wording taken from "How Gathered works" in the website copy. -->
     <meta
       name="description"
       content="Gathered is an experiential social club in Abuja. We make meeting new people feel natural, fun and easy."
     />
 
+    <!-- =====================================================
+         SHARED HEAD: the same on all 5 pages.
+         If you change this, change it on all 5 pages.
+    ====================================================== -->
     <!-- Colours the phone's browser bar to match the cream navigation. -->
     <meta name="theme-color" content="#F5EFDF" />
 
@@ -25,11 +28,7 @@
       document.documentElement.classList.add("js");
     </script>
 
-    <!--
-      FONTS (free, from Google Fonts)
-      - Bodoni Moda: elegant high-contrast serif for headings + italics
-      - DM Sans: clean sans-serif for body text
-    -->
+    <!-- Fonts (free, Google Fonts): Bodoni Moda for headings, DM Sans for text -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -38,20 +37,21 @@
     />
 
     <link rel="stylesheet" href="gathered.css" />
+    <!-- END SHARED HEAD -->
   </head>
 
   <body>
-    <!-- Lets keyboard and screen-reader users jump past the menu. -->
+    <!-- =====================================================
+         SHARED NAVIGATION: the same on all 5 pages.
+         If you change this, change it on all 5 pages.
+         The only difference per page: aria-current="page" goes on
+         the link for the page you're on (here: Home).
+    ====================================================== -->
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- =====================================================
-         NAVIGATION
-         On phones the links hide behind the "Menu" button.
-         From 960px wide they sit in a row.
-    ====================================================== -->
     <header class="site-header" id="site-header">
       <nav class="nav container" aria-label="Main">
-        <a class="wordmark" href="#top" aria-label="Gathered, back to top">
+        <a class="wordmark" href="index.html" aria-label="Gathered, home">
           Gathered
         </a>
 
@@ -71,45 +71,40 @@
 
         <div class="nav-menu" id="nav-menu">
           <ul class="nav-links">
-            <li><a href="#story">Our story</a></li>
-            <li><a href="#how-it-works">How it works</a></li>
-            <li><a href="#coming-up">Coming up</a></li>
-            <li><a href="#moments">Moments</a></li>
-            <li><a href="#membership">Membership</a></li>
-            <li><a href="#faq">FAQ</a></li>
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="get-involved.html">Get involved</a></li>
           </ul>
 
-          <a class="button button--solid nav-cta" href="#membership">
+          <a class="button button--solid nav-cta" href="membership.html">
             Become a member
           </a>
         </div>
       </nav>
     </header>
+    <!-- END SHARED NAVIGATION -->
 
     <main id="main">
       <!-- =====================================================
-           1. HERO  (dark)  · finished in step 2
+           HERO  (dark)
       ====================================================== -->
-      <section
-        id="top"
-        class="section section--dark hero"
-        aria-labelledby="hero-title"
-      >
+      <section class="section section--dark hero" aria-labelledby="hero-title">
         <div class="container">
-
           <h1 id="hero-title" class="hero__title">
             An <em>experiential</em> social club in Abuja
           </h1>
 
           <p class="dev-note">
-            Step 2 adds the short line, the Welcome door and the countdown.
+            Step 3 adds the short line and the Welcome door.
           </p>
 
           <div class="button-row">
-            <a class="button button--solid" href="#membership">
+            <a class="button button--solid" href="membership.html">
               Become a member
             </a>
-            <a class="button button--outline" href="#coming-up">
+            <a class="button button--outline" href="events.html">
               See what's coming up
             </a>
           </div>
@@ -117,174 +112,91 @@
       </section>
 
       <!-- =====================================================
-           2. OUR STORY  (cream)  · step 3
+           SHORT INTRO  (cream)
       ====================================================== -->
-      <section
-        id="story"
-        class="section section--cream"
-        aria-labelledby="story-title"
-      >
+      <section class="section section--cream" id="intro" aria-label="About Gathered">
         <div class="container">
-          <h2 id="story-title" class="section-title">Our <em>story</em></h2>
-          <p class="dev-note">Step 3 builds this section and the ticker.</p>
+          <p class="dev-note">
+            Step 3 adds a short intro from "How Gathered works" in the copy.
+          </p>
         </div>
       </section>
 
       <!-- =====================================================
-           3. HOW GATHERED WORKS  (olive)  · step 4
+           COUNTDOWN  (olive)
       ====================================================== -->
       <section
-        id="how-it-works"
         class="section section--olive"
-        aria-labelledby="how-title"
+        id="countdown"
+        aria-labelledby="countdown-title"
       >
         <div class="container">
-          <h2 id="how-title" class="section-title">
-            How Gathered <em>works</em>
+          <h2 id="countdown-title" class="section-title">
+            <span class="draft">The next Monthly <em>Gathering</em></span>
           </h2>
           <p class="dev-note">
-            Step 4 adds the two formats, the scroll story and the card
-            shuffler.
+            Step 3 adds the countdown to the next first Saturday.
           </p>
         </div>
       </section>
 
       <!-- =====================================================
-           4. COMING UP  (cream)  · step 5
+           A FEW PHOTOS  (cream)
       ====================================================== -->
       <section
-        id="coming-up"
         class="section section--cream"
-        aria-labelledby="coming-title"
+        id="photos"
+        aria-labelledby="photos-title"
       >
         <div class="container">
-          <h2 id="coming-title" class="section-title">
-            Coming <em>up</em>
-          </h2>
-          <p class="dev-note">Step 5 adds the calendar and event cards.</p>
+          <h2 id="photos-title" class="section-title"><em>Moments</em></h2>
+          <p class="dev-note">
+            Step 3 adds a few warm-graded photos, linking to the Moments
+            journal on Events.
+          </p>
         </div>
       </section>
 
       <!-- =====================================================
-           5. MOMENTS  (oxblood)  · step 6
+           CONVERSATION CARD SHUFFLER  (oxblood)
       ====================================================== -->
       <section
-        id="moments"
         class="section section--oxblood"
-        aria-labelledby="moments-title"
+        id="conversation-cards"
+        aria-labelledby="cards-title"
       >
         <div class="container">
-          <h2 id="moments-title" class="section-title"><em>Moments</em></h2>
-          <p class="dev-note">Step 6 adds the journal of past events.</p>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           6. MEMBERSHIP  (cream)  · step 7
-      ====================================================== -->
-      <section
-        id="membership"
-        class="section section--cream"
-        aria-labelledby="membership-title"
-      >
-        <div class="container">
-          <h2 id="membership-title" class="section-title">
-            <em>Membership</em>
+          <h2 id="cards-title" class="section-title">
+            Conversation <em>cards</em>
           </h2>
           <p class="dev-note">
-            Step 7 adds the plans, perks and how to join.
+            Step 3 adds the deck: tap it to draw an icebreaker (placeholder
+            questions for now).
           </p>
         </div>
       </section>
 
       <!-- =====================================================
-           7. VOLUNTEER WITH US  (olive)  · step 8
+           BECOME A MEMBER  (cream)
       ====================================================== -->
-      <section
-        id="volunteer"
-        class="section section--olive"
-        aria-labelledby="volunteer-title"
-      >
+      <section class="section section--cream" id="join" aria-labelledby="join-title">
         <div class="container">
-          <h2 id="volunteer-title" class="section-title">
-            Volunteer <em>with us</em>
+          <h2 id="join-title" class="section-title">
+            Become a <em>member</em>
           </h2>
-          <p class="dev-note">Step 8 adds the intro and form button.</p>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           8. PARTNER WITH US  (cream)  · step 8
-      ====================================================== -->
-      <section
-        id="partner"
-        class="section section--cream"
-        aria-labelledby="partner-title"
-      >
-        <div class="container">
-          <h2 id="partner-title" class="section-title">
-            Partner <em>with us</em>
-          </h2>
-          <p class="dev-note">Step 8 adds the intro and email button.</p>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           9. HOUSE RULES AND PHOTO CONSENT  (oxblood)  · step 8
-      ====================================================== -->
-      <section
-        id="house-rules"
-        class="section section--oxblood"
-        aria-labelledby="rules-title"
-      >
-        <div class="container">
-          <h2 id="rules-title" class="section-title">
-            House <em>rules</em>
-          </h2>
-          <p class="dev-note">
-            Step 8 adds the seven rules and "Photos and sharing".
-          </p>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           10. FAQ  (cream)  · step 8
-      ====================================================== -->
-      <section
-        id="faq"
-        class="section section--cream"
-        aria-labelledby="faq-title"
-      >
-        <div class="container">
-          <h2 id="faq-title" class="section-title">
-            Frequently asked <em>questions</em>
-          </h2>
-          <p class="dev-note">Step 8 adds the accordion.</p>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           11. COMMUNITY  (dark)  · step 9
-      ====================================================== -->
-      <section
-        id="community"
-        class="section section--dark"
-        aria-labelledby="community-title"
-      >
-        <div class="container">
-          <h2 id="community-title" class="section-title">
-            <em>Community</em>
-          </h2>
-          <p class="dev-note">
-            Step 9 adds the WhatsApp channel, suggestion form and "Make your
-            Gathered card".
-          </p>
+          <p class="dev-note">Step 3 adds a short line from the copy.</p>
+          <div class="button-row">
+            <a class="button button--solid" href="membership.html">
+              Become a member
+            </a>
+          </div>
         </div>
       </section>
     </main>
 
     <!-- =====================================================
-         FOOTER
+         SHARED FOOTER: the same on all 5 pages.
+         If you change this, change it on all 5 pages.
          Links get their address from data.js (data-link="...").
     ====================================================== -->
     <footer class="site-footer">
@@ -294,6 +206,11 @@
 
         <ul class="footer-links">
           <li>
+            <a data-link="whatsappChannel" target="_blank" rel="noopener">
+              WhatsApp channel
+            </a>
+          </li>
+          <li>
             <a data-link="instagram" target="_blank" rel="noopener">
               Instagram <span class="handle">@ga.club_</span>
             </a>
@@ -301,11 +218,6 @@
           <li>
             <a data-link="x" target="_blank" rel="noopener">
               X <span class="handle">@GatheredAbuja</span>
-            </a>
-          </li>
-          <li>
-            <a data-link="whatsappChannel" target="_blank" rel="noopener">
-              WhatsApp channel
             </a>
           </li>
           <li>
@@ -323,5 +235,6 @@
     <!-- data.js must load first: gathered.js reads the links from it. -->
     <script src="data.js" defer></script>
     <script src="gathered.js" defer></script>
+    <!-- END SHARED FOOTER -->
   </body>
 </html>
