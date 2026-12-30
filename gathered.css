@@ -190,8 +190,9 @@ h2 em {
    Only the size changes. The serif is kept for headings, the
    wordmark and display figures (dates and numbers).
    Body text is DM Sans already (section 2); the classes below
-   are the larger write-up lines, listed here so they stay alike. */
-.how__lead,
+   are the larger write-up lines, listed here so they stay alike.
+   One exception: the lead line of "How Gathered works" on About
+   stays in the serif, as it was first designed (section 13b). */
 .story__text .story__turn,
 .story-step__line,
 .rules__main,
@@ -516,12 +517,10 @@ h2 em {
 }
 
 /* =========================================================
-   7. HERO (Home) AND PAGE HEADER (the other pages)
-   Both are deep brown with two soft pools of candlelight.
-   The Home hero fills the screen; the page header on the
-   other pages is a shorter band with the page's name.
+   7. PAGE HEADER (the other pages)
+   A short deep brown band with the page's name and two soft
+   pools of candlelight. (The Home hero is cream: see 12b.)
 ========================================================= */
-.hero,
 .page-header {
   background-image:
     radial-gradient(
@@ -535,19 +534,6 @@ h2 em {
       transparent 70%
     ),
     var(--linen-dark);
-}
-
-.hero {
-  position: relative;
-  isolation: isolate; /* keeps the photo and overlay behind the words */
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  min-height: calc(100vh - var(--nav-height)); /* older phones */
-  min-height: calc(100svh - var(--nav-height)); /* phones with toolbars */
-}
-
-.page-header {
   padding-block: clamp(1.75rem, 6vw, 3.25rem);
 }
 
@@ -555,22 +541,7 @@ h2 em {
   font-size: clamp(2.25rem, 8vw, 3.75rem);
 }
 
-.hero__title {
-  max-width: 13ch;
-  margin-bottom: 2.25rem;
-  font-size: clamp(2.6rem, 11vw, 6.25rem);
-}
-
-/* Phones: buttons stack full width so they're easy to tap */
-.hero .button-row {
-  flex-direction: column;
-}
-
-@media (min-width: 560px) {
-  .hero .button-row {
-    flex-direction: row;
-  }
-}
+/* The Home hero is styled in 12b */
 
 /* =========================================================
    8. FOOTER
@@ -786,12 +757,11 @@ h2 em {
 /* =========================================================
    12. HOME PAGE
    a. Welcome door
-   b. Hero photo and line
+   b. Hero: name, buttons and the arched photo row
    c. Short intro and "two ways to gather"
-   d. The invitation (countdown)
-   e. A few photos (hanging polaroids)
-   f. Conversation card shuffler
-   g. Become a member
+   d. Countdown
+   e. Conversation card shuffler
+   f. Become a member
 ========================================================= */
 
 /* ---------- a. WELCOME DOOR ----------
@@ -1249,55 +1219,151 @@ h2 em {
   }
 }
 
-/* ---------- b. HERO: PHOTO, OVERLAY AND LINE ----------
-   The photo fills the hero. Over it, a warm dark overlay:
-   deepest on the left and at the bottom, where the words are. */
-.hero__photo {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
+/* ---------- b. HERO: NAME, BUTTONS AND THE ARCHED PHOTO ROW ----------
+   Like inspiration 13. Cream, centred. The photo row is wider
+   than the screen: on laptops it's centred and its ends are
+   cut off; on phones it scrolls sideways.
+   The curve: every tile stands on the same line at the bottom,
+   and the outer ones are shorter, so their tops sit lower. */
+.hero {
+  padding-top: clamp(3rem, 8vw, 5rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  overflow: hidden; /* the row's cut-off ends */
 }
 
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(to top, rgba(28, 18, 14, 0.96), rgba(28, 18, 14, 0.78) 42%, rgba(35, 24, 21, 0.2) 88%),
-    linear-gradient(rgba(77, 14, 18, 0.22), rgba(77, 14, 18, 0.22));
-}
-
-@media (min-width: 860px) {
-  .hero::before {
-    background:
-      linear-gradient(to right, rgba(28, 18, 14, 0.9) 10%, rgba(35, 24, 21, 0.55) 55%, rgba(77, 14, 18, 0.35)),
-      linear-gradient(to top, rgba(28, 18, 14, 0.6), transparent 45%);
-  }
+.hero__words {
+  text-align: center;
 }
 
 .hero .hero__title {
-  margin-bottom: 1.5rem;
-  text-shadow: 0 2px 24px rgba(20, 12, 8, 0.45);
+  margin: 0;
+  font-size: clamp(4.25rem, 19vw, 11.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
 }
 
 .hero__line {
-  max-width: 30rem;
-  margin: 0 0 2.25rem;
-  font-size: clamp(1.0625rem, 2.6vw, 1.25rem);
-  color: var(--on-dark);
+  margin: 1rem auto 2rem;
+  font-size: clamp(1.125rem, 2.6vw, 1.5rem);
+  color: var(--brown-soft);
 }
 
-/* Phones: the words sit lower, below the faces in the photo */
-@media (max-width: 859px) {
-  .hero {
-    align-items: flex-end;
-    padding-bottom: clamp(2.5rem, 9vw, 4rem);
+.hero .button-row {
+  justify-content: center;
+}
+
+/* Phones: buttons stack full width so they're easy to tap */
+@media (max-width: 559px) {
+  .hero .button-row {
+    flex-direction: column;
   }
+}
+
+/* The width of one tile; the heights follow from it */
+.arch-row {
+  --arch-w: 66vw;
+  --arch-gap: 0.75rem;
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none; /* no scrollbar: you swipe */
+  overscroll-behavior-x: contain;
+}
+
+.arch-row::-webkit-scrollbar {
+  display: none;
+}
+
+.arch-row:focus-visible {
+  outline: 2px solid var(--oxblood);
+  outline-offset: 4px;
+}
+
+@media (min-width: 700px) {
+  .arch-row {
+    --arch-w: 38vw;
+    --arch-gap: 1rem;
+  }
+}
+
+.arch-row__list {
+  display: flex;
+  align-items: flex-end; /* all tiles stand on one line */
+  gap: var(--arch-gap);
+  width: max-content;
+  margin: 0;
+  padding: 0 calc((100vw - var(--arch-w)) / 2); /* so the end tiles can reach the middle */
+  list-style: none;
+}
+
+/* Laptops: no scrolling. The row is centred and its ends are
+   cut off at the screen edges, like the reference. */
+@media (min-width: 1000px) {
+  .arch-row {
+    --arch-w: clamp(14rem, 25vw, 27rem);
+    --arch-gap: clamp(1rem, 1.4vw, 1.5rem);
+    overflow: hidden;
+  }
+
+  .arch-row__list {
+    width: 100%;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+.arch {
+  flex: 0 0 var(--arch-w);
+  height: calc(var(--arch-w) * 1.2);
+  overflow: hidden;
+  scroll-snap-align: center;
+  /* the arched top, and softly rounded bottom corners */
+  border-radius:
+    50% 50% 1.5rem 1.5rem /
+    calc(var(--arch-w) * 0.34) calc(var(--arch-w) * 0.34) 1.5rem 1.5rem;
+}
+
+.arch--inner {
+  height: calc(var(--arch-w) * 1.12);
+}
+
+.arch--outer {
+  height: calc(var(--arch-w) * 0.98);
+}
+
+.arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The group photo is wide: keep the faces in the middle */
+.arch--wide img {
+  object-position: 42% 50%;
+}
+
+/* The oxblood card in the middle */
+.arch--card {
+  display: grid;
+  place-items: center;
+  padding: 2rem clamp(1.25rem, 2.5vw, 2.25rem);
+  background-color: var(--oxblood);
+  background-image: var(--linen-dark);
+  color: var(--on-dark);
+  text-align: center;
+}
+
+.arch--card p {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.4;
+}
+
+.hero__more {
+  margin-top: 1.75rem;
+  margin-bottom: 0;
+  text-align: center;
 }
 
 /* ---------- c. SHORT INTRO ----------
@@ -1423,326 +1489,96 @@ h2 em {
   color: var(--oxblood);
 }
 
-/* ---------- d. THE INVITATION ----------
-   A cream invitation card on the olive section, with an
-   oxblood wax seal at the top. It's still: gathered.js simply
-   fills in the date and the number of days. */
-.invite {
-  position: relative;
-  width: min(100%, 34rem);
-  margin: 2.75rem auto 0; /* room for the seal */
-  padding: 4.25rem clamp(1.25rem, 5vw, 3rem) 2.5rem;
+/* ---------- d. COUNTDOWN ----------
+   A cream "calendar page" card on the olive section. It's still:
+   gathered.js simply fills in the date and the number of days. */
+.countdown__inner {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .countdown__inner {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+.countdown__note {
+  max-width: 28rem;
+  margin: 1.5rem 0 2rem;
+  color: var(--on-dark-soft);
+}
+
+.countdown__card {
+  width: min(100%, 20rem);
+  padding: 1.75rem 1.5rem 1.5rem;
   background-color: var(--cream);
   background-image: var(--linen);
   color: var(--brown);
   text-align: center;
-  box-shadow: 0 24px 50px rgba(20, 14, 6, 0.32);
+  box-shadow: 0 18px 40px rgba(20, 14, 6, 0.3);
 }
 
-.invite__seal {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 6.25rem;
-  height: 6.25rem;
-  translate: -50% -48%;
-  rotate: -6deg;
-  filter: drop-shadow(0 6px 8px rgba(30, 8, 8, 0.35));
+@media (min-width: 860px) {
+  .countdown__card {
+    justify-self: center;
+  }
 }
 
-.invite__seal-letter {
-  font-family: var(--font-serif);
-  font-size: 44px;
-  font-weight: 500;
-  text-anchor: middle;
-  dominant-baseline: central;
-  fill: #2e0709;
-  stroke: #8a3036;
-  stroke-width: 0.6;
+.countdown__date {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(35, 24, 21, 0.2);
 }
 
-.invite__kicker {
-  margin: 0 0 0.75rem;
+.countdown__weekday {
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--oxblood);
+  color: var(--brown-soft);
 }
 
-.invite__title {
-  margin: 0;
-  font-size: clamp(1.9rem, 6vw, 2.6rem);
-  color: var(--brown);
-}
-
-/* (the olive section would turn it brass: on cream it stays oxblood) */
-.countdown .invite__title em {
-  font-style: italic;
-  color: var(--oxblood);
-}
-
-.invite__when {
-  margin-top: 1.5rem;
-}
-
-.invite__date {
-  margin: 0;
-  padding-bottom: 1.4rem;
-  border-bottom: 1px solid rgba(35, 24, 21, 0.2);
+.countdown__day {
   font-family: var(--font-serif);
-  font-size: clamp(1.35rem, 4.2vw, 1.75rem);
-  line-height: 1.3;
+  font-size: clamp(5rem, 22vw, 7rem);
+  line-height: 1;
+  margin-block: 0.25rem;
 }
 
-.invite__days {
+.countdown__month {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--oxblood);
+}
+
+.countdown__days {
   display: flex;
   align-items: baseline;
   justify-content: center;
   gap: 0.6rem;
-  margin: 1.25rem 0 0;
+  margin: 1.1rem 0 0;
 }
 
-.invite__number {
+.countdown__number {
   font-family: var(--font-serif);
-  font-size: clamp(3.5rem, 13vw, 4.75rem);
+  font-size: 2.5rem;
   line-height: 1;
-  color: var(--oxblood);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: tabular-nums; /* figures of even width, like a printed calendar */
 }
 
-.invite__unit {
+.countdown__unit {
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-/* On the cream card the button is oxblood, like the seal */
-.countdown .invite .button--solid {
-  background-color: var(--oxblood);
-  color: var(--cream);
-}
-
-.countdown .invite .button--solid:hover {
-  background-color: var(--brown);
-}
-
-.invite__venue {
-  margin: 1.25rem 0 1.75rem;
-  font-size: 0.9375rem;
-  color: var(--brown-soft);
-}
-
-/* ---------- e. A FEW PHOTOS: HANGING POLAROIDS ----------
-   Each string is a thin brown line that sags a little in the
-   middle (a small SVG drawn in code). The polaroids hang from
-   it on wooden pegs, each slightly tilted from the peg.
-   It's all still: no swinging. Tap a polaroid to enlarge it.
-
-   Phones: two strings, two photos then one.
-   960px and up: the strings melt into one ("display:
-   contents"), with all three photos on a single string. */
-.polaroids {
-  margin-top: 2.5rem;
-}
-
-.photo-string {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: clamp(1rem, 4vw, 2.5rem);
-  padding-top: 1.1rem; /* room for the string above the pegs */
-}
-
-.photo-string + .photo-string {
-  margin-top: 2.5rem;
-}
-
-/* The string */
-.photo-string::before,
-.polaroids::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -1rem;
-  right: -1rem;
-  height: 2rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q50 22 100 4' fill='none' stroke='%235c3b31' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
-    center / 100% 100% no-repeat;
-  pointer-events: none;
-}
-
-.polaroids::before {
-  display: none; /* only used on wide screens (below) */
-}
-
-/* A polaroid: off-white paper, a deeper bottom edge for the
-   caption, hanging from its peg */
-.polaroid {
-  position: relative;
-  flex: 0 1 auto;
-  display: block;
-  padding: 0.55rem 0.55rem 0;
-  border: 0;
-  background: #fffaf0;
-  box-shadow: 0 10px 22px rgba(35, 24, 21, 0.22);
-  color: var(--brown);
-  cursor: zoom-in;
-  transform-origin: 50% 0; /* turns from the peg */
-  rotate: -3deg;
-}
-
-.polaroid--last {
-  rotate: 2.5deg;
-}
-
-.polaroid--middle {
-  rotate: -1.5deg;
-}
-
-.polaroid--tall {
-  width: min(44%, 15rem);
-  margin-top: 0.6rem; /* the string is a little lower in the middle */
-}
-
-.polaroid--wide {
-  width: min(86%, 22rem);
-  margin-top: 0.9rem;
-}
-
-.polaroid img {
-  width: 100%;
-  object-fit: cover;
-  background-color: var(--cream-deep);
-}
-
-.polaroid--tall img {
-  aspect-ratio: 4 / 5;
-}
-
-.polaroid--wide img {
-  aspect-ratio: 4 / 3;
-}
-
-.polaroid img[src*="picnic-guest"] {
-  object-position: 50% 62%;
-}
-
-.polaroid img[src*="welcome-sign"] {
-  object-position: 72% 78%;
-}
-
-.polaroid__caption {
-  display: block;
-  padding: 0.7rem 0.2rem 0.9rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-align: center;
-  color: var(--brown-soft);
-}
-
-/* The wooden peg, gripping the top edge on the string */
-.polaroid__peg {
-  position: absolute;
-  top: -1.05rem;
-  left: 50%;
-  width: 0.7rem;
-  height: 1.9rem;
-  translate: -50% 0;
-  border-radius: 2px;
-  background: linear-gradient(90deg, #8a6440, #c49a68 45%, #9c7448);
-  box-shadow: 0 2px 3px rgba(35, 24, 21, 0.3);
-}
-
-/* The peg's little spring */
-.polaroid__peg::after {
-  content: "";
-  position: absolute;
-  top: 45%;
-  left: -0.12rem;
-  right: -0.12rem;
-  height: 0.2rem;
-  background: #6b6b6b;
-  border-radius: 1px;
-}
-
-.polaroid:focus-visible {
-  outline-color: var(--oxblood);
-  outline-offset: 4px;
-}
-
-@media (min-width: 960px) {
-  .polaroids {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 3rem;
-    padding-top: 1.1rem;
-  }
-
-  .polaroids::before {
-    display: block;
-  }
-
-  .photo-string {
-    display: contents; /* its polaroids join the one string */
-  }
-
-  .photo-string::before {
-    display: none;
-  }
-
-  .polaroid--tall {
-    width: 15rem;
-  }
-
-  .polaroid--wide {
-    width: 22rem;
-    margin-top: 1.6rem; /* lowest, where the string sags */
-  }
-
-  /* Order on the one string: picnic, group, welcome sign */
-  .polaroid--first {
-    order: 1;
-  }
-
-  .polaroid--middle {
-    order: 2;
-  }
-
-  .polaroid--last {
-    order: 3;
-  }
-}
-
-/* Shared photo styles (used on About) */
-.photo {
-  margin: 0;
-}
-
-.photo img {
-  width: 100%;
-  background-color: var(--cream-deep); /* shows while loading */
-}
-
-.photo:not(.photo--wide) img {
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-
-.photo figcaption {
-  margin-top: 0.75rem;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--brown-soft);
-}
-
-/* ---------- f. CONVERSATION CARD SHUFFLER ----------
+/* ---------- e. CONVERSATION CARD SHUFFLER ----------
    Light blue cards (the small accent colour) on oxblood.
    A SIGNATURE MOMENT: when tapped, the front card lifts, swaps
    its question and settles back at a slightly different tilt.
@@ -1835,51 +1671,19 @@ h2 em {
   }
 }
 
-/* ---------- g. BECOME A MEMBER (oxblood) ----------
-   A photo beside the words, and the founding offer with its
-   "First 20" sticker (styled in 15b, shared with Membership). */
-/* A deeper oxblood, so it stays apart from the conversation
-   cards just above it (also oxblood) */
-.join.section--oxblood {
-  background-color: #380a0d;
-}
-
-.join__inner {
-  display: grid;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
-}
-
-@media (min-width: 860px) {
-  .join__inner {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
-  }
-}
-
-.join__photo {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 45%;
-  box-shadow: 0 24px 50px rgba(15, 4, 4, 0.4);
-}
-
-@media (max-width: 859px) {
-  .join__photo {
-    aspect-ratio: 4 / 3;
-  }
-}
-
+/* ---------- f. BECOME A MEMBER ---------- */
 .join__line {
   max-width: 34rem;
-  margin: 1.5rem 0 0;
+  margin: 1.5rem 0 1.25rem;
   font-size: 1.1875rem;
-  color: var(--on-dark-soft);
 }
 
-.join .founding {
+/* The founding offer, with a thin brass line down the side */
+.join__offer {
   max-width: 34rem;
-  margin: 1.75rem 0 2rem;
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--cream-deep);
 }
 
 /* =========================================================
@@ -1953,10 +1757,9 @@ h2 em {
 }
 
 /* ---------- b. HOW GATHERED WORKS (olive) ----------
-   Reuses the "two ways" pieces from Home (12c), in light
-   colours for the dark section. */
-/* The heading, the lead, the two ways and the story title are
-   centred, so the text sits in the middle of the section */
+   Kept as it was first designed (step 4): the lead line in the
+   serif, and the two ways with their italic accent words, in
+   light colours for the dark section. Everything is centred. */
 .how .section-title,
 .how .intro__subhead,
 .how .two-ways__item,
@@ -1965,16 +1768,46 @@ h2 em {
 }
 
 .how__lead {
-  max-width: 36ch;
+  max-width: 32ch;
   margin: 2rem auto 0;
-  font-size: clamp(1.25rem, 3.6vw, 1.75rem);
-  line-height: 1.4;
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 4.2vw, 2.25rem);
+  line-height: 1.3;
   text-align: center;
 }
 
+.how .intro__subhead {
+  margin: 3.5rem 0 1.5rem;
+}
+
 .how .two-ways {
+  display: grid;
+  gap: 2.5rem;
   max-width: 60rem;
   margin-inline: auto;
+}
+
+@media (min-width: 760px) {
+  .how .two-ways {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.how .two-ways__item {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(245, 239, 223, 0.3);
+}
+
+.how .two-ways__item p {
+  margin: 0;
+}
+
+.how .two-ways__when {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .how .intro__subhead,
@@ -1982,11 +1815,14 @@ h2 em {
   color: var(--on-dark-soft);
 }
 
-.how .two-ways__item {
-  border-top-color: rgba(245, 239, 223, 0.3);
+.how .two-ways__title {
+  margin: 0.6rem 0 0.9rem;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
 }
 
 .how .two-ways__title em {
+  font-style: italic;
+  font-weight: 400;
   color: var(--brass);
 }
 

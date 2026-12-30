@@ -15,11 +15,12 @@
    9. "Your first Gathering" scroll story (About)
   10. Coming up: calendar and event cards (Events)
   11. Moments journal (Events)
-  12. Enlarged photo (Home and Events)
+  12. Enlarged photo (Events)
   13. Plans and FAQ (Membership)
   14. Make your Gathered card (Membership)
   15. Tally form (Get involved)
-  16. Start everything
+  16. Arched photo row (Home)
+  17. Start everything
 ========================================================= */
 
 /* Is the visitor's phone set to "reduce motion"? The signature
@@ -352,7 +353,9 @@ function setUpCountdown() {
   const numberElement = document.querySelector("#countdown-number");
   if (!numberElement) return; // not on this page
 
-  const dateElement = document.querySelector("#countdown-date");
+  const dayElement = document.querySelector("#countdown-day");
+  const monthElement = document.querySelector("#countdown-month");
+  const weekdayElement = document.querySelector("#countdown-weekday");
   const unitElement = document.querySelector("#countdown-unit");
   const sentenceElement = document.querySelector("#countdown-sentence");
 
@@ -360,21 +363,28 @@ function setUpCountdown() {
 
   // No date found: say so, instead of showing a wrong one
   if (!next) {
-    dateElement.textContent = "Date coming soon";
+    weekdayElement.textContent = "Next date";
+    dayElement.textContent = "–";
+    monthElement.textContent = "coming soon";
     numberElement.textContent = "";
     unitElement.textContent = "";
     sentenceElement.textContent = "The date of the next Monthly Gathering is coming soon.";
     return;
   }
 
-  // "Saturday 6 February 2027". It's put together by hand so
-  // every browser writes it the same way, without a comma.
-  // (A changed date might not be a Saturday, so the weekday
-  // comes from the date itself.)
   const weekday = next.date.toLocaleDateString("en-GB", { weekday: "long" });
-  const month = next.date.toLocaleDateString("en-GB", { month: "long" });
-  const longDate = `${weekday} ${next.date.getDate()} ${month} ${next.date.getFullYear()}`;
-  dateElement.textContent = longDate;
+  const monthAndYear = next.date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  const longDate = next.date.toLocaleDateString("en-GB", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
+  // A changed date might not be a Saturday, so the weekday is filled in too
+  weekdayElement.textContent = weekday;
+  dayElement.textContent = next.date.getDate();
+  monthElement.textContent = monthAndYear;
 
   if (next.days === 0) {
     numberElement.textContent = "Today";
@@ -1449,7 +1459,28 @@ function setUpTallyForm() {
 }
 
 /* ---------------------------------------------------------
-   16. START EVERYTHING
+   16. ARCHED PHOTO ROW  (Home)
+   On phones and tablets the row scrolls sideways. It starts
+   with the oxblood card in the middle of the screen. (On
+   laptops it doesn't scroll, so there's nothing to do.)
+--------------------------------------------------------- */
+function setUpArchRow() {
+  const row = document.querySelector("#arch-row");
+  if (!row) return; // not on this page
+
+  const card = row.querySelector(".arch--card");
+
+  function centreTheCard() {
+    row.scrollLeft = card.offsetLeft - (row.clientWidth - card.offsetWidth) / 2;
+  }
+
+  centreTheCard();
+  // Once the photos have loaded, in case anything moved
+  window.addEventListener("load", centreTheCard);
+}
+
+/* ---------------------------------------------------------
+   17. START EVERYTHING
    Both script tags use "defer", so this runs once the HTML
    has loaded. Features not on the current page simply
    skip themselves.
@@ -1467,5 +1498,6 @@ setUpScrollStory();
 setUpComingUp();
 setUpJournal();
 setUpLightbox();
+setUpArchRow();
 setUpCardMaker();
 setUpTallyForm();

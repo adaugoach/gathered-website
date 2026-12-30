@@ -173,27 +173,26 @@ const SITE = {
     The back of the Gathered card shows one of these, picked at
     random each time a card is made. "Try another line" picks
     another. One line per row, in quotes, each followed by a
-    comma. Keep them short: up to about 45 letters fits.
+    comma. Keep them short: up to about 50 letters fits on three rows.
 
-    PLACEHOLDERS: these are lines from the website copy, standing
-    in until Adaugo sends her 15 lines.
+    Adaugo's 15 lines.
   */
   cardLines: [
-    "Open the door. Pull up a chair. Meet your people.",
-    "Come as you are.",
-    "No pressure, no agenda.",
-    "Just good people and good conversation.",
-    "Come once and you'll know a few faces.",
-    "Come every month and you'll have a community.",
-    "Coming alone is completely normal here.",
-    "Leave with real friends.",
-    "Something bigger to look forward to.",
-    "Get out of your comfort zone.",
-    "Natural, fun and easy.",
-    "First Saturday of every month.",
-    "You're in good company.",
-    "Small chops, drinks and good conversation.",
-    "Just come and meet people.",
+    "Came for the small chops. Stayed for the people.",
+    "Showed up alone. Left with a table.",
+    "Strangers at 7. Group chat by 10.",
+    "Talks to strangers. On purpose.",
+    "First Saturday? Already booked.",
+    "Fluent in small talk and deep talk.",
+    "Certified good company.",
+    "Collector of good conversations.",
+    "I came, I sat, I Gathered.",
+    "Social battery: fully charged.",
+    "Proof that making friends as an adult is possible.",
+    "Seat saved. Always.",
+    "Here for the people, not the phone.",
+    "Good people. Better stories.",
+    "My kind of people found me.",
   ],
 
   /*
