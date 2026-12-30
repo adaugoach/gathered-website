@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Gathered · An experiential social club in Abuja</title>
+
+    <!-- Wording taken from "How Gathered works" in the website copy. -->
+    <meta
+      name="description"
+      content="Gathered is an experiential social club in Abuja. We make meeting new people feel natural, fun and easy."
+    />
+
+    <!-- Colours the phone's browser bar to match the cream navigation. -->
+    <meta name="theme-color" content="#F5EFDF" />
+
+    <!--
+      This tiny script runs first and adds the class "js" to <html>.
+      The CSS only hides fade-in content when "js" is there, so if
+      JavaScript ever fails, the whole page is still visible.
+    -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <!--
+      FONTS (free, from Google Fonts)
+      - Bodoni Moda: elegant high-contrast serif for headings + italics
+      - DM Sans: clean sans-serif for body text
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&display=swap"
+    />
+
+    <link rel="stylesheet" href="gathered.css" />
+  </head>
+
+  <body>
+    <!-- Lets keyboard and screen-reader users jump past the menu. -->
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- =====================================================
+         NAVIGATION
+         On phones the links hide behind the "Menu" button.
+         From 960px wide they sit in a row.
+    ====================================================== -->
+    <header class="site-header" id="site-header">
+      <nav class="nav container" aria-label="Main">
+        <a class="wordmark" href="#top" aria-label="Gathered, back to top">
+          Gathered
+        </a>
+
+        <button
+          class="menu-button"
+          id="menu-button"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="menu-button__label">Menu</span>
+          <span class="menu-button__icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-links">
+            <li><a href="#story">Our story</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#coming-up">Coming up</a></li>
+            <li><a href="#moments">Moments</a></li>
+            <li><a href="#membership">Membership</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+
+          <a class="button button--solid nav-cta" href="#membership">
+            Become a member
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- =====================================================
+           1. HERO  (dark)  · finished in step 2
+      ====================================================== -->
+      <section
+        id="top"
+        class="section section--dark hero"
+        aria-labelledby="hero-title"
+      >
+        <div class="container">
+          <p class="eyebrow">No. 01</p>
+
+          <h1 id="hero-title" class="hero__title">
+            An <em>experiential</em> social club in Abuja
+          </h1>
+
+          <p class="dev-note">
+            Step 2 adds the short line, the Welcome door and the countdown.
+          </p>
+
+          <div class="button-row">
+            <a class="button button--solid" href="#membership">
+              Become a member
+            </a>
+            <a class="button button--outline" href="#coming-up">
+              See what's coming up
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           2. OUR STORY  (cream)  · step 3
+      ====================================================== -->
+      <section
+        id="story"
+        class="section section--cream"
+        aria-labelledby="story-title"
+      >
+        <div class="container reveal">
+          <p class="eyebrow">No. 02</p>
+          <h2 id="story-title" class="section-title">Our <em>story</em></h2>
+          <p class="dev-note">Step 3 builds this section and the ticker.</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           3. HOW GATHERED WORKS  (olive)  · step 4
+      ====================================================== -->
+      <section
+        id="how-it-works"
+        class="section section--olive"
+        aria-labelledby="how-title"
+      >
+        <div class="container reveal">
+          <p class="eyebrow">No. 03</p>
+          <h2 id="how-title" class="section-title">
+            How Gathered <em>works</em>
+          </h2>
+          <p class="dev-note">
+            Step 4 adds the two formats, the scroll story and the card
+            shuffler.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           4. COMING UP  (cream)  · step 5
+      ====================================================== -->
+      <section
+        id="coming-up"
+        class="section section--cream"
+        aria-labelledby="coming-title"
+      >
+        <div class="container reveal">
+          <p class="eyebrow">No. 04</p>
+          <h2 id="coming-title" class="section-title">
+            Coming <em>up</em>
+          </h2>
+          <p class="dev-note">Step 5 adds the calendar and event cards.</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           5. MOMENTS  (oxblood)  · step 6
+      ====================================================== -->
+      <section
+        id="moments"
+        class="section section--oxblood"
+        aria-labelledby="moments-title"
+      >
+        <div class="container reveal">
+          <p class="eyebrow">No. 05</p>
+          <h2 id="moments-title" class="section-title"><em>Moments</em></h2>
+          <p class="dev-note">Step 6 adds the journal of past events.</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           6. MEMBERSHIP  (cream)  · step 7
+      ====================================================== -->
+      <section
+        id="membership"
+        class="section section--cream"
+        aria-labelledby="membership-title"
+      >
+        <div class="container reveal">
+          <p class="eyebrow">No. 06</p>
+          <h2 id="membership-title" class="section-title">
+            <em>Membership</em>
+          </h2>
+          <p class="dev-note">
+            Step 7 adds the plans, perks and how to join.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           7. VOLUNTEER WITH US  (olive)  · step 8
+      ====================================================== -->
+      <section
+        id="volunteer"
+        class="section section--olive"
+        aria-labelledby="volunteer-title"
+      >
+        <div class="container reveal">
+          <p class="eyebrow">No. 07</p>
+          <h2 id="volunteer-title" class="section-title">
+            Volunteer <em>with us</em>
+          </h2>
+          <p class="dev-note">Step 8 adds the intro and form button.</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           8. PARTNER WITH US  (cream)  · step 8
+      ====================================================== -->
+      <section
+        id="partner"
+        class="section section--cream"
+        aria-labelledby="partner-title"
+      >
+        <div class="container reveal">
+          <p class="eyebrow">No. 08</p>
+          <h2 id="partner-title" class="section-title">
+            Partner <em>with us</em>
+          </h2>
+          <p class="dev-note">Step 8 adds the intro and email button.</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           9. HOUSE RULES AND PHOTO CONSENT  (oxblood)  · step 8
+      ====================================================== -->
+      <section
+        id="house-rules"
+        class="section section--oxblood"
+        aria-labelledby="rules-title"
+      >
+        <div class="container reveal">
+          <p class="eyebrow">No. 09</p>
+          <h2 id="rules-title" class="section-title">
+            House <em>rules</em>
+          </h2>
+          <p class="dev-note">
+            Step 8 adds the seven rules and "Photos and sharing".
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           10. FAQ  (cream)  · step 8
+      ====================================================== -->
+      <section
+        id="faq"
+        class="section section--cream"
+        aria-labelledby="faq-title"
+      >
+        <div class="container reveal">
+          <p class="eyebrow">No. 10</p>
+          <h2 id="faq-title" class="section-title">
+            Frequently asked <em>questions</em>
+          </h2>
+          <p class="dev-note">Step 8 adds the accordion.</p>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           11. COMMUNITY  (dark)  · step 9
+      ====================================================== -->
+      <section
+        id="community"
+        class="section section--dark"
+        aria-labelledby="community-title"
+      >
+        <div class="container reveal">
+          <p class="eyebrow">No. 11</p>
+          <h2 id="community-title" class="section-title">
+            <em>Community</em>
+          </h2>
+          <p class="dev-note">
+            Step 9 adds the WhatsApp channel, suggestion form and "Make your
+            Gathered card".
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================
+         FOOTER
+         Links get their address from data.js (data-link="...").
+    ====================================================== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="wordmark wordmark--large">Gathered</p>
+        <p class="footer-tagline">An experiential social club in Abuja</p>
+
+        <ul class="footer-links">
+          <li>
+            <a data-link="instagram" target="_blank" rel="noopener">
+              Instagram <span class="handle">@ga.club_</span>
+            </a>
+          </li>
+          <li>
+            <a data-link="x" target="_blank" rel="noopener">
+              X <span class="handle">@GatheredAbuja</span>
+            </a>
+          </li>
+          <li>
+            <a data-link="whatsappChannel" target="_blank" rel="noopener">
+              WhatsApp channel
+            </a>
+          </li>
+          <li>
+            <a data-link="partnerEmail">gatheredabuja@gmail.com</a>
+          </li>
+        </ul>
+
+        <p class="copyright">
+          © <span id="copyright-year">2026</span> Gathered. All rights
+          reserved.
+        </p>
+      </div>
+    </footer>
+
+    <!-- data.js must load first: gathered.js reads the links from it. -->
+    <script src="data.js" defer></script>
+    <script src="gathered.js" defer></script>
+  </body>
+</html>
