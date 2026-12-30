@@ -137,7 +137,8 @@ const SITE = {
     },
     {
       question: "How do I join?",
-      answer: "Fill in a short form telling us a little about you. When you submit the form, you'll get the payment link for the plan you chose. Straight after paying, you'll see your welcome message with the links to our WhatsApp channel and members' group.",
+      // the same three steps as How to join (membership.html)
+      answer: "Fill in a short form telling us a little about you. Choose your plan above and tap Pay. Payments go through Paystack, so your money is handled securely. Straight after paying, you'll see your welcome message with the links to our WhatsApp channel and members' group.",
     },
     {
       question: "Do I need to come with a friend?",
