@@ -352,9 +352,7 @@ function setUpCountdown() {
   const numberElement = document.querySelector("#countdown-number");
   if (!numberElement) return; // not on this page
 
-  const dayElement = document.querySelector("#countdown-day");
-  const monthElement = document.querySelector("#countdown-month");
-  const weekdayElement = document.querySelector("#countdown-weekday");
+  const dateElement = document.querySelector("#countdown-date");
   const unitElement = document.querySelector("#countdown-unit");
   const sentenceElement = document.querySelector("#countdown-sentence");
 
@@ -362,28 +360,21 @@ function setUpCountdown() {
 
   // No date found: say so, instead of showing a wrong one
   if (!next) {
-    weekdayElement.textContent = "Next date";
-    dayElement.textContent = "–";
-    monthElement.textContent = "coming soon";
+    dateElement.textContent = "Date coming soon";
     numberElement.textContent = "";
     unitElement.textContent = "";
     sentenceElement.textContent = "The date of the next Monthly Gathering is coming soon.";
     return;
   }
 
+  // "Saturday 6 February 2027". It's put together by hand so
+  // every browser writes it the same way, without a comma.
+  // (A changed date might not be a Saturday, so the weekday
+  // comes from the date itself.)
   const weekday = next.date.toLocaleDateString("en-GB", { weekday: "long" });
-  const monthAndYear = next.date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
-  const longDate = next.date.toLocaleDateString("en-GB", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-
-  // A changed date might not be a Saturday, so the weekday is filled in too
-  weekdayElement.textContent = weekday;
-  dayElement.textContent = next.date.getDate();
-  monthElement.textContent = monthAndYear;
+  const month = next.date.toLocaleDateString("en-GB", { month: "long" });
+  const longDate = `${weekday} ${next.date.getDate()} ${month} ${next.date.getFullYear()}`;
+  dateElement.textContent = longDate;
 
   if (next.days === 0) {
     numberElement.textContent = "Today";
@@ -932,13 +923,15 @@ function setUpPlansAndFaq() {
    - Front: "GATHERED · ABUJA", a brass key with a "G" tag,
      and "Your key" in Pinyon Script.
    - Back: the visitor's name, large, with a soft embossed
-     look; three short lines; "Est. 2026 · @ga.club_".
+     look; a line picked at random from cardLines in data.js
+     ("Try another line" picks a new one); a decorative
+     barcode; "Est. 2026 · @ga.club_".
    On the page, the card shows its front and turns over to
    the back once a name is typed (the turn is in gathered.css,
    15e). "Download card" saves an Instagram story picture
    (1080 x 1920) with the front and back one above the other
    on warm wood. Nothing leaves the browser.
-   No barcode or member number: anyone can make one.
+   The barcode is only decoration: it has no number in it.
 --------------------------------------------------------- */
 const CARD = {
   width: 1080, // the story picture
@@ -951,8 +944,6 @@ const CARD = {
   serif: '"Bodoni Moda", Georgia, serif',
   sans: '"DM Sans", system-ui, sans-serif',
   script: '"Pinyon Script", "Segoe Script", cursive', // only used on this card
-  // DRAFT: the line on the back of the card, one part per line
-  backLines: ["Open the door.", "Pull up a chair.", "Meet your people."],
 };
 
 // "Random" numbers that come out the same every time, so the
@@ -1154,8 +1145,53 @@ function drawCardFront(context) {
   context.fillText("Your key", w / 2, h - 96);
 }
 
-// BACK: the name (embossed), the three lines, "Est. 2026 · @ga.club_"
-function drawCardBack(context, name) {
+// Splits a line into rows that fit the width (letter-spaced
+// capitals take more room, so the spacing is counted in)
+function wrapWords(context, text, maxWidth, spacing) {
+  const rows = [];
+  let row = "";
+  text.split(" ").forEach((word) => {
+    const test = row ? `${row} ${word}` : word;
+    const width = context.measureText(test).width + test.length * spacing;
+    if (width > maxWidth && row) {
+      rows.push(row);
+      row = word;
+    } else {
+      row = test;
+    }
+  });
+  if (row) rows.push(row);
+  return rows;
+}
+
+// A number made from text, so each name gets its own barcode
+function hashText(text) {
+  let hash = 2166136261;
+  for (const letter of text) {
+    hash ^= letter.codePointAt(0);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
+
+// A decorative barcode: bars of different widths, centred on x.
+// It's only decoration: there's no number in it.
+function drawBarcode(context, x, y, width, height, seedText) {
+  const random = makeRandom(hashText(seedText || "Gathered"));
+  context.fillStyle = "rgba(245, 239, 223, 0.85)";
+  let left = x - width / 2;
+  const right = x + width / 2;
+  while (left < right) {
+    const bar = 2 + Math.floor(random() * 3) * 2; // 2, 4 or 6 wide
+    if (left + bar > right) break;
+    context.fillRect(left, y, bar, height);
+    left += bar + 3 + Math.floor(random() * 3) * 2; // the gap
+  }
+}
+
+// BACK: the name (embossed), the line, the barcode,
+// "Est. 2026 · @ga.club_"
+function drawCardBack(context, name, line) {
   const w = CARD.faceWidth;
   const h = CARD.faceHeight;
   drawCardFace(context);
@@ -1189,25 +1225,34 @@ function drawCardBack(context, name) {
   context.fillStyle = name ? letters : "rgba(245, 239, 223, 0.35)";
   context.fillText(shownName, w / 2, nameY);
 
-  // A short brass line under the name
-  context.fillStyle = CARD.brass;
-  context.fillRect(w / 2 - 40, nameY + 44, 80, 3);
-
-  // A small brass chevron, then the three lines (DRAFT)
+  // A small brass chevron, then the line from data.js, in
+  // letter-spaced capitals, on up to three rows
   context.strokeStyle = CARD.brass;
   context.lineWidth = 3;
   context.lineCap = "round";
   context.beginPath();
-  context.moveTo(w / 2 - 16, 548);
-  context.lineTo(w / 2, 532);
-  context.lineTo(w / 2 + 16, 548);
+  context.moveTo(w / 2 - 16, 508);
+  context.lineTo(w / 2, 492);
+  context.lineTo(w / 2 + 16, 508);
   context.stroke();
 
   context.fillStyle = CARD.cream;
   context.font = `500 24px ${CARD.sans}`;
-  CARD.backLines.forEach((line, i) => {
-    drawSpacedText(context, line.toUpperCase(), w / 2, 600 + i * 42, 4);
+  // The rows are kept even: the width is narrowed for as long
+  // as the line still fits on the same number of rows
+  const text = (line || "").toUpperCase();
+  let maxWidth = w - 130;
+  let rows = wrapWords(context, text, maxWidth, 4);
+  while (maxWidth > 200 && wrapWords(context, text, maxWidth - 10, 4).length === rows.length) {
+    maxWidth -= 10;
+  }
+  rows = wrapWords(context, text, maxWidth, 4).slice(0, 3);
+  rows.forEach((row, i) => {
+    drawSpacedText(context, row, w / 2, 560 + i * 42, 4);
   });
+
+  // The decorative barcode
+  drawBarcode(context, w / 2, 700, 300, 64, name);
 
   // The bottom line
   context.fillStyle = "rgba(245, 239, 223, 0.75)";
@@ -1236,7 +1281,7 @@ function drawFaceAt(context, x, y, width, drawSide) {
 }
 
 // The story picture: front above back, on wood
-function drawStory(context, name) {
+function drawStory(context, name, line) {
   drawWood(context);
   const faceWidth = 520;
   const faceHeight = (faceWidth / CARD.faceWidth) * CARD.faceHeight; // about 823
@@ -1244,7 +1289,7 @@ function drawStory(context, name) {
   const top = (CARD.height - (faceHeight * 2 + gap)) / 2;
   const left = (CARD.width - faceWidth) / 2;
   drawFaceAt(context, left, top, faceWidth, drawCardFront);
-  drawFaceAt(context, left, top + faceHeight + gap, faceWidth, (c) => drawCardBack(c, name));
+  drawFaceAt(context, left, top + faceHeight + gap, faceWidth, (c) => drawCardBack(c, name, line));
 }
 
 function setUpCardMaker() {
@@ -1259,7 +1304,23 @@ function setUpCardMaker() {
   const input = document.querySelector("#card-name");
   const downloadButton = document.querySelector("#card-download");
   const shareButton = document.querySelector("#card-share");
+  const lineButton = document.querySelector("#card-line");
   let hadName = false;
+
+  // THE LINE ON THE BACK: one picked at random from data.js,
+  // and a different one each time "Try another line" is tapped
+  const lines = (SITE.cardLines || []).filter(Boolean);
+  let line = "";
+
+  function pickLine() {
+    if (lines.length === 0) return "";
+    if (lines.length === 1) return lines[0];
+    let next = line;
+    while (next === line) next = lines[Math.floor(Math.random() * lines.length)];
+    return next;
+  }
+
+  line = pickLine();
 
   // The name as typed, without spaces at either end
   function getName() {
@@ -1271,11 +1332,11 @@ function setUpCardMaker() {
     front.clearRect(0, 0, CARD.faceWidth, CARD.faceHeight);
     back.clearRect(0, 0, CARD.faceWidth, CARD.faceHeight);
     drawCardFront(front);
-    drawCardBack(back, name);
+    drawCardBack(back, name, line);
     backCanvas.setAttribute(
       "aria-label",
       name
-        ? `The back of your Gathered card: ${name}, then "Open the door. Pull up a chair. Meet your people." and Est. 2026, @ga.club_`
+        ? `The back of your Gathered card: ${name}, then "${line}", a decorative barcode, and Est. 2026, @ga.club_`
         : "The back of your Gathered card, waiting for a name",
     );
     downloadButton.disabled = !name;
@@ -1291,6 +1352,14 @@ function setUpCardMaker() {
   // Tapping the card turns it over by hand
   card.addEventListener("click", () => card.classList.toggle("is-flipped"));
 
+  // "Try another line": a new line, and the card shows its back
+  if (lines.length < 2) lineButton.hidden = true;
+  lineButton.addEventListener("click", () => {
+    line = pickLine();
+    redraw();
+    card.classList.add("is-flipped");
+  });
+
   // A file name like "gathered-card-ada.png"
   function getFileName() {
     const safe = getName().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -1303,7 +1372,7 @@ function setUpCardMaker() {
     const story = document.createElement("canvas");
     story.width = CARD.width;
     story.height = CARD.height;
-    drawStory(story.getContext("2d"), getName());
+    drawStory(story.getContext("2d"), getName(), line);
     return new Promise((resolve) => story.toBlob(resolve, "image/png"));
   }
 

@@ -9,6 +9,7 @@
    - monthlyGatherings the dates (Home countdown and Events calendar)
    - experiences       the Experiences (Events)
    - plans             the membership prices (Membership)
+   - cardLines         the lines on the Gathered card (Membership)
    - faq               the questions and answers (Membership)
    - doorLaterLine     the Welcome door (Home)
    - conversationQuestions  the conversation cards (Home)
@@ -166,6 +167,34 @@ const SITE = {
     After it appears, the door opens by itself a moment later.
   */
   doorLaterLine: "No pressure. We saved you a seat anyway.",
+
+  /*
+    GATHERED CARD LINES (Membership)
+    The back of the Gathered card shows one of these, picked at
+    random each time a card is made. "Try another line" picks
+    another. One line per row, in quotes, each followed by a
+    comma. Keep them short: up to about 45 letters fits.
+
+    PLACEHOLDERS: these are lines from the website copy, standing
+    in until Adaugo sends her 15 lines.
+  */
+  cardLines: [
+    "Open the door. Pull up a chair. Meet your people.",
+    "Come as you are.",
+    "No pressure, no agenda.",
+    "Just good people and good conversation.",
+    "Come once and you'll know a few faces.",
+    "Come every month and you'll have a community.",
+    "Coming alone is completely normal here.",
+    "Leave with real friends.",
+    "Something bigger to look forward to.",
+    "Get out of your comfort zone.",
+    "Natural, fun and easy.",
+    "First Saturday of every month.",
+    "You're in good company.",
+    "Small chops, drinks and good conversation.",
+    "Just come and meet people.",
+  ],
 
   /*
     CONVERSATION CARDS (Home)

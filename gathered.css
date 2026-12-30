@@ -60,7 +60,7 @@
   --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Spacing */
-  --gutter: clamp(1.25rem, 5vw, 3rem); /* space at the screen edges */
+  --gutter: clamp(1rem, 3.5vw, 2.5rem); /* space at the screen edges */
   --section-space: clamp(4.5rem, 12vw, 8rem); /* top/bottom of sections */
   --nav-height: 64px;
 
@@ -191,7 +191,6 @@ h2 em {
    wordmark and display figures (dates and numbers).
    Body text is DM Sans already (section 2); the classes below
    are the larger write-up lines, listed here so they stay alike. */
-.intro__lead,
 .how__lead,
 .story__text .story__turn,
 .story-step__line,
@@ -222,7 +221,7 @@ h2 em {
    section--cream, section--olive, section--oxblood, section--dark
 ========================================================= */
 .container {
-  width: min(100% - 2 * var(--gutter), 72rem);
+  width: min(100% - 2 * var(--gutter), 90rem); /* wide screens: up to 90rem */
   margin-inline: auto;
 }
 
@@ -539,6 +538,9 @@ h2 em {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate; /* keeps the photo and overlay behind the words */
+  overflow: hidden;
   display: flex;
   align-items: center;
   min-height: calc(100vh - var(--nav-height)); /* older phones */
@@ -784,9 +786,9 @@ h2 em {
 /* =========================================================
    12. HOME PAGE
    a. Welcome door
-   b. Hero line
+   b. Hero photo and line
    c. Short intro and "two ways to gather"
-   d. Countdown
+   d. The invitation (countdown)
    e. A few photos (hanging polaroids)
    f. Conversation card shuffler
    g. Become a member
@@ -1247,164 +1249,289 @@ h2 em {
   }
 }
 
-/* ---------- b. HERO LINE ---------- */
+/* ---------- b. HERO: PHOTO, OVERLAY AND LINE ----------
+   The photo fills the hero. Over it, a warm dark overlay:
+   deepest on the left and at the bottom, where the words are. */
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(28, 18, 14, 0.96), rgba(28, 18, 14, 0.78) 42%, rgba(35, 24, 21, 0.2) 88%),
+    linear-gradient(rgba(77, 14, 18, 0.22), rgba(77, 14, 18, 0.22));
+}
+
+@media (min-width: 860px) {
+  .hero::before {
+    background:
+      linear-gradient(to right, rgba(28, 18, 14, 0.9) 10%, rgba(35, 24, 21, 0.55) 55%, rgba(77, 14, 18, 0.35)),
+      linear-gradient(to top, rgba(28, 18, 14, 0.6), transparent 45%);
+  }
+}
+
 .hero .hero__title {
   margin-bottom: 1.5rem;
+  text-shadow: 0 2px 24px rgba(20, 12, 8, 0.45);
 }
 
 .hero__line {
   max-width: 30rem;
   margin: 0 0 2.25rem;
   font-size: clamp(1.0625rem, 2.6vw, 1.25rem);
-  color: var(--on-dark-soft);
+  color: var(--on-dark);
 }
 
-/* ---------- c. SHORT INTRO ---------- */
-.intro__lead {
-  max-width: 34ch;
-  margin: 0;
-  font-size: clamp(1.35rem, 4vw, 2rem);
-  line-height: 1.35;
+/* Phones: the words sit lower, below the faces in the photo */
+@media (max-width: 859px) {
+  .hero {
+    align-items: flex-end;
+    padding-bottom: clamp(2.5rem, 9vw, 4rem);
+  }
 }
 
-/* The highlighted words keep their colour, in the same font */
-.intro__lead em {
-  font-style: normal;
-  color: var(--oxblood);
-}
-
-.two-ways__title em {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--oxblood);
+/* ---------- c. SHORT INTRO ----------
+   One large sentence (a heading, so it's in the serif), then
+   the two ways to gather as two small linked cards. */
+.intro__sentence {
+  max-width: 26ch;
+  margin: 1rem 0 0;
+  font-size: clamp(1.85rem, 5.2vw, 3.4rem);
+  line-height: 1.18;
 }
 
 .intro__subhead {
-  margin: 3.5rem 0 1.5rem;
+  margin: clamp(2.5rem, 6vw, 3.5rem) 0 1.25rem;
   color: var(--brown-soft);
 }
 
 .two-ways {
   display: grid;
-  gap: 2.5rem;
+  gap: 0.9rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
 }
 
-@media (min-width: 760px) {
+@media (min-width: 700px) and (max-width: 1023px) {
   .two-ways {
     grid-template-columns: 1fr 1fr;
-    gap: 3rem;
+    gap: 1.25rem;
   }
 }
 
-.two-ways__item {
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(35, 24, 21, 0.2);
+/* Laptops: the sentence on the left, the two cards on the right */
+@media (min-width: 1024px) {
+  .intro .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: end;
+  }
+
+  .intro .eyebrow,
+  .intro__sentence {
+    grid-column: 1;
+  }
+
+  .intro__ways {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: end;
+  }
+
+  .intro__subhead {
+    margin-top: 0;
+  }
+
+  .two-ways {
+    margin-bottom: 0;
+  }
+
+  .intro .text-link {
+    grid-column: 1;
+    margin-top: 2.5rem;
+    justify-self: start;
+  }
 }
 
-.two-ways__item p {
-  margin: 0;
+.way-card {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  height: 100%;
+  padding: 1.15rem 1.25rem;
+  background-color: var(--cream-deep);
+  color: var(--brown);
+  text-decoration: none;
+  transition: background-color 0.2s var(--ease);
 }
 
-.two-ways__when {
+.way-card:hover {
+  background-color: #e4d8bb;
+}
+
+.way-card__icon {
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: none;
+  stroke: var(--oxblood);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.way-card__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+}
+
+.way-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 3.5vw, 1.55rem);
+  line-height: 1.2;
+}
+
+.way-card__title em {
+  font-style: italic;
+  color: var(--oxblood);
+}
+
+.way-card__when {
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--brown-soft);
 }
 
-.two-ways__title {
-  margin: 0.6rem 0 0.9rem;
-  font-size: clamp(1.75rem, 5vw, 2.25rem);
+.way-card__arrow {
+  font-size: 1.25rem;
+  color: var(--oxblood);
 }
 
-/* ---------- d. COUNTDOWN ----------
-   A cream "calendar page" card on the olive section. It's still:
-   gathered.js simply fills in the date and the number of days. */
-.countdown__inner {
-  display: grid;
-  gap: 3rem;
-  align-items: center;
-}
-
-@media (min-width: 860px) {
-  .countdown__inner {
-    grid-template-columns: 1.4fr 1fr;
-  }
-}
-
-.countdown__note {
-  max-width: 28rem;
-  margin: 1.5rem 0 2rem;
-  color: var(--on-dark-soft);
-}
-
-.countdown__card {
-  width: min(100%, 20rem);
-  padding: 1.75rem 1.5rem 1.5rem;
+/* ---------- d. THE INVITATION ----------
+   A cream invitation card on the olive section, with an
+   oxblood wax seal at the top. It's still: gathered.js simply
+   fills in the date and the number of days. */
+.invite {
+  position: relative;
+  width: min(100%, 34rem);
+  margin: 2.75rem auto 0; /* room for the seal */
+  padding: 4.25rem clamp(1.25rem, 5vw, 3rem) 2.5rem;
   background-color: var(--cream);
   background-image: var(--linen);
   color: var(--brown);
   text-align: center;
-  box-shadow: 0 18px 40px rgba(20, 14, 6, 0.3);
+  box-shadow: 0 24px 50px rgba(20, 14, 6, 0.32);
 }
 
-@media (min-width: 860px) {
-  .countdown__card {
-    justify-self: center;
-  }
+.invite__seal {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6.25rem;
+  height: 6.25rem;
+  translate: -50% -48%;
+  rotate: -6deg;
+  filter: drop-shadow(0 6px 8px rgba(30, 8, 8, 0.35));
 }
 
-.countdown__date {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(35, 24, 21, 0.2);
+.invite__seal-letter {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+  fill: #2e0709;
+  stroke: #8a3036;
+  stroke-width: 0.6;
 }
 
-.countdown__weekday {
+.invite__kicker {
+  margin: 0 0 0.75rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--brown-soft);
-}
-
-.countdown__day {
-  font-family: var(--font-serif);
-  font-size: clamp(5rem, 22vw, 7rem);
-  line-height: 1;
-  margin-block: 0.25rem;
-}
-
-.countdown__month {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.5rem;
   color: var(--oxblood);
 }
 
-.countdown__days {
+.invite__title {
+  margin: 0;
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  color: var(--brown);
+}
+
+/* (the olive section would turn it brass: on cream it stays oxblood) */
+.countdown .invite__title em {
+  font-style: italic;
+  color: var(--oxblood);
+}
+
+.invite__when {
+  margin-top: 1.5rem;
+}
+
+.invite__date {
+  margin: 0;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid rgba(35, 24, 21, 0.2);
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 4.2vw, 1.75rem);
+  line-height: 1.3;
+}
+
+.invite__days {
   display: flex;
   align-items: baseline;
   justify-content: center;
   gap: 0.6rem;
-  margin: 1.1rem 0 0;
+  margin: 1.25rem 0 0;
 }
 
-.countdown__number {
+.invite__number {
   font-family: var(--font-serif);
-  font-size: 2.5rem;
+  font-size: clamp(3.5rem, 13vw, 4.75rem);
   line-height: 1;
-  font-variant-numeric: tabular-nums; /* figures of even width, like a printed calendar */
+  color: var(--oxblood);
+  font-variant-numeric: tabular-nums;
 }
 
-.countdown__unit {
+.invite__unit {
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+
+/* On the cream card the button is oxblood, like the seal */
+.countdown .invite .button--solid {
+  background-color: var(--oxblood);
+  color: var(--cream);
+}
+
+.countdown .invite .button--solid:hover {
+  background-color: var(--brown);
+}
+
+.invite__venue {
+  margin: 1.25rem 0 1.75rem;
+  font-size: 0.9375rem;
+  color: var(--brown-soft);
 }
 
 /* ---------- e. A FEW PHOTOS: HANGING POLAROIDS ----------
@@ -1708,19 +1835,51 @@ h2 em {
   }
 }
 
-/* ---------- g. BECOME A MEMBER ---------- */
-.join__line {
-  max-width: 34rem;
-  margin: 1.5rem 0 1.25rem;
-  font-size: 1.1875rem;
+/* ---------- g. BECOME A MEMBER (oxblood) ----------
+   A photo beside the words, and the founding offer with its
+   "First 20" sticker (styled in 15b, shared with Membership). */
+/* A deeper oxblood, so it stays apart from the conversation
+   cards just above it (also oxblood) */
+.join.section--oxblood {
+  background-color: #380a0d;
 }
 
-/* The founding offer, with a thin brass line down the side */
-.join__offer {
+.join__inner {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .join__inner {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  }
+}
+
+.join__photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 45%;
+  box-shadow: 0 24px 50px rgba(15, 4, 4, 0.4);
+}
+
+@media (max-width: 859px) {
+  .join__photo {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.join__line {
   max-width: 34rem;
-  margin: 0 0 2rem;
-  padding: 0.9rem 1.1rem;
-  background-color: var(--cream-deep);
+  margin: 1.5rem 0 0;
+  font-size: 1.1875rem;
+  color: var(--on-dark-soft);
+}
+
+.join .founding {
+  max-width: 34rem;
+  margin: 1.75rem 0 2rem;
 }
 
 /* =========================================================
@@ -2509,7 +2668,7 @@ h2 em {
 }
 
 .journal {
-  --page-w: min(86vw, 44rem);
+  --page-w: min(90vw, 48rem);
   margin-top: 2.5rem;
 }
 
@@ -3189,8 +3348,14 @@ h2 em {
   outline-offset: 6px;
 }
 
+.card-maker__line {
+  margin-top: 1.5rem;
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+}
+
 .card-maker__hint {
-  margin: 1.25rem 0 0;
+  margin: 1rem 0 0;
   font-size: 0.875rem;
   color: var(--brown-soft);
 }
