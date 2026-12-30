@@ -12,3 +12,14 @@ images/IMG_2275.jpg.jpeg
 
 # Made by tools/build-site.sh on Render: never commit it.
 public/
+
+# Private working notes: kept on this computer, never on GitHub
+PLAN.md
+gathered-website-brief.md
+
+# The original photos: kept on this computer, never on GitHub.
+# Only the web copies in images/web/ are committed and published.
+images/*.jpg
+images/picnic/
+images/sunday-lunch-table/
+images/extra/
