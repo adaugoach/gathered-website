@@ -296,13 +296,16 @@ h2 em {
 }
 
 /* The "GATHERED" name, in the same spirit as the welcome sign at events */
+/* The wordmark: "Gathered" set like the big Home title, in
+   Bodoni Moda, dark brown, a little bold, with almost no
+   letter spacing, so it stays clear on phones */
 .wordmark {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.2rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-size: clamp(1.6rem, 4.5vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--brown);
   text-decoration: none;
   line-height: 1;
 }
@@ -561,10 +564,10 @@ h2 em {
   border-top: 1px solid rgba(184, 146, 90, 0.35); /* thin brass line */
 }
 
+/* In the footer: the same, larger, in cream (the footer is dark) */
 .wordmark--large {
   color: var(--on-dark);
-  font-size: clamp(1.5rem, 5vw, 2.25rem);
-  letter-spacing: 0.16em;
+  font-size: clamp(2.1rem, 6vw, 2.9rem);
 }
 
 .footer-links {
@@ -730,11 +733,12 @@ h2 em {
 /* STRIPES AND A CREAM CARD (like inspiration 14)
    Vertical awning stripes with a cream card on top: soft
    shadow, no border. Only on Home ("How it works" and "Become
-   a member") and Get involved ("Volunteer with us").
+   a member") and Get involved ("Volunteer with us", which keeps
+   its own layout on a cream panel: 16a).
    class="section awning awning--sky" (or --oxblood, --olive),
    and the card inside is class="menu-card". */
 .awning {
-  --stripe: clamp(1.5rem, 3.6vw, 2.75rem); /* the width of one stripe */
+  --stripe: clamp(3rem, 8vw, 6.5rem); /* the width of one stripe: wide and calm */
   background-image: repeating-linear-gradient(
     90deg,
     var(--stripe-colour) 0 var(--stripe),
@@ -3417,8 +3421,19 @@ h2 em {
   font-size: 1.1875rem;
 }
 
-.section--olive .involved__text {
+.section--olive .involved__text,
+.section--dark .involved__text {
   color: var(--on-dark-soft);
+}
+
+/* Volunteer: the same layout, on a cream panel over the stripes
+   (as wide as the content; soft shadow, no border) */
+.involved--panel {
+  /* slim at the sides, so the heading keeps its old line breaks */
+  padding: clamp(1.75rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+  background-color: var(--cream);
+  background-image: var(--linen);
+  box-shadow: 0 24px 60px rgba(35, 24, 21, 0.22);
 }
 
 /* ---------- b. THE VOLUNTEER TEAMS ----------
@@ -3442,16 +3457,6 @@ h2 em {
 /* Every third tag in light blue, for a little colour */
 .teams li:nth-child(3n + 1) {
   background-color: var(--sky);
-}
-
-/* The volunteer card: text and tags centred, like the Home cards */
-.volunteer-card .involved__text {
-  margin: 1.25rem auto 1.75rem;
-}
-
-.volunteer-card .teams {
-  justify-content: center;
-  margin-bottom: 2.25rem;
 }
 
 /* ---------- c. THE PARTNER EMAIL ---------- */
