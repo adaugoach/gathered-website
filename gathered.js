@@ -17,7 +17,7 @@
   11. Moments journal (Events)
   12. Enlarged photo (Events)
   13. Plans and FAQ (Membership)
-  14. Make your Gathered card (Membership)
+  14. Make your membership card (Membership)
   15. Start everything
 ========================================================= */
 
@@ -545,8 +545,9 @@ function setUpScrollStory() {
      (section 7), the same rules as the Home countdown.
    - Experiences come from SITE.experiences in data.js. While
      that list is empty, one placeholder card is shown.
-   - The cards are <details> elements: the browser opens and
-     closes them. Tapping a marked date opens its card.
+   - The cards go in two parts: Monthly Gathering and
+     Experiences. They are <details> elements: the browser
+     opens and closes them. Tapping a marked date opens its card.
 --------------------------------------------------------- */
 const UPCOMING_GATHERING_CARDS = 3; // how many Monthly Gathering cards to show
 const CALENDAR_MONTHS_AHEAD = 12; // how far ahead the arrows go
@@ -616,7 +617,7 @@ function makeEventCard(event) {
 
   if (isMonthly) {
     // All wording from the copy
-    title = "The Monthly <em>Gathering</em>";
+    title = "The Monthly Gathering";
     when = formatLongDate(event.date);
     body = `
       <p>A relaxed meetup with small chops, drinks and a few light activities to get people talking. No pressure, no agenda.</p>
@@ -625,10 +626,10 @@ function makeEventCard(event) {
         <div><dt>Members</dt><dd>Included</dd></div>
         <div><dt>Guests</dt><dd>₦15,000</dd></div>
       </dl>
-      <a class="button button--solid" href="membership.html">Become a member</a>`;
+      <a class="button button--solid" href="membership.html#plans">Become a member</a>`;
   } else if (event.isPlaceholder) {
     // PLACEHOLDER until the first Experience is in data.js
-    title = "The next <em>Experience</em>";
+    title = "The next Experience";
     when = `<span class="draft">Name, date and venue to come</span>`;
     body = `
       <p>Something bigger to look forward to. Spots are limited, and we announce each one about two months ahead so you can plan for it.</p>
@@ -682,14 +683,16 @@ function openEventCard(id) {
 }
 
 function setUpComingUp() {
-  const cardsElement = document.querySelector("#event-cards");
-  if (!cardsElement) return; // not on this page
+  const monthlyCards = document.querySelector("#monthly-cards");
+  const experienceCards = document.querySelector("#experience-cards");
+  if (!monthlyCards || !experienceCards) return; // not on this page
 
   const today = new Date();
   const events = getUpcomingEvents(today);
 
-  // 1. The cards
-  cardsElement.innerHTML = events.map(makeEventCard).join("");
+  // 1. The cards: Monthly Gatherings in one part, Experiences in the other
+  monthlyCards.innerHTML = events.filter((event) => event.type === "monthly").map(makeEventCard).join("");
+  experienceCards.innerHTML = events.filter((event) => event.type === "experience").map(makeEventCard).join("");
 
   // 2. The calendar
   const daysElement = document.querySelector("#calendar-days");
@@ -880,7 +883,9 @@ function setUpLightbox() {
 /* ---------------------------------------------------------
    13. PLANS AND FAQ  (Membership)
    Builds the plan cards and the FAQ from data.js (SITE.plans
-   and SITE.faq). Each FAQ question is a <details>: the
+   and SITE.faq). Each plan's "Pay" button gets its Paystack
+   link from SITE.links (see fillInLinks, section 2), so this
+   runs before fillInLinks. Each FAQ question is a <details>: the
    browser opens and closes it, with no extra code.
 --------------------------------------------------------- */
 function setUpPlansAndFaq() {
@@ -896,6 +901,11 @@ function setUpPlansAndFaq() {
             ${plan.per ? `<span class="plan__per">${escapeHtml(plan.per)}</span>` : ""}
           </p>
           <p class="plan__works-out">Works out at ${escapeHtml(plan.worksOut)}</p>
+          <p class="pay-note">
+            By paying, you confirm you're 18 or older and agree to our
+            <a href="about.html#house-rules">house rules</a>.
+          </p>
+          <a class="button button--solid plan__pay" data-link="${escapeHtml(plan.payLink)}" target="_blank" rel="noopener">Pay</a>
         </li>`,
       )
       .join("");
@@ -911,7 +921,7 @@ function setUpPlansAndFaq() {
             <span>${escapeHtml(item.question)}</span>
             <span class="faq__toggle" aria-hidden="true"></span>
           </summary>
-          <p class="faq__answer">${escapeHtml(item.answer)}</p>
+          <p class="faq__answer">${item.draft ? `<span class="draft">${escapeHtml(item.answer)}</span>` : escapeHtml(item.answer)}</p>
         </details>`,
       )
       .join("");
@@ -919,97 +929,270 @@ function setUpPlansAndFaq() {
 }
 
 /* ---------------------------------------------------------
-   14. MAKE YOUR GATHERED CARD  (Membership)
+   14. MAKE YOUR MEMBERSHIP CARD  (Membership)
    A SIGNATURE MOMENT. The visitor types their first name and
-   a card is drawn on the <canvas> (1080 x 1350 pixels, the
-   shape Instagram uses for posts). "Download card" saves it
-   as a picture; on phones that can, "Share" opens the
-   phone's share menu. Everything happens in the browser.
+   a scrapbook card (like inspiration 09) is drawn on the
+   <canvas>: cream paper with washi tape on the corners, a
+   small "Abuja" stamp, a few stickers and the name in Caveat,
+   a handwritten-style font. The picture is Instagram story
+   size (1080 x 1920), with the card in the middle on warm
+   wood. "Download card" saves it; on phones that can,
+   "Share" opens the share menu. Nothing leaves the browser.
+   Just for fun: it isn't a ticket.
 --------------------------------------------------------- */
 const CARD = {
-  width: 1080,
-  height: 1350,
-  oxblood: "#4D0E12",
+  width: 1080, // Instagram story size
+  height: 1920,
+  cardWidth: 840, // the paper card in the middle
+  cardHeight: 1180,
   cream: "#F5EFDF",
+  brown: "#231815",
+  brownSoft: "#5C4A3F",
+  oxblood: "#4D0E12",
+  olive: "#55562B",
   brass: "#B8925A",
   sky: "#A5BCD6",
-  brown: "#231815",
   serif: '"Bodoni Moda", Georgia, serif',
   sans: '"DM Sans", system-ui, sans-serif',
+  hand: 'Caveat, "Segoe Print", cursive', // only used on this card
 };
 
-// Draws the whole card for one name
-function drawGatheredCard(context, name) {
+// "Random" numbers that come out the same every time, so the
+// wood grain and paper flecks don't change as the name is typed
+function makeRandom(seed) {
+  return function () {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// The warm wood background: planks with a soft grain
+function drawWood(context) {
   const { width, height } = CARD;
-  context.clearRect(0, 0, width, height);
+  const random = makeRandom(7);
 
-  // Background: oxblood, with a soft pool of candlelight
+  const base = context.createLinearGradient(0, 0, width, height);
+  base.addColorStop(0, "#5C3B2E");
+  base.addColorStop(0.5, "#4A2E24");
+  base.addColorStop(1, "#38221A");
+  context.fillStyle = base;
+  context.fillRect(0, 0, width, height);
+
+  // The grain: thin, slightly wavy lines down the planks
+  for (let i = 0; i < 110; i++) {
+    const x = random() * width;
+    const sway = 6 + random() * 14;
+    context.strokeStyle = random() > 0.5 ? `rgba(20, 8, 4, ${0.05 + random() * 0.08})` : `rgba(255, 210, 160, ${0.02 + random() * 0.04})`;
+    context.lineWidth = 1 + random() * 2.5;
+    context.beginPath();
+    context.moveTo(x, 0);
+    for (let y = 0; y <= height; y += 240) {
+      context.quadraticCurveTo(x + (random() - 0.5) * sway * 2, y + 120, x + (random() - 0.5) * sway, y + 240);
+    }
+    context.stroke();
+  }
+
+  // The gaps between the planks
+  context.fillStyle = "rgba(20, 8, 4, 0.35)";
+  for (let x = 270; x < width; x += 270) context.fillRect(x, 0, 3, height);
+
+  // Warm light in the middle, darker at the edges
+  const light = context.createRadialGradient(width / 2, height * 0.45, 100, width / 2, height / 2, height * 0.75);
+  light.addColorStop(0, "rgba(255, 200, 130, 0.14)");
+  light.addColorStop(1, "rgba(15, 5, 2, 0.45)");
+  context.fillStyle = light;
+  context.fillRect(0, 0, width, height);
+}
+
+// A strip of washi tape, centred on (x, y), with torn ends
+function drawTape(context, x, y, angle, colour, stripes) {
+  const w = 300;
+  const h = 84;
+  context.save();
+  context.translate(x, y);
+  context.rotate(angle);
+
+  // The shape: straight sides, zigzag (torn) ends
+  context.beginPath();
+  context.moveTo(-w / 2, -h / 2);
+  context.lineTo(w / 2, -h / 2);
+  for (let i = 1; i <= 6; i++) context.lineTo(w / 2 + (i % 2 ? 7 : 0), -h / 2 + (h * i) / 6);
+  context.lineTo(-w / 2, h / 2);
+  for (let i = 5; i >= 0; i--) context.lineTo(-w / 2 - (i % 2 ? 7 : 0), -h / 2 + (h * i) / 6);
+  context.closePath();
+
+  context.shadowColor = "rgba(35, 24, 21, 0.18)";
+  context.shadowBlur = 6;
+  context.shadowOffsetY = 2;
+  context.fillStyle = colour;
+  context.fill();
+  context.shadowColor = "transparent";
+
+  // A simple pattern on the tape: stripes or dots
+  context.clip();
+  context.fillStyle = "rgba(255, 250, 240, 0.35)";
+  if (stripes) {
+    for (let sx = -w; sx < w; sx += 28) {
+      context.beginPath();
+      context.moveTo(sx, -h / 2);
+      context.lineTo(sx + 12, -h / 2);
+      context.lineTo(sx + 12 + h, h / 2);
+      context.lineTo(sx + h, h / 2);
+      context.fill();
+    }
+  } else {
+    for (let dx = -w / 2 + 14; dx < w / 2; dx += 26) {
+      for (let dy = -h / 2 + 14; dy < h / 2; dy += 22) {
+        context.beginPath();
+        context.arc(dx + (dy % 44 ? 13 : 0), dy, 4, 0, Math.PI * 2);
+        context.fill();
+      }
+    }
+  }
+  context.restore();
+}
+
+// A round sticker with a symbol in the middle
+function drawSticker(context, x, y, radius, colour, symbol, symbolColour) {
+  context.save();
+  context.translate(x, y);
+  context.shadowColor = "rgba(35, 24, 21, 0.25)";
+  context.shadowBlur = 10;
+  context.shadowOffsetY = 4;
+  context.fillStyle = colour;
+  context.beginPath();
+  context.arc(0, 0, radius, 0, Math.PI * 2);
+  context.fill();
+  context.shadowColor = "transparent";
+  if (symbol) {
+    context.fillStyle = symbolColour;
+    context.font = `400 ${radius * 1.05}px ${CARD.sans}`;
+    context.textAlign = "center";
+    context.textBaseline = "middle";
+    context.fillText(symbol, 0, radius * 0.06);
+  }
+  context.restore();
+}
+
+// The round ink stamp that says ABUJA
+function drawStamp(context, x, y) {
+  context.save();
+  context.translate(x, y);
+  context.rotate(0.22);
+  context.globalAlpha = 0.82; // ink, slightly see-through
+  context.strokeStyle = CARD.oxblood;
+  context.lineWidth = 5;
+  context.beginPath();
+  context.arc(0, 0, 86, 0, Math.PI * 2);
+  context.stroke();
+  context.lineWidth = 2;
+  context.beginPath();
+  context.arc(0, 0, 74, 0, Math.PI * 2);
+  context.stroke();
+
   context.fillStyle = CARD.oxblood;
-  context.fillRect(0, 0, width, height);
-  const glow = context.createRadialGradient(width * 0.75, height * 0.2, 0, width * 0.75, height * 0.2, width * 0.9);
-  glow.addColorStop(0, "rgba(184, 146, 90, 0.35)");
-  glow.addColorStop(1, "rgba(184, 146, 90, 0)");
-  context.fillStyle = glow;
-  context.fillRect(0, 0, width, height);
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.font = `700 30px ${CARD.sans}`;
+  if ("letterSpacing" in context) context.letterSpacing = "5px";
+  context.fillText("ABUJA", 3, 2);
+  if ("letterSpacing" in context) context.letterSpacing = "0px";
+  context.font = `400 22px ${CARD.sans}`;
+  context.fillText("✦", 0, -40);
+  context.fillText("✦", 0, 42);
+  context.restore();
+}
 
-  // A thin brass frame, with a second line inside it
-  context.strokeStyle = CARD.brass;
-  context.lineWidth = 3;
-  context.strokeRect(60, 60, width - 120, height - 120);
-  context.lineWidth = 1.5;
-  context.strokeRect(78, 78, width - 156, height - 156);
+// Draws the whole picture for one name
+function drawMembershipCard(context, name) {
+  const { width, height, cardWidth: cw, cardHeight: ch } = CARD;
+  const random = makeRandom(21);
+  context.clearRect(0, 0, width, height);
+  drawWood(context);
+
+  // From here on, (0, 0) is the middle of the card, which is
+  // turned very slightly, as if placed by hand
+  context.save();
+  context.translate(width / 2, height / 2);
+  context.rotate(-0.035);
+
+  // The cream paper, with a soft shadow on the wood
+  context.shadowColor = "rgba(15, 5, 2, 0.55)";
+  context.shadowBlur = 60;
+  context.shadowOffsetY = 28;
+  context.fillStyle = CARD.cream;
+  context.fillRect(-cw / 2, -ch / 2, cw, ch);
+  context.shadowColor = "transparent";
+
+  // Paper texture: tiny flecks, faint ruled lines, a margin line
+  context.save();
+  context.beginPath();
+  context.rect(-cw / 2, -ch / 2, cw, ch);
+  context.clip();
+  for (let i = 0; i < 900; i++) {
+    context.fillStyle = `rgba(92, 74, 63, ${0.04 + random() * 0.07})`;
+    context.fillRect(-cw / 2 + random() * cw, -ch / 2 + random() * ch, 1.5 + random() * 2, 1.5 + random() * 2);
+  }
+  context.fillStyle = "rgba(35, 24, 21, 0.07)";
+  for (let y = -ch / 2 + 120; y < ch / 2 - 40; y += 58) context.fillRect(-cw / 2, y, cw, 2);
+  context.fillStyle = "rgba(77, 14, 18, 0.18)";
+  context.fillRect(-cw / 2 + 70, -ch / 2, 2, ch);
+  context.restore();
 
   context.textAlign = "center";
   context.textBaseline = "alphabetic";
 
   // The wordmark at the top, letter spaced
-  context.fillStyle = CARD.cream;
-  context.font = `500 46px ${CARD.serif}`;
+  context.fillStyle = CARD.brown;
+  context.font = `500 44px ${CARD.serif}`;
   if ("letterSpacing" in context) context.letterSpacing = "14px";
-  context.fillText("GATHERED", width / 2 + 7, 210); // +7: balances the spacing after the last letter
+  context.fillText("GATHERED", 7, -ch / 2 + 175); // +7 balances the spacing after the last letter
   if ("letterSpacing" in context) context.letterSpacing = "0px";
-
-  // A short brass line under it
   context.fillStyle = CARD.brass;
-  context.fillRect(width / 2 - 50, 250, 100, 3);
+  context.fillRect(-45, -ch / 2 + 210, 90, 3);
 
-  // "Gathered:" in italic brass
-  context.fillStyle = CARD.brass;
-  context.font = `italic 400 120px ${CARD.serif}`;
-  context.fillText("Gathered:", width / 2, 620);
-
-  // The name: as big as fits inside the frame
+  // The name, handwritten, as big as fits
   const shownName = name || "Your name";
-  let size = 210;
-  context.font = `500 ${size}px ${CARD.serif}`;
-  while (context.measureText(shownName).width > width - 260 && size > 60) {
+  let size = 250;
+  context.font = `700 ${size}px ${CARD.hand}`;
+  while (context.measureText(shownName).width > cw - 200 && size > 80) {
     size -= 6;
-    context.font = `500 ${size}px ${CARD.serif}`;
+    context.font = `700 ${size}px ${CARD.hand}`;
   }
-  context.fillStyle = name ? CARD.cream : "rgba(245, 239, 223, 0.35)";
-  context.fillText(shownName, width / 2, 620 + 60 + size * 0.85);
+  context.fillStyle = name ? CARD.oxblood : "rgba(77, 14, 18, 0.3)";
+  context.fillText(shownName, 0, 60);
 
-  // A light blue star sticker
-  context.save();
-  context.translate(860, 1000);
-  context.rotate(-0.2);
-  context.fillStyle = CARD.sky;
+  // A hand-drawn brass squiggle under the name
+  const lineWidth = Math.min(context.measureText(shownName).width, cw - 220);
+  context.strokeStyle = CARD.brass;
+  context.lineWidth = 7;
+  context.lineCap = "round";
   context.beginPath();
-  context.arc(0, 0, 62, 0, Math.PI * 2);
-  context.fill();
-  context.fillStyle = CARD.oxblood;
-  context.font = `400 64px ${CARD.sans}`;
-  context.textBaseline = "middle";
-  context.fillText("✦", 0, 4);
-  context.restore();
-  context.textBaseline = "alphabetic";
+  context.moveTo(-lineWidth / 2, 120);
+  context.bezierCurveTo(-lineWidth / 6, 100, lineWidth / 6, 142, lineWidth / 2, 112);
+  context.stroke();
 
-  // The bottom line: light blue, small capitals
-  context.fillStyle = CARD.sky;
-  context.font = `600 34px ${CARD.sans}`;
-  if ("letterSpacing" in context) context.letterSpacing = "6px";
-  context.fillText("ABUJA · @GA.CLUB_", width / 2 + 3, height - 150);
+  // The handle at the bottom
+  context.fillStyle = CARD.brownSoft;
+  context.font = `600 40px ${CARD.sans}`;
+  if ("letterSpacing" in context) context.letterSpacing = "3px";
+  context.fillText("@ga.club_", 0, ch / 2 - 130);
   if ("letterSpacing" in context) context.letterSpacing = "0px";
+
+  // The stamp and the stickers
+  drawStamp(context, cw / 2 - 150, -ch / 2 + 330);
+  drawSticker(context, -cw / 2 + 165, ch / 2 - 300, 58, CARD.brass, "✦", CARD.cream);
+  drawSticker(context, cw / 2 - 140, ch / 2 - 250, 42, CARD.sky, "", "");
+  drawSticker(context, -cw / 2 + 175, -ch / 2 + 330, 40, CARD.olive, "✦", CARD.cream);
+
+  // Washi tape over three corners
+  drawTape(context, -cw / 2 + 28, -ch / 2 + 28, -0.78, "rgba(165, 188, 214, 0.85)", true);
+  drawTape(context, cw / 2 - 28, -ch / 2 + 28, 0.78, "rgba(184, 146, 90, 0.8)", false);
+  drawTape(context, cw / 2 - 28, ch / 2 - 28, -0.78, "rgba(85, 86, 43, 0.75)", true);
+
+  context.restore();
 }
 
 function setUpCardMaker() {
@@ -1029,16 +1212,16 @@ function setUpCardMaker() {
 
   function redraw() {
     const name = getName();
-    drawGatheredCard(context, name);
-    canvas.setAttribute("aria-label", name ? `Your Gathered card: "Gathered: ${name}"` : "Your Gathered card, waiting for a name");
+    drawMembershipCard(context, name);
+    canvas.setAttribute("aria-label", name ? `Your membership card, with the name ${name} handwritten on cream paper` : "Your membership card, waiting for a name");
     downloadButton.disabled = !name;
     shareButton.disabled = !name;
   }
 
-  // A file name like "gathered-card-ada.png"
+  // A file name like "gathered-membership-card-ada.png"
   function getFileName() {
     const safe = getName().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    return `gathered-card-${safe || "you"}.png`;
+    return `gathered-membership-card-${safe || "you"}.png`;
   }
 
   // The canvas as a picture file (a "blob")
@@ -1082,9 +1265,10 @@ function setUpCardMaker() {
   redraw();
   if (document.fonts) {
     Promise.all([
-      document.fonts.load(`500 46px ${CARD.serif}`),
-      document.fonts.load(`italic 400 120px ${CARD.serif}`),
-      document.fonts.load(`600 34px ${CARD.sans}`),
+      document.fonts.load(`500 44px ${CARD.serif}`),
+      document.fonts.load(`700 100px ${CARD.hand}`),
+      document.fonts.load(`600 40px ${CARD.sans}`),
+      document.fonts.load(`700 30px ${CARD.sans}`),
     ]).then(redraw, redraw);
   }
 }
@@ -1096,6 +1280,7 @@ function setUpCardMaker() {
    skip themselves.
 --------------------------------------------------------- */
 setUpReviewMarks();
+setUpPlansAndFaq(); // first: it makes "Pay" buttons that fillInLinks fills in
 fillInLinks();
 setUpMobileMenu();
 setUpHeaderShadow();
@@ -1107,5 +1292,4 @@ setUpScrollStory();
 setUpComingUp();
 setUpJournal();
 setUpLightbox();
-setUpPlansAndFaq();
 setUpCardMaker();

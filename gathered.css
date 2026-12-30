@@ -22,6 +22,15 @@
    15. Membership page
    16. Get involved page
 
+   BORDER RULE: a box never has a border in a different colour
+   from the box itself (no coloured strips on cards). Boxes stand
+   out by their background colour instead. Thin divider lines
+   between items (like the rules list) are fine.
+
+   HEADING RULE: every heading is one style and one colour. The
+   only headings with an italic accent word are "How Gathered
+   works", "Monthly Gathering", "Experiences" and "How to join".
+
    MOVEMENT RULE: the page itself stays still (no fade-ins, no
    sliding menus, no lifting buttons). Movement is kept only for
    the signature interactive moments, and kept subtle.
@@ -537,11 +546,11 @@ h2 em {
 }
 
 .page-header {
-  padding-block: clamp(3.5rem, 12vw, 6.5rem);
+  padding-block: clamp(1.75rem, 6vw, 3.25rem);
 }
 
 .page-header__title {
-  font-size: clamp(2.75rem, 11vw, 5.5rem);
+  font-size: clamp(2.25rem, 8vw, 3.75rem);
 }
 
 .hero__title {
@@ -751,7 +760,6 @@ h2 em {
   padding-block: 0.9rem;
   background-color: var(--sky);
   color: var(--brown);
-  border-block: 1px solid rgba(35, 24, 21, 0.18);
 }
 
 .ticker__text {
@@ -1338,7 +1346,6 @@ h2 em {
   background-image: var(--linen);
   color: var(--brown);
   text-align: center;
-  border-top: 0.5rem solid var(--oxblood);
   box-shadow: 0 18px 40px rgba(20, 14, 6, 0.3);
 }
 
@@ -1537,16 +1544,6 @@ h2 em {
   transition: rotate 0.4s var(--ease);
 }
 
-/* A thin inner border, like a printed card */
-.deck__card--front::before {
-  content: "";
-  position: absolute;
-  inset: 0.6rem;
-  border: 1px solid rgba(35, 24, 21, 0.3);
-  border-radius: 9px;
-  pointer-events: none;
-}
-
 .deck__card--front:focus-visible {
   outline-color: var(--cream);
   outline-offset: 6px;
@@ -1588,7 +1585,6 @@ h2 em {
   margin: 0 0 2rem;
   padding: 0.9rem 1.1rem;
   background-color: var(--cream-deep);
-  border-left: 3px solid var(--brass);
 }
 
 /* =========================================================
@@ -1945,42 +1941,99 @@ h2 em {
 
 /* =========================================================
    14. EVENTS PAGE
-   a. Coming up: layout
+   a. Coming up: the two parts
    b. The month calendar
    c. The event cards
    d. Moments journal
    e. Enlarged photo
 ========================================================= */
 
-/* ---------- a. COMING UP: LAYOUT ----------
-   Phones: the calendar, then the cards.
-   960px and up: the calendar on the left, the cards on the right. */
-.coming-up__intro {
-  max-width: 36rem;
-  margin: 1.5rem 0 0;
-  font-size: 1.1875rem;
-}
-
-.coming-up__hint {
-  margin: 0.75rem 0 0;
-  color: var(--brown-soft);
-}
-
-.coming-up__inner {
+/* ---------- a. COMING UP: THE TWO PARTS ----------
+   Monthly Gathering (oxblood) and Experiences (olive), each a
+   dark panel with its cards inside. Phones: one under the
+   other. 860px and up: side by side. The calendar sits
+   underneath both. */
+.gather-parts {
   margin-top: 2.5rem;
 }
 
-.js .coming-up__inner {
+.js .gather-parts {
   display: grid;
-  gap: 2.5rem;
+  gap: 1.25rem;
 }
 
-@media (min-width: 960px) {
-  .js .coming-up__inner {
-    grid-template-columns: 1.1fr 1fr;
-    gap: 3.5rem;
-    align-items: start;
+@media (min-width: 860px) {
+  .js .gather-parts {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
   }
+}
+
+.gather-part {
+  padding: 2rem 1.25rem 1.5rem;
+  background-image: var(--linen-dark);
+  color: var(--on-dark);
+}
+
+@media (min-width: 600px) {
+  .gather-part {
+    padding: 2.5rem 2rem 2rem;
+  }
+}
+
+.gather-part--monthly {
+  background-color: var(--oxblood);
+}
+
+.gather-part--experiences {
+  background-color: var(--olive);
+}
+
+.gather-part__when {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.gather-part__title {
+  font-size: clamp(2rem, 6vw, 2.75rem);
+}
+
+/* "Monthly Gathering" and "Experiences" keep their italic accent */
+.gather-part__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--brass);
+}
+
+.gather-part__text {
+  max-width: 30rem;
+  margin: 1rem 0 1.75rem;
+  color: var(--on-dark-soft);
+}
+
+.gather-part__label {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-dark-soft);
+}
+
+/* The calendar, centred under the two parts */
+.calendar-wrap {
+  max-width: 46rem;
+  margin: 3rem auto 0;
+}
+
+.calendar-wrap__hint {
+  margin: 0 0 0.75rem;
+  color: var(--brown-soft);
 }
 
 /* ---------- b. THE MONTH CALENDAR ----------
@@ -1988,9 +2041,8 @@ h2 em {
    slightly darker cream. Monthly Gatherings are oxblood circles,
    Experiences light blue. */
 .calendar {
-  padding: 1.25rem 1rem 1rem;
+  padding: 1.25rem 0.75rem 1rem;
   background-color: var(--cream-deep);
-  border: 1px solid rgba(35, 24, 21, 0.15);
 }
 
 .calendar__head {
@@ -2012,16 +2064,19 @@ h2 em {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 1px solid rgba(35, 24, 21, 0.35);
+  border: 0;
   border-radius: 50%;
-  background: transparent;
+  background: var(--cream);
   cursor: pointer;
   font-size: 1.1rem;
-  transition: background-color 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .calendar__arrow:hover:not(:disabled) {
-  background-color: var(--cream);
+  background-color: var(--brown);
+  color: var(--cream);
 }
 
 .calendar__arrow:disabled {
@@ -2029,9 +2084,11 @@ h2 em {
   cursor: default;
 }
 
+/* The days are small cream tiles with gaps between them */
 .calendar__grid {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 3px;
   table-layout: fixed; /* seven equal columns */
 }
 
@@ -2050,10 +2107,14 @@ h2 em {
 
 .calendar__grid td {
   height: 3.25rem;
-  padding: 0.3rem;
-  border: 1px solid rgba(35, 24, 21, 0.14);
+  padding: 0.25rem;
   vertical-align: top;
   font-size: 0.8125rem;
+}
+
+/* Only real days get a tile, not the empty squares */
+.calendar__grid td.calendar__day {
+  background-color: var(--cream);
 }
 
 .calendar__number {
@@ -2163,17 +2224,7 @@ h2 em {
 
 .event-card {
   background-color: var(--cream);
-  border: 1px solid rgba(35, 24, 21, 0.18);
-  border-left: 4px solid var(--oxblood);
-}
-
-.event-card--experience {
-  border-left-color: var(--sky);
-}
-
-/* Opened from a calendar date: a short highlight */
-.event-card:target {
-  border-color: var(--brown);
+  color: var(--brown);
 }
 
 .event-card__summary {
@@ -2583,17 +2634,17 @@ h2 em {
   width: 48px;
   height: 48px;
   padding: 0;
-  border: 1px solid rgba(245, 239, 223, 0.6);
+  border: 0;
   border-radius: 50%;
-  background: transparent;
-  color: var(--on-dark);
+  background: var(--cream);
+  color: var(--brown);
   cursor: pointer;
   font-size: 1.1rem;
   transition: background-color 0.2s ease;
 }
 
 .journal__arrow:hover:not(:disabled) {
-  background-color: rgba(245, 239, 223, 0.12);
+  background-color: var(--brass);
 }
 
 .journal__arrow:disabled {
@@ -2639,9 +2690,9 @@ h2 em {
   min-height: 44px;
   margin: 0 0 0.75rem auto;
   padding: 0 1rem;
-  border: 1px solid rgba(245, 239, 223, 0.6);
-  background: transparent;
-  color: var(--cream);
+  border: 0;
+  background: var(--cream);
+  color: var(--brown);
   cursor: pointer;
   font-size: 0.8125rem;
   font-weight: 600;
@@ -2650,7 +2701,7 @@ h2 em {
 }
 
 .lightbox__close:hover {
-  background-color: rgba(245, 239, 223, 0.12);
+  background-color: var(--brass);
 }
 
 /* =========================================================
@@ -2659,7 +2710,7 @@ h2 em {
    b. Founding member offer
    c. Perks, refer a friend, guests
    d. How to join
-   e. Make your Gathered card
+   e. Make your membership card
    f. FAQ
 ========================================================= */
 
@@ -2691,7 +2742,6 @@ h2 em {
   flex-direction: column;
   padding: 1.75rem 1.5rem 1.5rem;
   background-color: var(--cream-deep);
-  border-top: 4px solid var(--oxblood);
 }
 
 .plan__name {
@@ -2706,11 +2756,11 @@ h2 em {
   margin: 1.25rem 0 0;
 }
 
+/* Prices are in DM Sans, where the comma is easy to see */
 .plan__amount {
-  font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 7vw, 3rem);
+  font-size: clamp(2rem, 6vw, 2.6rem);
+  font-weight: 500;
   line-height: 1;
-  font-variant-numeric: lining-nums;
 }
 
 .plan__per {
@@ -2723,6 +2773,48 @@ h2 em {
   border-top: 1px solid rgba(35, 24, 21, 0.15);
   font-size: 0.9375rem;
   color: var(--brown-soft);
+}
+
+/* "By paying, you confirm..." above each Pay button.
+   margin-top: auto pushes it and the button to the bottom of
+   the card, so the three Pay buttons line up. */
+.pay-note {
+  margin: auto 0 0.75rem;
+  padding-top: 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--brown-soft);
+}
+
+.pay-note a {
+  color: var(--oxblood);
+  text-underline-offset: 3px;
+}
+
+.plan__pay {
+  align-self: flex-start;
+  min-width: 8rem;
+}
+
+/* On the dark founding offer band */
+.founding .pay-note {
+  max-width: 34rem;
+  margin-top: 1rem;
+  padding-top: 0;
+  color: var(--on-dark-soft);
+}
+
+.founding .pay-note a {
+  color: var(--on-dark);
+}
+
+.founding .button--solid {
+  min-width: 8rem;
+  background-color: var(--brass);
+  color: var(--brown);
+}
+
+.founding .button--solid:hover {
+  background-color: var(--cream);
 }
 
 /* ---------- b. FOUNDING MEMBER OFFER ----------
@@ -2759,7 +2851,6 @@ h2 em {
   translate: 0 -50%;
   border-radius: 50%;
   background: var(--sky);
-  box-shadow: 0 0 0 3px var(--brown), 0 0 0 4px rgba(165, 188, 214, 0.6);
   color: var(--brown);
   font-size: 0.6875rem;
   font-weight: 700;
@@ -2825,8 +2916,8 @@ h2 em {
 }
 
 /* ---------- d. HOW TO JOIN (olive) ----------
-   Four numbered steps. Phones: one under the other.
-   860px and up: four in a row. */
+   Three numbered steps. Phones: one under the other.
+   860px and up: three in a row. */
 .join-steps {
   display: grid;
   gap: 2rem;
@@ -2838,7 +2929,7 @@ h2 em {
 
 @media (min-width: 860px) {
   .join-steps {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 2.25rem;
   }
 }
@@ -2861,18 +2952,21 @@ h2 em {
   color: var(--brass);
 }
 
-.join-steps__title {
-  font-size: 1.6rem;
-}
-
 .join-steps p {
-  margin: 0.6rem 0 0;
-  color: var(--on-dark-soft);
+  max-width: 22rem;
+  margin: 0;
+  font-size: 1.1875rem;
 }
 
-/* ---------- e. MAKE YOUR GATHERED CARD ----------
-   A SIGNATURE MOMENT. The name box and buttons, and the card
-   itself (a <canvas>, drawn by gathered.js, section 14). */
+/* ---------- e. MAKE YOUR MEMBERSHIP CARD ----------
+   A SIGNATURE MOMENT. The name box and buttons, and the
+   picture itself (a <canvas>, drawn by gathered.js, section
+   14): a scrapbook card on wood, Instagram story size. */
+.card-maker__note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--brown-soft);
+}
 .js .card-maker {
   display: grid;
   gap: 2.5rem;
@@ -2888,7 +2982,7 @@ h2 em {
 
 .card-maker__intro {
   max-width: 30rem;
-  margin: 1.5rem 0 2rem;
+  margin: 1.25rem 0 2rem;
 }
 
 .card-maker__label {
@@ -2904,9 +2998,9 @@ h2 em {
   width: min(100%, 22rem);
   min-height: 52px;
   padding: 0.75rem 1rem;
-  border: 1px solid rgba(35, 24, 21, 0.45);
+  border: 0;
   border-radius: 0;
-  background: #fffaf0;
+  background: var(--cream-deep);
   color: var(--brown);
   font: inherit;
   font-size: 1.1875rem;
@@ -2930,13 +3024,14 @@ h2 em {
   background-color: var(--oxblood);
 }
 
+/* The preview: the whole story-size picture, not too tall */
 .card-maker__canvas {
   display: block;
-  width: min(100%, 26rem);
+  width: min(100%, 21rem, 42svh);
   height: auto;
   margin-inline: auto;
+  border-radius: 12px;
   box-shadow: 0 20px 45px rgba(35, 24, 21, 0.3);
-  rotate: -1.5deg;
 }
 
 /* ---------- f. FAQ (oxblood) ----------
@@ -3062,7 +3157,6 @@ h2 em {
 
 .teams li {
   padding: 0.55rem 1rem;
-  border: 1px solid rgba(35, 24, 21, 0.35);
   border-radius: 99px;
   background-color: var(--cream-deep);
   font-size: 0.9375rem;
@@ -3071,7 +3165,6 @@ h2 em {
 /* Every third tag in light blue, for a little colour */
 .teams li:nth-child(3n + 1) {
   background-color: var(--sky);
-  border-color: transparent;
 }
 
 /* ---------- c. THE PARTNER EMAIL ---------- */

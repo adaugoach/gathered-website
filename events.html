@@ -78,7 +78,7 @@
             <li><a href="get-involved.html">Get involved</a></li>
           </ul>
 
-          <a class="button button--solid nav-cta" href="membership.html">
+          <a class="button button--solid nav-cta" href="membership.html#plans">
             Become a member
           </a>
         </div>
@@ -95,14 +95,15 @@
         aria-labelledby="page-title"
       >
         <div class="container">
-          <h1 id="page-title" class="page-header__title"><em>Events</em></h1>
+          <h1 id="page-title" class="page-header__title">Events</h1>
         </div>
       </section>
 
       <!-- =====================================================
            COMING UP  (cream)
-           gathered.js (section 10) fills in the calendar and the
-           event cards:
+           Two parts (Monthly Gathering, Experiences), then the
+           calendar. gathered.js (section 10) fills in the event
+           cards and the calendar:
            - Monthly Gatherings come from the same rules as the
              countdown on Home (monthlyGatherings in data.js),
              so both pages always agree.
@@ -114,18 +115,40 @@
         aria-labelledby="coming-up-title"
       >
         <div class="container">
-          <p class="eyebrow">First Saturday of every month</p>
-          <h2 id="coming-up-title" class="section-title">Coming <em>up</em></h2>
-          <p class="coming-up__intro">
-            <span class="draft">There are two ways to gather with us: the
-            Monthly Gathering, on the first Saturday of every month, and
-            Experiences, every two months.</span>
-          </p>
-          <p class="coming-up__hint js-only">
-            <span class="draft">Tap a marked date or a card for the details.</span>
-          </p>
+          <h2 id="coming-up-title" class="section-title">Coming up</h2>
 
-          <div class="coming-up__inner js-only">
+          <!-- TWO PARTS: side by side on laptops, stacked on phones.
+               gathered.js fills in the cards. Wording from the copy. -->
+          <div class="gather-parts js-only">
+            <article class="gather-part gather-part--monthly" aria-labelledby="monthly-title">
+              <p class="gather-part__when">First Saturday of every month</p>
+              <h3 id="monthly-title" class="gather-part__title">Monthly <em>Gathering</em></h3>
+              <p class="gather-part__text">
+                A relaxed meetup with small chops, drinks and a few light
+                activities to get people talking.
+              </p>
+              <p class="gather-part__label">The next dates</p>
+              <div class="event-cards" id="monthly-cards"></div>
+            </article>
+
+            <article class="gather-part gather-part--experiences" aria-labelledby="experiences-title">
+              <p class="gather-part__when">Every two months</p>
+              <h3 id="experiences-title" class="gather-part__title"><em>Experiences</em></h3>
+              <p class="gather-part__text">
+                Something bigger to look forward to. Spots are limited, and
+                we announce each one about two months ahead so you can plan
+                for it.
+              </p>
+              <p class="gather-part__label">The next Experience</p>
+              <div class="event-cards" id="experience-cards"></div>
+            </article>
+          </div>
+
+          <!-- THE MONTH CALENDAR, underneath the two parts -->
+          <div class="calendar-wrap js-only">
+            <p class="calendar-wrap__hint">
+              <span class="draft">Tap a marked date for its details.</span>
+            </p>
             <!-- THE MONTH CALENDAR -->
             <div class="calendar" id="calendar">
               <div class="calendar__head">
@@ -161,8 +184,6 @@
               </ul>
             </div>
 
-            <!-- THE EVENT CARDS: each one opens to show its details -->
-            <div class="event-cards" id="event-cards"></div>
           </div>
         </div>
       </section>
@@ -184,7 +205,7 @@
         aria-labelledby="moments-title"
       >
         <div class="container">
-          <h2 id="moments-title" class="section-title"><em>Moments</em></h2>
+          <h2 id="moments-title" class="section-title">Moments</h2>
           <p class="moments__intro">
             We hosted our first gathering, a picnic, in August 2026,
             followed by our Sunday Lunch Table in October.
@@ -203,7 +224,7 @@
             <article class="journal-page" aria-labelledby="moment-picnic">
               <div class="journal-page__words">
                 <p class="journal-page__stamp">August<br />2026</p>
-                <h3 class="journal-page__title" id="moment-picnic">The <em>picnic</em></h3>
+                <h3 class="journal-page__title" id="moment-picnic">The picnic</h3>
                 <p class="journal-page__caption">
                   <span class="draft">Our first gathering.</span>
                 </p>
@@ -235,7 +256,7 @@
             <article class="journal-page" aria-labelledby="moment-lunch">
               <div class="journal-page__words">
                 <p class="journal-page__stamp">October<br />2026</p>
-                <h3 class="journal-page__title" id="moment-lunch">Sunday Lunch <em>Table</em></h3>
+                <h3 class="journal-page__title" id="moment-lunch">Sunday Lunch Table</h3>
                 <p class="journal-page__caption">You're in good company.</p>
               </div>
 

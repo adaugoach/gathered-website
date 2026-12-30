@@ -40,11 +40,13 @@ const SITE = {
     partnerEmail: "mailto:gatheredabuja@gmail.com",
 
     // PLACEHOLDERS: still to come
-    membershipForm: null,
     suggestionForm: null, // a Tally form
+
+    // Paystack payment links: the "Pay" buttons (Membership)
     paystackMonthly: null,
     paystackTwoMonths: null,
     paystackAnnual: null,
+    paystackFounding: null, // the founding member offer
   },
 
   /*
@@ -109,17 +111,22 @@ const SITE = {
       price     the price, as shown
       per       what the price is for, e.g. "a month" (or "")
       worksOut  what it works out at per month
+      payLink   which Paystack link (in links, above) its "Pay"
+                button opens
+    Write prices with commas: "₦10,000".
   */
   plans: [
-    { name: "Monthly", price: "₦10,000", per: "a month", worksOut: "₦10,000 / month" },
-    { name: "Two months", price: "₦18,000", per: "for two months", worksOut: "₦9,000 / month" },
-    { name: "Annual", price: "₦100,000", per: "a year", worksOut: "about ₦8,330 / month" },
+    { name: "Monthly", price: "₦10,000", per: "a month", worksOut: "₦10,000 / month", payLink: "paystackMonthly" },
+    { name: "Two months", price: "₦18,000", per: "for two months", worksOut: "₦9,000 / month", payLink: "paystackTwoMonths" },
+    { name: "Annual", price: "₦100,000", per: "a year", worksOut: "about ₦8,330 / month", payLink: "paystackAnnual" },
   ],
 
   /*
     FAQ (Membership)
-    Word for word from the copy. One question per { ... }.
+    From the copy. One question per { ... }.
     To add one, copy a line and change the words.
+    draft: true marks an answer for review (underlined in blue
+    while review marks are on). Delete it once you're happy.
   */
   faq: [
     {
@@ -128,7 +135,8 @@ const SITE = {
     },
     {
       question: "How do I join?",
-      answer: "Fill in our short membership application. Once we've reviewed it, we'll send you a payment link and then your welcome email.",
+      answer: "Choose your plan, tap Pay and pay securely on Paystack. Then check your email for your welcome message with the WhatsApp channel and members' group links.",
+      draft: true, // rewritten for the new way of joining
     },
     {
       question: "Do I need to come with a friend?",
