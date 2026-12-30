@@ -300,6 +300,9 @@ h2 em {
    Bodoni Moda, dark brown, a little bold, with almost no
    letter spacing, so it stays clear on phones */
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* easy to tap */
   margin: 0;
   font-family: var(--font-serif);
   font-size: clamp(1.6rem, 4.5vw, 1.95rem);
@@ -431,7 +434,7 @@ h2 em {
   }
 
   .nav-links a {
-    padding: 0.5rem 0;
+    padding: 0.75rem 0; /* at least 44px tall, easy to tap */
     border: 0;
     font-family: var(--font-sans);
     font-size: 0.8125rem;
@@ -738,7 +741,7 @@ h2 em {
    class="section awning awning--sky" (or --oxblood, --olive),
    and the card inside is class="menu-card". */
 .awning {
-  --stripe: clamp(3rem, 8vw, 6.5rem); /* the width of one stripe: wide and calm */
+  --stripe: clamp(2.25rem, 5.5vw, 4.5rem); /* the width of one stripe */
   background-image: repeating-linear-gradient(
     90deg,
     var(--stripe-colour) 0 var(--stripe),

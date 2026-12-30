@@ -56,7 +56,7 @@ $photos = @(
 
 # Each photo is saved at these widths (in pixels). The browser picks
 # the smaller one on phones and the bigger one on large screens.
-$widths = @(640, 1280)
+$widths = @(480, 640, 1280)
 
 # JPEG quality: 0 to 100. 78 keeps photos sharp but light on mobile data.
 $quality = 78

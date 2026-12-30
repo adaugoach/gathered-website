@@ -9,3 +9,6 @@ images/IMG_2275.jpg.jpeg
 
 # Phone originals browsers can't show (a .jpg copy exists).
 *.heic
+
+# Made by tools/build-site.sh on Render: never commit it.
+public/

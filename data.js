@@ -23,7 +23,7 @@ const SITE = {
     false = the clean, finished look. Set this to false before the
             site goes live.
   */
-  showReviewMarks: true,
+  showReviewMarks: false,
 
   /*
     LINKS
