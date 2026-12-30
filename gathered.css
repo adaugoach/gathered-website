@@ -173,6 +173,26 @@ h2 em {
   font-size: clamp(2.4rem, 8vw, 4.75rem);
 }
 
+/* WRITE-UP TEXT: every sentence of write-up (paragraphs, story
+   lines, rules, card questions) is DM Sans, regular, not italic.
+   Only the size changes. The serif is kept for headings, the
+   wordmark and display figures (dates and numbers).
+   Body text is DM Sans already (section 2); the classes below
+   are the larger write-up lines, listed here so they stay alike. */
+.intro__lead,
+.how__lead,
+.story__text .story__turn,
+.story-step__line,
+.rules__main,
+.deck__question,
+.welcome-door__line,
+.welcome-door__later,
+.story__text .story__signature {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+}
+
 /* Small label above a heading, e.g. "First Saturday of every month" */
 .eyebrow {
   margin: 0 0 1rem;
@@ -557,21 +577,14 @@ h2 em {
 
 .wordmark--large {
   color: var(--on-dark);
-  font-size: clamp(2.25rem, 9vw, 4rem);
-  letter-spacing: 0.14em;
-}
-
-.footer-tagline {
-  margin: 0.75rem 0 2rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.125rem;
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  letter-spacing: 0.16em;
 }
 
 .footer-links {
   display: flex;
   flex-direction: column;
-  margin: 0 0 2.5rem;
+  margin: 1.5rem 0 2rem;
   padding: 0;
   list-style: none;
 }
@@ -580,7 +593,8 @@ h2 em {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 44px;
+  min-height: 44px; /* still big enough to tap */
+  font-size: 0.875rem;
   color: var(--on-dark);
   text-decoration: none;
 }
@@ -595,7 +609,7 @@ h2 em {
 
 .copyright {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
 }
 
 @media (min-width: 760px) {
@@ -1118,9 +1132,7 @@ h2 em {
 
 .welcome-door__line {
   margin: 0 0 1.5rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   color: rgba(255, 236, 205, 0.88);
 }
 
@@ -1156,9 +1168,7 @@ h2 em {
 .welcome-door__later {
   min-height: 1.75rem;
   margin: 1rem 0 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   color: var(--brass);
 }
 
@@ -1240,14 +1250,18 @@ h2 em {
 
 /* ---------- c. SHORT INTRO ---------- */
 .intro__lead {
-  max-width: 30ch;
+  max-width: 34ch;
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 5vw, 2.75rem);
-  line-height: 1.25;
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  line-height: 1.35;
 }
 
-.intro__lead em,
+/* The highlighted words keep their colour, in the same font */
+.intro__lead em {
+  font-style: normal;
+  color: var(--oxblood);
+}
+
 .two-ways__title em {
   font-style: italic;
   font-weight: 400;
@@ -1544,14 +1558,8 @@ h2 em {
 }
 
 .deck__question {
-  font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 6vw, 1.9rem);
-  line-height: 1.2;
-}
-
-/* Before the first draw, the prompt is in italic */
-.deck__card--front:not(.has-question) .deck__question {
-  font-style: italic;
+  font-size: clamp(1.25rem, 5vw, 1.6rem);
+  line-height: 1.3;
 }
 
 .deck__card--front.is-drawing {
@@ -1619,36 +1627,30 @@ h2 em {
   font-size: 1.1875rem;
 }
 
-/* "I couldn't find it, so I started it. That's Gathered." */
+/* "I couldn't find it, so I started it. That's Gathered."
+   The same font as the paragraphs, just larger, in oxblood. */
 .story__text .story__turn {
   margin-block: 2.25rem;
-  font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
-  line-height: 1.2;
-}
-
-.story__turn em {
-  font-style: italic;
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  line-height: 1.35;
   color: var(--oxblood);
 }
 
-/* The signature, with a short brass line before it */
+/* The signature: the name, with "Founder" underneath */
 .story__text .story__signature {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
   margin-top: 2rem;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.125rem;
-  color: var(--brown-soft);
 }
 
-.story__signature::before {
-  content: "";
-  width: 2rem;
-  height: 1px;
-  background: var(--brass);
+.story__signature-name {
+  display: block;
+  font-size: 1.125rem;
+  color: var(--brown);
+}
+
+.story__signature-role {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--brown-soft);
 }
 
 /* Keep the table and the Gathered card in view */
@@ -1659,12 +1661,26 @@ h2 em {
 /* ---------- b. HOW GATHERED WORKS (olive) ----------
    Reuses the "two ways" pieces from Home (12c), in light
    colours for the dark section. */
+/* The heading, the lead, the two ways and the story title are
+   centred, so the text sits in the middle of the section */
+.how .section-title,
+.how .intro__subhead,
+.how .two-ways__item,
+.first-gathering__intro {
+  text-align: center;
+}
+
 .how__lead {
-  max-width: 32ch;
-  margin: 2rem 0 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.4rem, 4.2vw, 2.25rem);
-  line-height: 1.3;
+  max-width: 36ch;
+  margin: 2rem auto 0;
+  font-size: clamp(1.25rem, 3.6vw, 1.75rem);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.how .two-ways {
+  max-width: 60rem;
+  margin-inline: auto;
 }
 
 .how .intro__subhead,
@@ -1762,10 +1778,10 @@ h2 em {
   list-style: none;
 }
 
-/* Each step is tall, so there's room to scroll between them */
+/* Each step is tall enough to give room to scroll between them */
 .story-step {
-  min-height: 55svh;
-  padding-top: 2.5rem;
+  min-height: 28svh;
+  padding-top: 1.25rem;
 }
 
 .story-step__label {
@@ -1778,11 +1794,10 @@ h2 em {
 }
 
 .story-step__line {
-  max-width: 22ch;
+  max-width: 24ch;
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 5.5vw, 2.4rem);
-  line-height: 1.2;
+  font-size: clamp(1.25rem, 4vw, 1.6rem);
+  line-height: 1.35;
   transition: opacity 0.3s ease;
 }
 
@@ -1821,8 +1836,8 @@ h2 em {
   }
 
   .story-step {
-    min-height: 70vh;
-    padding-top: 10vh;
+    min-height: 35vh;
+    padding-top: 5vh;
   }
 }
 
@@ -1832,11 +1847,19 @@ h2 em {
   }
 }
 
-/* ---------- d. HOUSE RULES ---------- */
+/* ---------- d. HOUSE RULES ----------
+   A little smaller than the other sections. */
+.rules-section {
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+}
+
+.rules-section .section-title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
 .rules__intro {
   max-width: 36rem;
-  margin: 1.75rem 0 2.5rem;
-  font-size: 1.1875rem;
+  margin: 1.25rem 0 2rem;
 }
 
 .rules {
@@ -1849,7 +1872,8 @@ h2 em {
 /* Each rule, with its number in italic serif on the left */
 .rules li {
   position: relative;
-  padding: 1.25rem 0 1.25rem 3rem;
+  padding: 1rem 0 1rem 2.5rem;
+  font-size: 0.9375rem;
   border-top: 1px solid rgba(35, 24, 21, 0.15);
   counter-increment: rule;
   color: var(--brown-soft);
@@ -1859,10 +1883,10 @@ h2 em {
   content: counter(rule);
   position: absolute;
   left: 0;
-  top: 1.05rem;
+  top: 0.9rem;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   line-height: 1;
   color: var(--oxblood);
 }
@@ -1870,10 +1894,9 @@ h2 em {
 /* The first sentence of each rule */
 .rules__main {
   display: block;
-  margin-bottom: 0.3rem;
-  font-family: var(--font-serif);
-  font-size: 1.375rem;
-  line-height: 1.25;
+  margin-bottom: 0.2rem;
+  font-size: 1.0625rem;
+  line-height: 1.4;
   color: var(--brown);
 }
 
@@ -1885,13 +1908,13 @@ h2 em {
   }
 }
 
-/* The last line, with a thin brass line down the side */
+/* The last line, on a slightly darker cream */
 .rules__note {
   max-width: 36rem;
-  margin: 2.5rem 0 0;
-  padding: 0.9rem 1.1rem;
+  margin: 2rem 0 0;
+  padding: 0.8rem 1rem;
+  font-size: 0.9375rem;
   background-color: var(--cream-deep);
-  border-left: 3px solid var(--brass);
 }
 
 /* ---------- e. PHOTOS AND SHARING (oxblood) ---------- */
