@@ -1,0 +1,11 @@
+# Mood references and working notes: never commit or publish these.
+inspiration/
+stuff/
+
+# Photos that aren't Gathered's own (kept on disk, never published).
+images/IMG_2272.JPG.jpeg
+images/IMG_2273.JPG.jpeg
+images/IMG_2275.jpg.jpeg
+
+# Phone originals browsers can't show (a .jpg copy exists).
+*.heic
