@@ -16,7 +16,9 @@
   10. Coming up: calendar and event cards (Events)
   11. Moments journal (Events)
   12. Enlarged photo (Events)
-  13. Start everything
+  13. Plans and FAQ (Membership)
+  14. Make your Gathered card (Membership)
+  15. Start everything
 ========================================================= */
 
 /* Is the visitor's phone set to "reduce motion"? The signature
@@ -876,7 +878,219 @@ function setUpLightbox() {
 }
 
 /* ---------------------------------------------------------
-   13. START EVERYTHING
+   13. PLANS AND FAQ  (Membership)
+   Builds the plan cards and the FAQ from data.js (SITE.plans
+   and SITE.faq). Each FAQ question is a <details>: the
+   browser opens and closes it, with no extra code.
+--------------------------------------------------------- */
+function setUpPlansAndFaq() {
+  const plansList = document.querySelector("#plans-list");
+  if (plansList) {
+    plansList.innerHTML = (SITE.plans || [])
+      .map(
+        (plan) => `
+        <li class="plan">
+          <h3 class="plan__name">${escapeHtml(plan.name)}</h3>
+          <p class="plan__price">
+            <span class="plan__amount">${escapeHtml(plan.price)}</span>
+            ${plan.per ? `<span class="plan__per">${escapeHtml(plan.per)}</span>` : ""}
+          </p>
+          <p class="plan__works-out">Works out at ${escapeHtml(plan.worksOut)}</p>
+        </li>`,
+      )
+      .join("");
+  }
+
+  const faqList = document.querySelector("#faq-list");
+  if (faqList) {
+    faqList.innerHTML = (SITE.faq || [])
+      .map(
+        (item) => `
+        <details class="faq__item">
+          <summary class="faq__question">
+            <span>${escapeHtml(item.question)}</span>
+            <span class="faq__toggle" aria-hidden="true"></span>
+          </summary>
+          <p class="faq__answer">${escapeHtml(item.answer)}</p>
+        </details>`,
+      )
+      .join("");
+  }
+}
+
+/* ---------------------------------------------------------
+   14. MAKE YOUR GATHERED CARD  (Membership)
+   A SIGNATURE MOMENT. The visitor types their first name and
+   a card is drawn on the <canvas> (1080 x 1350 pixels, the
+   shape Instagram uses for posts). "Download card" saves it
+   as a picture; on phones that can, "Share" opens the
+   phone's share menu. Everything happens in the browser.
+--------------------------------------------------------- */
+const CARD = {
+  width: 1080,
+  height: 1350,
+  oxblood: "#4D0E12",
+  cream: "#F5EFDF",
+  brass: "#B8925A",
+  sky: "#A5BCD6",
+  brown: "#231815",
+  serif: '"Bodoni Moda", Georgia, serif',
+  sans: '"DM Sans", system-ui, sans-serif',
+};
+
+// Draws the whole card for one name
+function drawGatheredCard(context, name) {
+  const { width, height } = CARD;
+  context.clearRect(0, 0, width, height);
+
+  // Background: oxblood, with a soft pool of candlelight
+  context.fillStyle = CARD.oxblood;
+  context.fillRect(0, 0, width, height);
+  const glow = context.createRadialGradient(width * 0.75, height * 0.2, 0, width * 0.75, height * 0.2, width * 0.9);
+  glow.addColorStop(0, "rgba(184, 146, 90, 0.35)");
+  glow.addColorStop(1, "rgba(184, 146, 90, 0)");
+  context.fillStyle = glow;
+  context.fillRect(0, 0, width, height);
+
+  // A thin brass frame, with a second line inside it
+  context.strokeStyle = CARD.brass;
+  context.lineWidth = 3;
+  context.strokeRect(60, 60, width - 120, height - 120);
+  context.lineWidth = 1.5;
+  context.strokeRect(78, 78, width - 156, height - 156);
+
+  context.textAlign = "center";
+  context.textBaseline = "alphabetic";
+
+  // The wordmark at the top, letter spaced
+  context.fillStyle = CARD.cream;
+  context.font = `500 46px ${CARD.serif}`;
+  if ("letterSpacing" in context) context.letterSpacing = "14px";
+  context.fillText("GATHERED", width / 2 + 7, 210); // +7: balances the spacing after the last letter
+  if ("letterSpacing" in context) context.letterSpacing = "0px";
+
+  // A short brass line under it
+  context.fillStyle = CARD.brass;
+  context.fillRect(width / 2 - 50, 250, 100, 3);
+
+  // "Gathered:" in italic brass
+  context.fillStyle = CARD.brass;
+  context.font = `italic 400 120px ${CARD.serif}`;
+  context.fillText("Gathered:", width / 2, 620);
+
+  // The name: as big as fits inside the frame
+  const shownName = name || "Your name";
+  let size = 210;
+  context.font = `500 ${size}px ${CARD.serif}`;
+  while (context.measureText(shownName).width > width - 260 && size > 60) {
+    size -= 6;
+    context.font = `500 ${size}px ${CARD.serif}`;
+  }
+  context.fillStyle = name ? CARD.cream : "rgba(245, 239, 223, 0.35)";
+  context.fillText(shownName, width / 2, 620 + 60 + size * 0.85);
+
+  // A light blue star sticker
+  context.save();
+  context.translate(860, 1000);
+  context.rotate(-0.2);
+  context.fillStyle = CARD.sky;
+  context.beginPath();
+  context.arc(0, 0, 62, 0, Math.PI * 2);
+  context.fill();
+  context.fillStyle = CARD.oxblood;
+  context.font = `400 64px ${CARD.sans}`;
+  context.textBaseline = "middle";
+  context.fillText("✦", 0, 4);
+  context.restore();
+  context.textBaseline = "alphabetic";
+
+  // The bottom line: light blue, small capitals
+  context.fillStyle = CARD.sky;
+  context.font = `600 34px ${CARD.sans}`;
+  if ("letterSpacing" in context) context.letterSpacing = "6px";
+  context.fillText("ABUJA · @GA.CLUB_", width / 2 + 3, height - 150);
+  if ("letterSpacing" in context) context.letterSpacing = "0px";
+}
+
+function setUpCardMaker() {
+  const canvas = document.querySelector("#card-canvas");
+  if (!canvas || !canvas.getContext) return; // not on this page
+
+  const context = canvas.getContext("2d");
+  const form = document.querySelector("#card-form");
+  const input = document.querySelector("#card-name");
+  const downloadButton = document.querySelector("#card-download");
+  const shareButton = document.querySelector("#card-share");
+
+  // The name as typed, without spaces at either end
+  function getName() {
+    return input.value.trim();
+  }
+
+  function redraw() {
+    const name = getName();
+    drawGatheredCard(context, name);
+    canvas.setAttribute("aria-label", name ? `Your Gathered card: "Gathered: ${name}"` : "Your Gathered card, waiting for a name");
+    downloadButton.disabled = !name;
+    shareButton.disabled = !name;
+  }
+
+  // A file name like "gathered-card-ada.png"
+  function getFileName() {
+    const safe = getName().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return `gathered-card-${safe || "you"}.png`;
+  }
+
+  // The canvas as a picture file (a "blob")
+  function getPicture() {
+    return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  }
+
+  downloadButton.addEventListener("click", async () => {
+    const picture = await getPicture();
+    const address = URL.createObjectURL(picture);
+    const link = document.createElement("a");
+    link.href = address;
+    link.download = getFileName();
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(address), 1000);
+  });
+
+  // "Share" only appears if this phone can share a picture file
+  const testFile = new File([""], "test.png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [testFile] })) {
+    shareButton.hidden = false;
+    shareButton.addEventListener("click", async () => {
+      const picture = await getPicture();
+      const file = new File([picture], getFileName(), { type: "image/png" });
+      try {
+        await navigator.share({ files: [file], text: "Tag @ga.club_" });
+      } catch (error) {
+        // The visitor closed the share menu: nothing to do
+      }
+    });
+  }
+
+  input.addEventListener("input", redraw);
+  // Pressing Enter in the box doesn't reload the page
+  form.addEventListener("submit", (event) => event.preventDefault());
+
+  // Draw now, then again once the fonts have loaded (a canvas
+  // can only use a font the page has already downloaded)
+  redraw();
+  if (document.fonts) {
+    Promise.all([
+      document.fonts.load(`500 46px ${CARD.serif}`),
+      document.fonts.load(`italic 400 120px ${CARD.serif}`),
+      document.fonts.load(`600 34px ${CARD.sans}`),
+    ]).then(redraw, redraw);
+  }
+}
+
+/* ---------------------------------------------------------
+   15. START EVERYTHING
    Both script tags use "defer", so this runs once the HTML
    has loaded. Features not on the current page simply
    skip themselves.
@@ -893,3 +1107,5 @@ setUpScrollStory();
 setUpComingUp();
 setUpJournal();
 setUpLightbox();
+setUpPlansAndFaq();
+setUpCardMaker();

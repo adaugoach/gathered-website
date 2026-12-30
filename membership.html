@@ -96,12 +96,15 @@
       >
         <div class="container">
           <h1 id="page-title" class="page-header__title"><em>Membership</em></h1>
-          <p class="dev-note">Step 6 fills in this page.</p>
         </div>
       </section>
 
       <!-- =====================================================
            PLANS  (cream)
+           Wording and prices from "Membership" in the copy.
+           The three plan cards are filled in by gathered.js
+           (section 13) from plans in data.js: change a price
+           there.
       ====================================================== -->
       <section
         class="section section--cream"
@@ -110,12 +113,59 @@
       >
         <div class="container">
           <h2 id="plans-title" class="section-title"><em>Plans</em></h2>
-          <p class="dev-note">Step 6 adds the three plans, founding member offer, perks, refer a friend and guests.</p>
+          <p class="plans__intro">
+            Members get every Monthly Gathering included, plus a discount
+            and early access to Experiences.
+          </p>
+
+          <!-- gathered.js puts the plan cards in here -->
+          <ul class="plans" id="plans-list"></ul>
+
+          <!-- The founding member offer -->
+          <div class="founding">
+            <span class="founding__badge" aria-hidden="true">First 20</span>
+            <p class="eyebrow">Founding member offer</p>
+            <p class="founding__text">
+              The first 20 people to join pay ₦8,000 a month for their
+              first two months.
+            </p>
+          </div>
+
+          <div class="perks">
+            <div class="perks__item">
+              <h3 class="perks__title">Every member <em>gets</em></h3>
+              <ul class="perks__list">
+                <li>Entry to every Monthly Gathering</li>
+                <li>10% off Experience tickets</li>
+                <li>First access to Experience tickets before they open to everyone</li>
+                <li>Plus-one tickets for bringing a friend</li>
+              </ul>
+            </div>
+
+            <div class="perks__item">
+              <h3 class="perks__title">Refer a <em>friend</em></h3>
+              <p>
+                When someone you refer becomes a member, you get 5% off your
+                next Experience.
+              </p>
+            </div>
+
+            <div class="perks__item">
+              <h3 class="perks__title">Come as a <em>guest</em></h3>
+              <p>
+                Not ready to join? Come as a guest for ₦15,000 per Monthly
+                Gathering. Experiences are ticketed separately for everyone.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- =====================================================
            HOW TO JOIN  (olive)
+           The four steps, word for word from the copy.
+           The button's link is membershipForm in data.js
+           (a placeholder until the form is ready).
       ====================================================== -->
       <section
         class="section section--olive"
@@ -124,35 +174,105 @@
       >
         <div class="container">
           <h2 id="how-to-join-title" class="section-title">How to <em>join</em></h2>
-          <p class="dev-note">Step 6 adds the four steps and the apply button.</p>
+
+          <ol class="join-steps">
+            <li>
+              <h3 class="join-steps__title">Apply</h3>
+              <p>Fill in a short form telling us a little about you and why you want to join.</p>
+            </li>
+            <li>
+              <h3 class="join-steps__title">Get your link</h3>
+              <p>We review every application and send you a payment link for your chosen plan.</p>
+            </li>
+            <li>
+              <h3 class="join-steps__title">Pay</h3>
+              <p>Payments go through Paystack, so you can pay by card or bank transfer and your money is handled securely.</p>
+            </li>
+            <li>
+              <h3 class="join-steps__title">Welcome in</h3>
+              <p>Once you've paid, you'll get a welcome email with links to our WhatsApp channel and the members' group chat, plus the details of the next Monthly Gathering.</p>
+            </li>
+          </ol>
+
+          <div class="button-row">
+            <a class="button button--solid" data-link="membershipForm" target="_blank" rel="noopener">
+              Become a member
+            </a>
+          </div>
         </div>
       </section>
 
       <!-- =====================================================
-           GATHERED CARD  (cream)
+           MAKE YOUR GATHERED CARD  (cream)
+           A SIGNATURE MOMENT. Type a first name and the card is
+           drawn on a <canvas>, ready to download or share.
+           All in the browser: nothing is sent anywhere.
+           gathered.js, section 14.
       ====================================================== -->
       <section
         class="section section--cream"
         id="gathered-card"
         aria-labelledby="gathered-card-title"
       >
-        <div class="container">
-          <h2 id="gathered-card-title" class="section-title">Make your Gathered <em>card</em></h2>
-          <p class="dev-note">Step 6 adds the card maker.</p>
+        <div class="container card-maker js-only">
+          <div class="card-maker__controls">
+            <h2 id="gathered-card-title" class="section-title">Make your Gathered <em>card</em></h2>
+            <p class="card-maker__intro">
+              <span class="draft">Type your first name to make your card,
+              then post it and tag us at @ga.club_.</span>
+            </p>
+
+            <form class="card-maker__form" id="card-form">
+              <label class="card-maker__label" for="card-name">Your first name</label>
+              <input
+                class="card-maker__input"
+                id="card-name"
+                name="card-name"
+                type="text"
+                maxlength="18"
+                autocomplete="given-name"
+                spellcheck="false"
+              />
+            </form>
+
+            <div class="button-row card-maker__buttons">
+              <button class="button button--solid" type="button" id="card-download" disabled>
+                Download card
+              </button>
+              <!-- Shown only on phones that can share a picture -->
+              <button class="button button--outline" type="button" id="card-share" hidden disabled>
+                Share
+              </button>
+            </div>
+          </div>
+
+          <div class="card-maker__preview">
+            <canvas
+              class="card-maker__canvas"
+              id="card-canvas"
+              width="1080"
+              height="1350"
+              role="img"
+              aria-label="Your Gathered card"
+            ></canvas>
+          </div>
         </div>
       </section>
 
       <!-- =====================================================
            FAQ  (oxblood)
+           The questions and answers are in data.js (faq), word
+           for word from the copy. gathered.js (section 13) turns
+           each one into a question you tap to open.
       ====================================================== -->
       <section
         class="section section--oxblood"
         id="faq"
         aria-labelledby="faq-title"
       >
-        <div class="container">
+        <div class="container faq__inner">
           <h2 id="faq-title" class="section-title">Frequently asked <em>questions</em></h2>
-          <p class="dev-note">Step 6 adds the FAQ accordion.</p>
+          <div class="faq" id="faq-list"></div>
         </div>
       </section>
     </main>

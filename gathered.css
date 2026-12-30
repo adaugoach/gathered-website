@@ -19,6 +19,7 @@
    12. Home page
    13. About page
    14. Events page
+   15. Membership page
 
    MOVEMENT RULE: the page itself stays still (no fade-ins, no
    sliding menus, no lifting buttons). Movement is kept only for
@@ -2649,4 +2650,367 @@ h2 em {
 
 .lightbox__close:hover {
   background-color: rgba(245, 239, 223, 0.12);
+}
+
+/* =========================================================
+   15. MEMBERSHIP PAGE
+   a. Plans
+   b. Founding member offer
+   c. Perks, refer a friend, guests
+   d. How to join
+   e. Make your Gathered card
+   f. FAQ
+========================================================= */
+
+/* ---------- a. PLANS ----------
+   Phones: one under the other. 760px and up: three in a row. */
+.plans__intro {
+  max-width: 36rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.1875rem;
+}
+
+.plans {
+  display: grid;
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 760px) {
+  .plans {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background-color: var(--cream-deep);
+  border-top: 4px solid var(--oxblood);
+}
+
+.plan__name {
+  font-size: 1.75rem;
+}
+
+.plan__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.6rem;
+  margin: 1.25rem 0 0;
+}
+
+.plan__amount {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 7vw, 3rem);
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+.plan__per {
+  color: var(--brown-soft);
+}
+
+.plan__works-out {
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(35, 24, 21, 0.15);
+  font-size: 0.9375rem;
+  color: var(--brown-soft);
+}
+
+/* ---------- b. FOUNDING MEMBER OFFER ----------
+   A dark band, with a round light blue "First 20" sticker. */
+.founding {
+  position: relative;
+  margin-top: 1.25rem;
+  padding: 1.75rem 1.5rem;
+  padding-right: 6.5rem; /* room for the sticker */
+  background-color: var(--brown);
+  background-image: var(--linen-dark);
+  color: var(--on-dark);
+}
+
+.founding .eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--brass);
+}
+
+.founding__text {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1.1875rem;
+}
+
+.founding__badge {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: var(--sky);
+  box-shadow: 0 0 0 3px var(--brown), 0 0 0 4px rgba(165, 188, 214, 0.6);
+  color: var(--brown);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  rotate: 8deg;
+}
+
+/* ---------- c. PERKS, REFER A FRIEND, GUESTS ---------- */
+.perks {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 3.5rem;
+}
+
+@media (min-width: 860px) {
+  .perks {
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 3rem;
+  }
+}
+
+.perks__item {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(35, 24, 21, 0.2);
+}
+
+.perks__item p {
+  margin: 0.9rem 0 0;
+}
+
+.perks__title {
+  font-size: clamp(1.6rem, 4.5vw, 2rem);
+}
+
+.perks__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--oxblood);
+}
+
+/* The perks, each with a small light blue star */
+.perks__list {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.perks__list li {
+  position: relative;
+  padding: 0.45rem 0 0.45rem 1.6rem;
+}
+
+.perks__list li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--oxblood);
+  font-size: 0.85rem;
+  top: 0.6rem;
+}
+
+/* ---------- d. HOW TO JOIN (olive) ----------
+   Four numbered steps. Phones: one under the other.
+   860px and up: four in a row. */
+.join-steps {
+  display: grid;
+  gap: 2rem;
+  margin: 2.5rem 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: join-step;
+}
+
+@media (min-width: 860px) {
+  .join-steps {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.25rem;
+  }
+}
+
+.join-steps li {
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(245, 239, 223, 0.3);
+  counter-increment: join-step;
+}
+
+/* The step number, as a big italic figure in brass */
+.join-steps li::before {
+  content: counter(join-step);
+  display: block;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.75rem;
+  line-height: 1;
+  color: var(--brass);
+}
+
+.join-steps__title {
+  font-size: 1.6rem;
+}
+
+.join-steps p {
+  margin: 0.6rem 0 0;
+  color: var(--on-dark-soft);
+}
+
+/* ---------- e. MAKE YOUR GATHERED CARD ----------
+   A SIGNATURE MOMENT. The name box and buttons, and the card
+   itself (a <canvas>, drawn by gathered.js, section 14). */
+.js .card-maker {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .js .card-maker {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+}
+
+.card-maker__intro {
+  max-width: 30rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.card-maker__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.card-maker__input {
+  width: min(100%, 22rem);
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(35, 24, 21, 0.45);
+  border-radius: 0;
+  background: #fffaf0;
+  color: var(--brown);
+  font: inherit;
+  font-size: 1.1875rem;
+}
+
+.card-maker__input:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 2px;
+}
+
+.card-maker__buttons {
+  margin-top: 1.5rem;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.button--solid:disabled:hover {
+  background-color: var(--oxblood);
+}
+
+.card-maker__canvas {
+  display: block;
+  width: min(100%, 26rem);
+  height: auto;
+  margin-inline: auto;
+  box-shadow: 0 20px 45px rgba(35, 24, 21, 0.3);
+  rotate: -1.5deg;
+}
+
+/* ---------- f. FAQ (oxblood) ----------
+   Each question is a <details>: tap it to open the answer.
+   860px and up: the heading on the left, questions on the right. */
+.faq__inner {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 860px) {
+  .faq__inner {
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: start;
+  }
+}
+
+.faq__item {
+  border-bottom: 1px solid rgba(245, 239, 223, 0.25);
+}
+
+.faq__item:first-child {
+  border-top: 1px solid rgba(245, 239, 223, 0.25);
+}
+
+.faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: 1.1rem 0;
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.125rem;
+}
+
+.faq__question::-webkit-details-marker {
+  display: none;
+}
+
+/* The + / – sign (the same idea as the event cards) */
+.faq__toggle {
+  position: relative;
+  flex: 0 0 1rem;
+  height: 1rem;
+}
+
+.faq__toggle::before,
+.faq__toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--brass);
+}
+
+.faq__toggle::after {
+  rotate: 90deg;
+}
+
+.faq__item[open] .faq__toggle::after {
+  rotate: 0deg;
+}
+
+.faq__answer {
+  max-width: 38rem;
+  margin: 0;
+  padding: 0 0 1.4rem;
+  color: var(--on-dark-soft);
+}
+
+.faq__question:focus-visible {
+  outline-color: var(--cream);
 }

@@ -8,6 +8,8 @@
    - links             every link on the site
    - monthlyGatherings the dates (Home countdown and Events calendar)
    - experiences       the Experiences (Events)
+   - plans             the membership prices (Membership)
+   - faq               the questions and answers (Membership)
    - doorLaterLine     the Welcome door (Home)
    - conversationQuestions  the conversation cards (Home)
 ========================================================= */
@@ -99,6 +101,56 @@ const SITE = {
     Past Experiences drop off by themselves after their date.
   */
   experiences: [],
+
+  /*
+    MEMBERSHIP PLANS (Membership)
+    Prices from the website copy. One plan per { ... }.
+      name      the plan's name
+      price     the price, as shown
+      per       what the price is for, e.g. "a month" (or "")
+      worksOut  what it works out at per month
+  */
+  plans: [
+    { name: "Monthly", price: "₦10,000", per: "a month", worksOut: "₦10,000 / month" },
+    { name: "Two months", price: "₦18,000", per: "for two months", worksOut: "₦9,000 / month" },
+    { name: "Annual", price: "₦100,000", per: "a year", worksOut: "about ₦8,330 / month" },
+  ],
+
+  /*
+    FAQ (Membership)
+    Word for word from the copy. One question per { ... }.
+    To add one, copy a line and change the words.
+  */
+  faq: [
+    {
+      question: "Who is Gathered for?",
+      answer: "Adults aged 18 and over in Abuja who want to meet new people and try new things. Gathered is for everyone, men and women alike.",
+    },
+    {
+      question: "How do I join?",
+      answer: "Fill in our short membership application. Once we've reviewed it, we'll send you a payment link and then your welcome email.",
+    },
+    {
+      question: "Do I need to come with a friend?",
+      answer: "No. Gathered is built for people who want to make new ones.",
+    },
+    {
+      question: "Can I bring a friend?",
+      answer: "Yes. Members can buy plus-one tickets, and friends who aren't members can come as guests.",
+    },
+    {
+      question: "What happens at a Monthly Gathering?",
+      answer: "Small chops, drinks, good conversation and a few light activities to help people connect. There's no pressure to perform. Just come and meet people.",
+    },
+    {
+      question: "Where do gatherings happen?",
+      answer: "We share the venue with members and ticket holders before each event.",
+    },
+    {
+      question: "Can I get a refund?",
+      answer: "Memberships and Experience tickets aren't refundable. If you can't make an Experience, you can transfer your ticket to someone else. Just tell us their name at least 48 hours before the event.",
+    },
+  ],
 
   /*
     WELCOME DOOR (Home)
