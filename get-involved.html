@@ -96,49 +96,98 @@
       >
         <div class="container">
           <h1 id="page-title" class="page-header__title">Get <em>involved</em></h1>
-          <p class="dev-note">Step 7 fills in this page.</p>
         </div>
       </section>
 
       <!-- =====================================================
            VOLUNTEER  (cream)
+           Wording from "Volunteer with us" in the copy. The six
+           teams are the ones the copy names. The button's link
+           is volunteerForm in data.js.
       ====================================================== -->
       <section
         class="section section--cream"
         id="volunteer"
         aria-labelledby="volunteer-title"
       >
-        <div class="container">
-          <h2 id="volunteer-title" class="section-title">Volunteer <em>with us</em></h2>
-          <p class="dev-note">Step 7 adds the intro and the volunteer form button.</p>
+        <div class="container involved">
+          <div>
+            <h2 id="volunteer-title" class="section-title">Volunteer <em>with us</em></h2>
+            <p class="involved__text">
+              We're building our first volunteer team across partnerships,
+              community, events, design, content and social media. Most of
+              the work is remote, with occasional in-person meetups in Abuja.
+            </p>
+            <div class="button-row">
+              <a class="button button--solid" data-link="volunteerForm" target="_blank" rel="noopener">
+                Apply to volunteer
+              </a>
+            </div>
+          </div>
+
+          <ul class="teams" aria-label="The volunteer teams">
+            <li>Partnerships</li>
+            <li>Community</li>
+            <li>Events</li>
+            <li>Design</li>
+            <li>Content</li>
+            <li>Social media</li>
+          </ul>
         </div>
       </section>
 
       <!-- =====================================================
            PARTNER  (olive)
+           Wording from "Partner with us" in the copy. The button
+           opens an email (partnerEmail in data.js).
       ====================================================== -->
       <section
         class="section section--olive"
         id="partner"
         aria-labelledby="partner-title"
       >
-        <div class="container">
-          <h2 id="partner-title" class="section-title">Partner <em>with us</em></h2>
-          <p class="dev-note">Step 7 adds the intro and the email button.</p>
+        <div class="container involved">
+          <div>
+            <h2 id="partner-title" class="section-title">Partner <em>with us</em></h2>
+            <p class="involved__text">
+              Are you a brand, venue or business that wants to connect with
+              Abuja's social community? We'd love to work with you on
+              gatherings, experiences and collaborations.
+            </p>
+          </div>
+
+          <div class="partner__email">
+            <p class="eyebrow">Email us at</p>
+            <a class="partner__address" data-link="partnerEmail">gatheredabuja@gmail.com</a>
+            <div class="button-row">
+              <a class="button button--solid" data-link="partnerEmail">Email us</a>
+            </div>
+          </div>
         </div>
       </section>
 
       <!-- =====================================================
            SUGGESTIONS  (cream)
+           A button to the Tally suggestion form (suggestionForm
+           in data.js: a placeholder until the form is ready).
       ====================================================== -->
       <section
-        class="section section--cream"
+        class="section section--cream suggestions"
         id="suggestions"
         aria-labelledby="suggestions-title"
       >
-        <div class="container">
+        <div class="container suggestions__inner">
+          <span class="sticker sticker--star suggestions__star" aria-hidden="true">✦</span>
           <h2 id="suggestions-title" class="section-title">Share an <em>idea</em></h2>
-          <p class="dev-note">Step 7 adds the suggestion form button (placeholder link for now).</p>
+          <p class="involved__text">
+            <span class="draft">Have an idea for a gathering or an
+            Experience? Tell us.</span>
+          </p>
+          <div class="button-row">
+            <a class="button button--solid" data-link="suggestionForm" target="_blank" rel="noopener">
+              Share an idea
+            </a>
+          </div>
         </div>
       </section>
     </main>

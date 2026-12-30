@@ -20,6 +20,7 @@
    13. About page
    14. Events page
    15. Membership page
+   16. Get involved page
 
    MOVEMENT RULE: the page itself stays still (no fade-ins, no
    sliding menus, no lifting buttons). Movement is kept only for
@@ -3013,4 +3014,101 @@ h2 em {
 
 .faq__question:focus-visible {
   outline-color: var(--cream);
+}
+
+/* =========================================================
+   16. GET INVOLVED PAGE
+   a. Shared layout (volunteer and partner)
+   b. The volunteer teams
+   c. The partner email
+   d. Share an idea
+========================================================= */
+
+/* ---------- a. SHARED LAYOUT ----------
+   Phones: one under the other. 860px and up: side by side. */
+.involved {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 860px) {
+  .involved {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+}
+
+.involved__text {
+  max-width: 34rem;
+  margin: 1.5rem 0 2rem;
+  font-size: 1.1875rem;
+}
+
+.section--olive .involved__text {
+  color: var(--on-dark-soft);
+}
+
+/* ---------- b. THE VOLUNTEER TEAMS ----------
+   Small labels, like tags pinned to a board. */
+.teams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.teams li {
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(35, 24, 21, 0.35);
+  border-radius: 99px;
+  background-color: var(--cream-deep);
+  font-size: 0.9375rem;
+}
+
+/* Every third tag in light blue, for a little colour */
+.teams li:nth-child(3n + 1) {
+  background-color: var(--sky);
+  border-color: transparent;
+}
+
+/* ---------- c. THE PARTNER EMAIL ---------- */
+.partner__email .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.partner__address {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere; /* long address: can wrap on small phones */
+}
+
+.partner__address:hover {
+  color: var(--brass);
+}
+
+/* ---------- d. SHARE AN IDEA ----------
+   Centred, with a brass star sticker above the heading. */
+.suggestions__inner {
+  text-align: center;
+}
+
+.suggestions__inner .involved__text {
+  margin-inline: auto;
+}
+
+.suggestions__inner .button-row {
+  justify-content: center;
+}
+
+.suggestions__star {
+  position: static;
+  margin: 0 auto 1.25rem;
 }
