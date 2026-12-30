@@ -42,13 +42,11 @@ const SITE = {
 
     suggestionForm: "https://tally.so/r/4aL9Mk", // also embedded on Get involved
 
-    // PLACEHOLDERS: still to come
-
     // Paystack payment links: the "Pay" buttons (Membership)
-    paystackMonthly: null,
-    paystackTwoMonths: null,
-    paystackAnnual: null,
-    paystackFounding: null, // the founding member offer
+    paystackMonthly: "https://paystack.shop/pay/gathered-monthly",
+    paystackTwoMonths: "https://paystack.shop/pay/gathered-2months",
+    paystackAnnual: "https://paystack.shop/pay/gathered-annual",
+    paystackFounding: "https://paystack.shop/pay/gathered-founding", // the founding member offer
   },
 
   /*
