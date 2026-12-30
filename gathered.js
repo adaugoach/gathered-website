@@ -8,12 +8,12 @@
    2. Links from data.js
    3. Mobile menu
    4. Navigation shadow on scroll
-   5. Fade in as you scroll
-   6. Footer year
-   7. Start everything
+   5. Footer year
+   6. Start everything
 ========================================================= */
 
-/* Is the visitor's phone set to "reduce motion"? Later features check this. */
+/* Is the visitor's phone set to "reduce motion"? The signature
+   interactive moments (added in later steps) check this. */
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
@@ -118,8 +118,6 @@ function setUpMobileMenu() {
    4. NAVIGATION SHADOW ON SCROLL
    Adds a soft shadow under the sticky bar once you scroll a
    little, so it reads as floating above the page.
-   (Smooth scrolling to sections is done in CSS, see
-   "scroll-behavior" in gathered.css.)
 --------------------------------------------------------- */
 function setUpHeaderShadow() {
   const header = document.querySelector("#site-header");
@@ -136,39 +134,7 @@ function setUpHeaderShadow() {
 }
 
 /* ---------------------------------------------------------
-   5. FADE IN AS YOU SCROLL
-   Anything with class="reveal" fades up gently the first
-   time it comes into view. IntersectionObserver lets the
-   browser tell us when that happens, which is much lighter
-   than checking on every scroll.
---------------------------------------------------------- */
-function setUpReveals() {
-  const items = document.querySelectorAll(".reveal");
-
-  // Old browser, or reduce motion is on: just show everything.
-  if (!("IntersectionObserver" in window) || prefersReducedMotion) {
-    items.forEach((item) => item.classList.add("is-visible"));
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target); // only fade in once
-        }
-      });
-    },
-    // Start when 15% of the item is on screen
-    { threshold: 0.15 },
-  );
-
-  items.forEach((item) => observer.observe(item));
-}
-
-/* ---------------------------------------------------------
-   6. FOOTER YEAR
+   5. FOOTER YEAR
    Keeps the copyright year current automatically.
 --------------------------------------------------------- */
 function updateFooterYear() {
@@ -177,7 +143,7 @@ function updateFooterYear() {
 }
 
 /* ---------------------------------------------------------
-   7. START EVERYTHING
+   6. START EVERYTHING
    Both script tags use "defer", so this runs once the HTML
    has loaded.
 --------------------------------------------------------- */
@@ -185,5 +151,4 @@ setUpReviewMarks();
 fillInLinks();
 setUpMobileMenu();
 setUpHeaderShadow();
-setUpReveals();
 updateFooterYear();

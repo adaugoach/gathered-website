@@ -13,9 +13,12 @@
     6. Buttons
     7. Hero
     8. Footer
-    9. Fade in on scroll
-   10. Review marks (drafts and placeholders)
-   11. Reduce motion
+    9. Review marks (drafts and placeholders)
+   10. Reduce motion
+
+   MOVEMENT RULE: the page itself stays still (no fade-ins, no
+   sliding menus, no lifting buttons). Movement is kept only for
+   the signature interactive moments, and kept subtle.
 ========================================================= */
 
 /* =========================================================
@@ -46,7 +49,7 @@
   --section-space: clamp(4.5rem, 12vw, 8rem); /* top/bottom of sections */
   --nav-height: 64px;
 
-  /* Motion: one gentle easing curve used everywhere */
+  /* Motion: one gentle easing curve for the signature moments */
   --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
 
   /*
@@ -78,13 +81,6 @@ html {
   /* Stops section headings hiding under the sticky navigation */
   scroll-padding-top: var(--nav-height);
   -webkit-text-size-adjust: 100%;
-}
-
-/* Smooth scrolling to sections, only if the visitor hasn't asked for less motion */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
 }
 
 body {
@@ -174,7 +170,7 @@ h2 em {
   font-size: clamp(2.4rem, 8vw, 4.75rem);
 }
 
-/* Small label above a heading, e.g. "No. 02" */
+/* Small label above a heading, e.g. "First Saturday of every month" */
 .eyebrow {
   margin: 0 0 1rem;
   font-family: var(--font-sans);
@@ -248,7 +244,6 @@ h2 em {
   background-color: var(--cream);
   background-image: var(--linen);
   border-bottom: 1px solid rgba(35, 24, 21, 0.12);
-  transition: box-shadow 0.3s ease;
 }
 
 /* Added by gathered.js once you scroll a little */
@@ -305,7 +300,6 @@ h2 em {
   width: 100%;
   height: 1.5px;
   background: currentColor;
-  transition: transform 0.3s var(--ease);
 }
 
 .menu-button__icon span:first-child {
@@ -336,19 +330,12 @@ h2 em {
   background-color: var(--cream);
   background-image: var(--linen);
 
-  opacity: 0;
+  /* Hidden until the button is tapped; then it simply appears */
   visibility: hidden;
-  transform: translateY(-8px);
-  transition:
-    opacity 0.3s var(--ease),
-    transform 0.3s var(--ease),
-    visibility 0.3s;
 }
 
 .menu-open .nav-menu {
-  opacity: 1;
   visibility: visible;
-  transform: none;
 }
 
 .nav-links {
@@ -389,9 +376,7 @@ h2 em {
     padding: 0;
     overflow: visible;
     background: none;
-    opacity: 1;
     visibility: visible;
-    transform: none;
   }
 
   .nav-links {
@@ -443,14 +428,10 @@ h2 em {
   text-decoration: none;
   text-align: center;
   cursor: pointer;
+  /* Only the colour changes on hover: the button doesn't move */
   transition:
-    background-color 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s var(--ease);
-}
-
-.button:hover {
-  transform: translateY(-2px);
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .button--solid {
@@ -596,27 +577,7 @@ h2 em {
 }
 
 /* =========================================================
-   9. FADE IN ON SCROLL
-   Only hidden when JavaScript is running (the "js" class on
-   <html>), so nothing is ever lost if a script fails.
-   Uses only opacity and transform: the cheapest things for a
-   phone to animate.
-========================================================= */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.9s var(--ease),
-    transform 0.9s var(--ease);
-}
-
-.js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* =========================================================
-   10. REVIEW MARKS
+   9. REVIEW MARKS
    Only shown while showReviewMarks is true in data.js.
    - class="draft"     wording Claude drafted: please review
    - .is-placeholder   a link that's still to come
@@ -665,9 +626,10 @@ h2 em {
 }
 
 /* =========================================================
-   11. REDUCE MOTION
-   If the visitor's phone is set to "reduce motion", switch
-   off movement: things simply appear.
+   10. REDUCE MOTION
+   If the visitor's phone is set to "reduce motion", the
+   signature moments switch off their movement too: things
+   simply appear.
 ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -676,10 +638,5 @@ h2 em {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .js .reveal {
-    opacity: 1;
-    transform: none;
   }
 }
