@@ -45,8 +45,7 @@ const SITE = {
     // The application form: every "Apply to join" button (Membership)
     applyForm: "https://tally.so/r/NqLMYW",
 
-    // Paystack payment links. Not on the site any more: people get
-    // their payment link after sending the application form.
+    // Paystack payment links: the "Pay" buttons (Membership)
     paystackMonthly: "https://paystack.shop/pay/gathered-monthly",
     paystackTwoMonths: "https://paystack.shop/pay/gathered-2months",
     paystackAnnual: "https://paystack.shop/pay/gathered-annual",
@@ -102,9 +101,8 @@ const SITE = {
         ticketLink: null,
       },
 
-    While this list is empty, the Events page shows "New Experiences
-    are announced about two months ahead." and no Experience on the
-    calendar.
+    PLACEHOLDER: while this list is empty, the Events page shows one
+    "The next Experience: name, date and venue to come" card.
     Past Experiences drop off by themselves after their date.
   */
   experiences: [],
@@ -115,14 +113,14 @@ const SITE = {
       name      the plan's name
       perMonth  the price per month, shown large
       total     the total price, shown underneath
-      total     leave it out ("") when it would repeat perMonth
-      Every plan's "Apply to join" button opens applyForm (in links).
+      payLink   which Paystack link (in links, above) its "Pay"
+                button opens
     Write prices with commas: "₦10,000".
   */
   plans: [
-    { name: "Monthly", perMonth: "₦10,000 / month", total: "" },
-    { name: "Two months", perMonth: "₦9,000 / month", total: "₦18,000 for two months" },
-    { name: "Annual", perMonth: "₦8,333 / month", total: "₦100,000 a year" },
+    { name: "Monthly", perMonth: "₦10,000 / month", total: "₦10,000 a month", payLink: "paystackMonthly" },
+    { name: "Two months", perMonth: "₦9,000 / month", total: "₦18,000 for two months", payLink: "paystackTwoMonths" },
+    { name: "Annual", perMonth: "₦8,333 / month", total: "₦100,000 a year", payLink: "paystackAnnual" },
   ],
 
   /*

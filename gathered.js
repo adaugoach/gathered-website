@@ -547,8 +547,7 @@ function setUpScrollStory() {
    - Monthly Gatherings come from getMonthlyGatheringInMonth
      (section 7), the same rules as the Home countdown.
    - Experiences come from SITE.experiences in data.js. While
-     that list is empty, the line "New Experiences are
-     announced about two months ahead." (in events.html) stays.
+     that list is empty, one placeholder card is shown.
    - The cards go in two parts: Monthly Gathering and
      Experiences. They are <details> elements: the browser
      opens and closes them. Tapping a marked date opens its card.
@@ -594,6 +593,11 @@ function getUpcomingEvents(today) {
     events.push({ type: "experience", date: date, key: date ? getDateKey(date) : `experience-${index}`, ...experience });
   });
 
+  // No Experiences in data.js yet: one placeholder card
+  if (experiences.length === 0) {
+    events.push({ type: "experience", date: null, key: "experience-next", isPlaceholder: true });
+  }
+
   // Dated events first, earliest first; undated at the end
   events.sort((a, b) => {
     if (!a.date) return 1;
@@ -626,6 +630,16 @@ function makeEventCard(event) {
         <div><dt>Guests</dt><dd>₦15,000</dd></div>
       </dl>
       <a class="button button--solid" href="membership.html#plans">Become a member</a>`;
+  } else if (event.isPlaceholder) {
+    // PLACEHOLDER until the first Experience is in data.js
+    title = "The next Experience";
+    when = `<span class="draft">Name, date and venue to come</span>`;
+    body = `
+      <p>Something bigger to look forward to. Spots are limited, and we announce each one about two months ahead so you can plan for it.</p>
+      <dl class="event-card__facts">
+        <div><dt>Members</dt><dd>10% off Experience tickets, and first access before they open to everyone</dd></div>
+        <div><dt>Guests</dt><dd>Experiences are ticketed separately for everyone.</dd></div>
+      </dl>`;
   } else {
     // An Experience from data.js
     title = escapeHtml(event.name || "Experience");
@@ -681,16 +695,7 @@ function setUpComingUp() {
 
   // 1. The cards: Monthly Gatherings in one part, Experiences in the other
   monthlyCards.innerHTML = events.filter((event) => event.type === "monthly").map(makeEventCard).join("");
-  // No Experiences yet: the line already in events.html stays
-  const experienceEvents = events.filter((event) => event.type === "experience");
-  if (experienceEvents.length > 0) {
-    experienceCards.innerHTML = experienceEvents.map(makeEventCard).join("");
-    const label = document.querySelector("#experience-label");
-    if (label) label.hidden = false;
-  }
-  // The calendar key shows "Experience" only once one is in data.js
-  const experienceKey = document.querySelector("#calendar-key-experience");
-  if (experienceKey) experienceKey.hidden = (SITE.experiences || []).length === 0;
+  experienceCards.innerHTML = events.filter((event) => event.type === "experience").map(makeEventCard).join("");
 
   // 2. The calendar
   const daysElement = document.querySelector("#calendar-days");
@@ -882,8 +887,8 @@ function setUpLightbox() {
 /* ---------------------------------------------------------
    13. PLANS AND FAQ  (Membership)
    Builds the plan cards and the FAQ from data.js (SITE.plans
-   and SITE.faq). Each plan's "Apply to join" button gets the
-   application form link from SITE.links (see fillInLinks, section 2), so this
+   and SITE.faq). Each plan's "Pay" button gets its Paystack
+   link from SITE.links (see fillInLinks, section 2), so this
    runs before fillInLinks. Each FAQ question is a <details>: the
    browser opens and closes it, with no extra code.
 --------------------------------------------------------- */
@@ -896,8 +901,8 @@ function setUpPlansAndFaq() {
         <li class="plan">
           <h3 class="plan__name">${escapeHtml(plan.name)}</h3>
           <p class="plan__amount">${escapeHtml(plan.perMonth)}</p>
-          ${plan.total ? `<p class="plan__total">${escapeHtml(plan.total)}</p>` : ""}
-          <a class="button button--solid plan__pay" data-link="applyForm" target="_blank" rel="noopener">Apply to join</a>
+          <p class="plan__total">${escapeHtml(plan.total)}</p>
+          <a class="button button--solid plan__pay" data-link="${escapeHtml(plan.payLink)}" target="_blank" rel="noopener">Pay</a>
         </li>`,
       )
       .join("");
@@ -1481,7 +1486,7 @@ function setUpArchRow() {
    skip themselves.
 --------------------------------------------------------- */
 setUpReviewMarks();
-setUpPlansAndFaq(); // first: it makes "Apply to join" buttons that fillInLinks fills in
+setUpPlansAndFaq(); // first: it makes "Pay" buttons that fillInLinks fills in
 fillInLinks();
 setUpMobileMenu();
 setUpHeaderShadow();

@@ -2237,14 +2237,6 @@ h2 em {
   color: var(--on-dark-soft);
 }
 
-/* "New Experiences are announced about two months ahead."
-   until the first Experience is in data.js */
-.gather-part__none {
-  margin: 0;
-  max-width: 30rem;
-  font-size: 1.1875rem;
-}
-
 .gather-part__label {
   margin: 0 0 0.75rem;
   font-size: 0.75rem;
@@ -3000,7 +2992,7 @@ h2 em {
 /* Prices are in DM Sans, where the comma is easy to see */
 /* The price per month, large */
 .plan__amount {
-  margin: 1.25rem 0 1.5rem; /* room above the button when there's no total */
+  margin: 1.25rem 0 0;
   font-size: clamp(1.75rem, 5vw, 2.25rem);
   font-weight: 500;
   line-height: 1.1;
@@ -3008,7 +3000,7 @@ h2 em {
 
 /* The total, underneath */
 .plan__total {
-  margin: -1rem 0 1.5rem; /* tucks up under the price */
+  margin: 0.5rem 0 1.5rem;
   color: var(--brown-soft);
 }
 
