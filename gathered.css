@@ -767,10 +767,43 @@ h2 em {
 ========================================================= */
 
 /* ---------- a. WELCOME DOOR ----------
-   Hidden unless <html> has the class "door-open" (added by the
-   script in index.html's <head>, once per visit).
-   A SIGNATURE MOMENT: the two panels slide apart when the
-   visitor comes in. 0.9s must match DOOR_OPEN_TIME in gathered.js. */
+   Arriving at a members' club at night (inspiration 02 and 03).
+   Everything here is CSS gradients and shadows: no image files.
+
+   The parts, from the back to the front:
+   - the wall: dark walnut with moulded panels
+   - two brass wall lights (.sconce)
+   - the doorway: a wood frame, warm light inside, two doors
+   - the brass plaque on the left door
+   - the light through the gap and under the doors
+   - the flood of light when the doors open (.door-flood)
+
+   SIGNATURE MOMENT: the candlelight flickers very softly, and
+   "Come in" swings the doors open, floods the screen with warm
+   light and fades to the page, in 1.5s. DOOR_OPEN_TIME in
+   gathered.js must match. "Reduce motion" switches all of
+   this off (see the end of this section).
+
+   --door-w is the doors' width. It fits phones, big screens and
+   short landscape screens; most sizes below are worked out from it. */
+
+/* Warm colours used only by the door */
+.welcome-door {
+  --door-w: min(74vw, 22rem, calc((100svh - 16rem) / 1.91)); /* 1.91 = the doors (1.75) plus the plaque band (0.16) */
+  --walnut: #321d10;
+  --walnut-dark: #1a0e07;
+  /* The doors: warm brown wood (Potting Soil, inspiration 06), with
+     Java Brown (the site's --brown) for the darkest shadows.
+     Oxblood is only a faint glaze over the wood (--oxblood-hint). */
+  --door-wood: #4a2e27;
+  --door-wood-light: #5c3b31;
+  --door-wood-dark: #231815;
+  --oxblood-hint: rgba(77, 14, 18, 0.14);
+  --candle: #ffd99a;
+  --candle-deep: #f2a45a;
+  --shadow: rgba(18, 7, 3, 0.6); /* warm, not black */
+}
+
 .welcome-door {
   display: none;
 }
@@ -781,8 +814,22 @@ h2 em {
   z-index: 300;
   display: grid;
   place-items: center;
-  padding: var(--gutter);
+  overflow: hidden;
   color: var(--on-dark);
+
+  /* THE WALL, as layers (the first one is on top):
+     1. a soft dark edge all round, so the eye goes to the door
+     2. warm light from the doorway on the wall
+     3. moulded panels: a small SVG drawn in code, repeated
+     4. a faint vertical wood grain
+     5. the walnut colour */
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 45%, transparent 35%, rgba(10, 4, 2, 0.75) 100%),
+    radial-gradient(ellipse 45% 40% at 50% 50%, rgba(242, 164, 90, 0.14), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='300'%3E%3Crect x='16' y='20' width='148' height='260' fill='rgb(255,220,180)' fill-opacity='.018'/%3E%3Crect x='16' y='20' width='148' height='260' fill='none' stroke='rgb(10,4,2)' stroke-opacity='.55' stroke-width='3'/%3E%3Crect x='19' y='23' width='142' height='254' fill='none' stroke='rgb(255,215,170)' stroke-opacity='.07' stroke-width='1.5'/%3E%3C/svg%3E")
+      center / 180px 300px,
+    repeating-linear-gradient(90deg, rgba(255, 210, 160, 0.018) 0 2px, transparent 2px 7px, rgba(10, 4, 2, 0.05) 7px 9px, transparent 9px 13px),
+    linear-gradient(180deg, var(--walnut), var(--walnut-dark));
 }
 
 /* The page behind the door can't scroll while it's closed */
@@ -790,108 +837,290 @@ h2 em {
   overflow: hidden;
 }
 
-.welcome-door__panel {
+/* Door on top, words and buttons underneath */
+.door-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.75rem;
+  padding: 1.5rem var(--gutter);
+}
+
+/* Phones held sideways (short, wide screens): the words and
+   buttons go beside the door, so the door can be taller */
+@media (orientation: landscape) and (max-height: 560px) {
+  .welcome-door {
+    --door-w: calc((100svh - 4.5rem) / 1.91);
+  }
+
+  .door-stage {
+    flex-direction: row;
+    gap: clamp(2rem, 8vw, 5rem);
+  }
+}
+
+/* ---- The doorway and its wood frame ---- */
+.doorway {
+  position: relative;
+  width: calc(var(--door-w) + 1.5rem);
+  /* The frame: thicker at the top, where the plaque sits */
+  padding: calc(var(--door-w) * 0.16) 0.75rem 0;
+  border-radius: 3px 3px 0 0;
+  /* Darker than the doors (Java Brown tones), so they stand out */
+  background: linear-gradient(90deg, #140d0b, #31221c 12%, #231815 50%, #31221c 88%, #140d0b);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 215, 170, 0.12), /* lit top edge of the frame */
+    inset 0 0 0 1px rgba(10, 4, 2, 0.6),
+    0 0 0 3px #1a0c06, /* a dark line, then a thin moulding */
+    0 0 0 4px rgba(255, 215, 170, 0.08),
+    0 30px 60px var(--shadow);
+}
+
+.doorway__opening {
+  position: relative;
+  aspect-ratio: 1 / 1.75;
+  perspective: 1400px; /* gives the doors depth as they swing */
+  background: #0d0503;
+}
+
+/* The warm room behind, seen through the gaps (and fully once open) */
+.doorway__light {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 55%, #fff1d1, var(--candle) 35%, var(--candle-deep) 75%, #b5652c);
+}
+
+/* ---- The two doors ---- */
+.door-leaf {
+  position: absolute;
+  top: 0;
+  bottom: 5px; /* the gap under the door, where the light shows */
+  width: calc(50% - 1.5px); /* leaves a 3px gap in the middle */
+  /* Brown wood: a faint oxblood glaze, a visible grain, lighter in
+     the middle of each door and darker towards the edges */
+  background:
+    linear-gradient(var(--oxblood-hint), var(--oxblood-hint)),
+    repeating-linear-gradient(90deg, rgba(255, 215, 180, 0.035) 0 1px, transparent 1px 4px, rgba(35, 24, 21, 0.12) 4px 5px, transparent 5px 9px),
+    linear-gradient(90deg, var(--door-wood-dark), var(--door-wood) 22%, var(--door-wood-light) 55%, var(--door-wood) 85%, var(--door-wood-dark));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 190, 140, 0.07),
+    inset 0 -1.5rem 2rem rgba(18, 7, 3, 0.45);
+  transition: transform 1s cubic-bezier(0.5, 0.05, 0.25, 1);
+  will-change: transform;
+}
+
+.door-leaf--left {
+  left: 0;
+  transform-origin: left center; /* the hinges */
+}
+
+.door-leaf--right {
+  right: 0;
+  transform-origin: right center;
+}
+
+/* The candlelight catching each door's inner edge */
+.door-leaf::after {
+  content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 50.5%; /* a hair over half, so no gap shows in the middle */
-  background-color: var(--brown);
-  background-image:
-    radial-gradient(
-      ellipse 90% 50% at 100% 30%,
-      rgba(184, 146, 90, 0.22),
-      transparent 70%
-    ),
-    var(--linen-dark);
-  transition: transform 0.9s var(--ease);
+  width: 18%;
+  pointer-events: none;
 }
 
-.welcome-door__panel--left {
-  left: 0;
-}
-
-.welcome-door__panel--right {
+.door-leaf--left::after {
   right: 0;
-  transform: scaleX(-1); /* mirrors the candlelight glow */
+  background: linear-gradient(270deg, rgba(255, 190, 110, 0.2), transparent);
 }
 
-/* A thin brass frame on each panel, like a panelled door */
-.welcome-door__panel::before {
-  content: "";
-  position: absolute;
-  inset: 1.25rem 1.25rem 1.25rem 1.25rem;
-  border: 1px solid rgba(184, 146, 90, 0.45);
+.door-leaf--right::after {
+  left: 0;
+  background: linear-gradient(90deg, rgba(255, 190, 110, 0.2), transparent);
 }
 
-/* A small brass handle on the middle edge of each panel,
-   low enough to stay clear of the welcome text */
-.welcome-door__panel::after {
-  content: "";
+/* Raised panels: lit from the top left, in shadow at the bottom
+   right, with a sunken moulding all round */
+.door-leaf__panel {
   position: absolute;
-  top: 78%;
-  right: 2.25rem;
-  width: 4px;
-  height: 3.5rem;
+  left: 15%;
+  right: 15%;
   border-radius: 2px;
-  background: var(--brass);
+  background:
+    linear-gradient(var(--oxblood-hint), var(--oxblood-hint)),
+    linear-gradient(150deg, var(--door-wood-light), var(--door-wood) 45%, #33201b);
+  box-shadow:
+    0 0 0 3px var(--door-wood-dark), /* the sunken groove */
+    0 0 0 4px rgba(255, 190, 140, 0.1), /* light catching its edge */
+    inset 2px 2px 0 rgba(255, 205, 165, 0.14),
+    inset -2px -2px 0 rgba(35, 24, 21, 0.6),
+    inset 0 0 0 calc(var(--door-w) * 0.035) rgba(255, 200, 160, 0.03); /* bevel */
 }
 
-/* Opening: the panels slide out to the sides */
-.welcome-door.is-opening .welcome-door__panel--left {
-  transform: translateX(-100%);
+.door-leaf__panel--top {
+  top: 6%;
+  height: 46%;
 }
 
-.welcome-door.is-opening .welcome-door__panel--right {
-  transform: scaleX(-1) translateX(-100%);
+.door-leaf__panel--bottom {
+  top: 59%;
+  bottom: 5%;
 }
 
+/* Brass bar handles near the middle of the pair */
+.door-leaf__handle {
+  position: absolute;
+  top: 43%;
+  width: calc(var(--door-w) * 0.026);
+  height: 21%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #6b4c22, #f0d9a6 40%, #b8925a 62%, #5e421c);
+  box-shadow:
+    3px 4px 6px var(--shadow),
+    0 0 10px rgba(255, 200, 120, 0.15);
+}
+
+.door-leaf--left .door-leaf__handle {
+  right: 9%;
+}
+
+.door-leaf--right .door-leaf__handle {
+  left: 9%;
+}
+
+/* ---- The brass plaque, centred on the frame above the doors ---- */
+.door-plaque {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--door-w) * 0.08);
+  left: 50%;
+  translate: -50% -50%;
+  margin: 0;
+  padding: 0.5em 0.85em 0.45em 1.05em; /* a little more on the left, to
+                                          balance the letter spacing */
+  border-radius: 2px;
+  /* Polished brass, with a tiny screw at each end */
+  background:
+    radial-gradient(circle at 0.4em 50%, #5e421c 0 0.11em, transparent 0.13em),
+    radial-gradient(circle at calc(100% - 0.4em) 50%, #5e421c 0 0.11em, transparent 0.13em),
+    linear-gradient(180deg, #f1dba8, #c9a465 42%, #a67c40 58%, #d8b97c);
+  box-shadow:
+    0 2px 4px var(--shadow),
+    inset 0 0 0 1px rgba(255, 240, 200, 0.35);
+  color: #3a2410; /* engraved letters */
+  font-family: var(--font-serif);
+  font-size: calc(var(--door-w) * 0.05);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 rgba(255, 238, 200, 0.55);
+  white-space: nowrap;
+}
+
+/* ---- Light through the gap and under the doors ---- */
+.doorway__seam-glow {
+  position: absolute;
+  top: 0;
+  bottom: 5px;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: #ffdca3;
+  box-shadow:
+    0 0 5px 1px rgba(255, 196, 120, 0.6),
+    0 0 22px 5px rgba(242, 164, 90, 0.22);
+  animation: candle-flicker 3.4s ease-in-out infinite;
+  transition: opacity 0.3s ease;
+}
+
+/* The stone step in front of the doors */
+.doorway__threshold {
+  position: absolute;
+  left: -0.75rem;
+  right: -0.75rem;
+  bottom: -0.6rem;
+  height: 0.6rem;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #5b4433, #2a1b11);
+  box-shadow: 0 4px 10px var(--shadow);
+}
+
+/* Light spilling out on the floor under the doors */
+.doorway__floor-glow {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  bottom: -3.5rem;
+  height: 3.5rem;
+  background: radial-gradient(ellipse 45% 70% at 50% 0%, rgba(255, 196, 115, 0.5), rgba(242, 164, 90, 0.15) 45%, transparent 75%);
+  pointer-events: none;
+  animation: candle-flicker 4.3s ease-in-out -1.2s infinite;
+}
+
+/* ---- The brass wall lights ---- */
+.sconce {
+  position: absolute;
+  top: 26%;
+  width: 0.7rem;
+  height: 2.6rem;
+  border-radius: 3px;
+  /* A ribbed glass shade lit from inside, with a brass cap and base */
+  background:
+    linear-gradient(180deg, #b8925a 0 4px, transparent 4px calc(100% - 4px), #b8925a calc(100% - 4px)),
+    repeating-linear-gradient(90deg, rgba(255, 245, 220, 0.9) 0 2px, rgba(255, 200, 130, 0.85) 2px 3px),
+    #ffd99a;
+  box-shadow: 0 0 12px 3px rgba(255, 200, 120, 0.45);
+}
+
+/* The pool of light each one throws on the wall */
+.sconce::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 9rem;
+  height: 12rem;
+  translate: -50% -50%;
+  background: radial-gradient(ellipse at center, rgba(255, 190, 110, 0.2), transparent 65%);
+  pointer-events: none;
+  animation: candle-flicker 5.1s ease-in-out -2s infinite;
+}
+
+.sconce--left {
+  right: calc(100% + clamp(1rem, 5vw, 3.5rem));
+}
+
+.sconce--right {
+  left: calc(100% + clamp(1rem, 5vw, 3.5rem));
+}
+
+/* A very soft, uneven flicker, like a candle */
+@keyframes candle-flicker {
+  0%, 100% { opacity: 1; }
+  18% { opacity: 0.86; }
+  32% { opacity: 0.97; }
+  47% { opacity: 0.9; }
+  63% { opacity: 1; }
+  78% { opacity: 0.88; }
+}
+
+/* ---- Words and buttons ---- */
 .welcome-door__content {
-  position: relative; /* sits above the panels */
-  max-width: 26rem;
+  position: relative;
+  max-width: 24rem;
   text-align: center;
   transition: opacity 0.3s ease;
 }
 
-.welcome-door.is-opening .welcome-door__content {
-  opacity: 0;
-}
-
-/* The round "G", like the monogram on the welcome sign */
-.welcome-door__monogram {
-  display: inline-grid;
-  place-items: center;
-  width: 4.5rem;
-  height: 4.5rem;
-  margin-bottom: 1.5rem;
-  border: 1px solid var(--brass);
-  border-radius: 50%;
-  color: var(--brass);
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  line-height: 1;
-}
-
-.welcome-door__title {
-  font-size: 1.125rem;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.welcome-door__name {
-  display: block;
-  margin-top: 0.4rem;
-  font-size: clamp(2.1rem, 10vw, 4.5rem);
-  letter-spacing: 0.1em;
-  margin-right: -0.1em; /* balances the space after the last letter */
-}
-
 .welcome-door__line {
-  margin: 1.25rem 0 2.25rem;
+  margin: 0 0 1.5rem;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.25rem;
-  color: var(--on-dark-soft);
+  color: rgba(255, 236, 205, 0.88);
 }
 
 .welcome-door__buttons {
@@ -917,15 +1146,83 @@ h2 em {
   background-color: var(--cream);
 }
 
+.welcome-door .button--outline {
+  color: rgba(255, 236, 205, 0.92);
+}
+
 /* The playful "Maybe later" line. min-height stops the buttons
-   jumping up and down when it appears. */
+   jumping when it appears. */
 .welcome-door__later {
-  min-height: 3.5rem;
-  margin: 1.5rem 0 0;
+  min-height: 1.75rem;
+  margin: 1rem 0 0;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.125rem;
   color: var(--brass);
+}
+
+/* ---- Opening: added by gathered.js when "Come in" is tapped ----
+   0.0s  the words fade, the doors start to swing inward
+   0.5s  warm light starts flooding out of the doorway
+   1.0s  the doors are open
+   1.1–1.5s  the whole door scene fades, showing the Home page */
+.welcome-door.is-opening .door-leaf--left {
+  transform: rotateY(100deg);
+}
+
+.welcome-door.is-opening .door-leaf--right {
+  transform: rotateY(-100deg);
+}
+
+.welcome-door.is-opening .welcome-door__content,
+.welcome-door.is-opening .doorway__seam-glow {
+  opacity: 0;
+}
+
+/* The flicker would otherwise keep the gap's light line showing */
+.welcome-door.is-opening .doorway__seam-glow {
+  animation: none;
+}
+
+.door-flood {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 150vmax;
+  height: 150vmax;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3da 0%, rgba(255, 222, 165, 0.95) 22%, rgba(245, 200, 140, 0.6) 45%, transparent 70%);
+  opacity: 0;
+  scale: 0.15;
+  pointer-events: none;
+  transition:
+    opacity 0.6s ease-in 0.5s,
+    scale 0.7s ease-in 0.5s;
+}
+
+.welcome-door.is-opening .door-flood {
+  opacity: 1;
+  scale: 1.6;
+}
+
+.door-open .welcome-door {
+  transition: opacity 0.4s ease;
+}
+
+.welcome-door.is-opening {
+  opacity: 0;
+  transition-delay: 1.1s;
+}
+
+/* Reduce motion: no flicker, and no swing (gathered.js simply
+   removes the door) */
+@media (prefers-reduced-motion: reduce) {
+  .doorway__seam-glow,
+  .doorway__floor-glow,
+  .sconce::after {
+    animation: none;
+  }
 }
 
 /* ---------- b. HERO LINE ---------- */
@@ -996,9 +1293,8 @@ h2 em {
 }
 
 /* ---------- d. COUNTDOWN ----------
-   A cream "calendar page" card on the olive section.
-   A SIGNATURE MOMENT: the number of days counts up once,
-   when the card comes into view. */
+   A cream "calendar page" card on the olive section. It's still:
+   gathered.js simply fills in the date and the number of days. */
 .countdown__inner {
   display: grid;
   gap: 3rem;
@@ -1076,7 +1372,7 @@ h2 em {
   font-family: var(--font-serif);
   font-size: 2.5rem;
   line-height: 1;
-  font-variant-numeric: tabular-nums; /* digits don't jiggle while counting */
+  font-variant-numeric: tabular-nums; /* figures of even width, like a printed calendar */
 }
 
 .countdown__unit {

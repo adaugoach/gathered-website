@@ -156,7 +156,7 @@ function updateFooterYear() {
    While the door is shown, the page behind it is "inert":
    it can't be tapped or reached with the keyboard.
 --------------------------------------------------------- */
-const DOOR_OPEN_TIME = 900; // ms: must match the 0.9s in gathered.css (12a)
+const DOOR_OPEN_TIME = 1500; // ms: must match the 1.5s opening in gathered.css (12a)
 const DOOR_LATER_PAUSE = 2200; // ms the playful line shows before the door opens
 
 function setUpWelcomeDoor() {
@@ -209,11 +209,8 @@ function setUpWelcomeDoor() {
   comeInButton.addEventListener("click", letVisitorIn);
 
   laterButton.addEventListener("click", () => {
-    // Show the playful line (marked DRAFT while review marks are on)
-    const line = document.createElement("span");
-    line.className = "draft";
-    line.textContent = SITE.doorLaterLine;
-    laterLine.replaceChildren(line);
+    // Show the playful line from data.js
+    laterLine.textContent = SITE.doorLaterLine;
 
     laterButton.hidden = true;
     comeInButton.focus();
@@ -246,43 +243,113 @@ function setUpWelcomeDoor() {
 /* ---------------------------------------------------------
    7. COUNTDOWN TO THE NEXT MONTHLY GATHERING  (Home)
    The Monthly Gathering is on the first Saturday of every
-   month, so the next date is worked out automatically.
-   If today IS the first Saturday, it shows "Today".
-   The number of days counts up once when the card comes
-   into view (unless "reduce motion" is on).
+   month, so the next date is worked out automatically, using
+   the settings in data.js (SITE.monthlyGatherings):
+   - nothing before the start date
+   - months listed in "skip" are left out
+   - months listed in "changes" use that date instead
+   If today IS the day, it shows "Today".
+   (The Events calendar in a later step will use the same
+   getNextMonthlyGathering function, so both always agree.)
 --------------------------------------------------------- */
 
-// Returns the date of the next first Saturday, from today on.
-function getNextFirstSaturday(today) {
+// Turns "2027-02-06" into a date (at midnight, local time).
+// Returns null if the text isn't a real date, so a typo in
+// data.js can't break the page.
+function parseDate(text) {
+  const parts = String(text).split("-").map(Number);
+  const [year, month, day] = parts;
+  const date = new Date(year, month - 1, day);
+  const isRealDate =
+    parts.length === 3 && date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+  return isRealDate ? date : null;
+}
+
+// The first Saturday of a month (month: 0 = January ... 11 = December)
+function getFirstSaturday(year, month) {
+  const firstOfMonth = new Date(year, month, 1);
+  // getDay(): Sunday = 0 ... Saturday = 6
+  const daysToSaturday = (6 - firstOfMonth.getDay() + 7) % 7;
+  return new Date(year, month, 1 + daysToSaturday);
+}
+
+// "2027-02" style label for a month, to match data.js
+function getMonthKey(year, month) {
+  return `${year}-${String(month + 1).padStart(2, "0")}`;
+}
+
+// Returns { date, days } for the next Monthly Gathering from today
+// on, or null if there isn't one in the next two years (for
+// example, if every month is skipped).
+function getNextMonthlyGathering(today) {
+  const settings = SITE.monthlyGatherings || {};
+  const skip = settings.skip || [];
+  const changes = settings.changes || {};
+  const startDate = parseDate(settings.startDate) || new Date(0);
+
   // Start of today (midnight), so the time of day doesn't matter
   const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
-  // Look at this month first, then next month
-  for (let monthsAhead = 0; monthsAhead <= 1; monthsAhead++) {
-    const firstOfMonth = new Date(start.getFullYear(), start.getMonth() + monthsAhead, 1);
-    // getDay(): Sunday = 0 ... Saturday = 6
-    const daysToSaturday = (6 - firstOfMonth.getDay() + 7) % 7;
-    const firstSaturday = new Date(
-      firstOfMonth.getFullYear(),
-      firstOfMonth.getMonth(),
-      1 + daysToSaturday,
-    );
+  // Check month by month, beginning with whichever is later:
+  // this month, or the month of the start date
+  const from = start > startDate ? start : startDate;
 
-    if (firstSaturday >= start) {
+  for (let monthsAhead = 0; monthsAhead < 24; monthsAhead++) {
+    // The month we're checking. (Date() turns "month 13" into
+    // February of the next year, so this works across new year.)
+    const monthStart = new Date(from.getFullYear(), from.getMonth() + monthsAhead, 1);
+    const year = monthStart.getFullYear();
+    const month = monthStart.getMonth();
+    const key = getMonthKey(year, month);
+
+    if (skip.includes(key)) continue;
+
+    let date = getFirstSaturday(year, month);
+    if (changes[key]) {
+      const changed = parseDate(changes[key]);
+      if (changed) {
+        date = changed;
+      } else {
+        console.warn(`data.js: "${changes[key]}" for ${key} isn't a date like "2027-05-08", so the first Saturday is used.`);
+      }
+    }
+
+    if (date >= startDate && date >= start) {
       // Whole days between the two dates (Math.round copes with
       // clocks changing for summer time in some countries)
-      const days = Math.round((firstSaturday - start) / (1000 * 60 * 60 * 24));
-      return { date: firstSaturday, days: days };
+      const days = Math.round((date - start) / (1000 * 60 * 60 * 24));
+      return { date: date, days: days };
     }
   }
+
+  return null;
 }
 
 function setUpCountdown() {
   const numberElement = document.querySelector("#countdown-number");
   if (!numberElement) return; // not on this page
 
-  const next = getNextFirstSaturday(new Date());
-  const monthName = next.date.toLocaleDateString("en-GB", { month: "long" });
+  const dayElement = document.querySelector("#countdown-day");
+  const monthElement = document.querySelector("#countdown-month");
+  const weekdayElement = document.querySelector("#countdown-weekday");
+  const unitElement = document.querySelector("#countdown-unit");
+  const sentenceElement = document.querySelector("#countdown-sentence");
+
+  const next = getNextMonthlyGathering(new Date());
+
+  // No date found: say so, instead of showing a wrong one
+  if (!next) {
+    weekdayElement.textContent = "Next date";
+    dayElement.textContent = "–";
+    monthElement.textContent = "coming soon";
+    numberElement.textContent = "";
+    unitElement.textContent = "";
+    sentenceElement.textContent = "The date of the next Monthly Gathering is coming soon.";
+    return;
+  }
+
+  const weekday = next.date.toLocaleDateString("en-GB", { weekday: "long" });
+  const monthAndYear = next.date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
   const longDate = next.date.toLocaleDateString("en-GB", {
     weekday: "long",
     day: "numeric",
@@ -290,13 +357,11 @@ function setUpCountdown() {
     year: "numeric",
   });
 
-  document.querySelector("#countdown-day").textContent = next.date.getDate();
-  document.querySelector("#countdown-month").textContent = monthName;
+  // A changed date might not be a Saturday, so the weekday is filled in too
+  weekdayElement.textContent = weekday;
+  dayElement.textContent = next.date.getDate();
+  monthElement.textContent = monthAndYear;
 
-  const unitElement = document.querySelector("#countdown-unit");
-  const sentenceElement = document.querySelector("#countdown-sentence");
-
-  // Today: no number to count, just "Today"
   if (next.days === 0) {
     numberElement.textContent = "Today";
     unitElement.textContent = "";
@@ -304,39 +369,11 @@ function setUpCountdown() {
     return;
   }
 
+  numberElement.textContent = next.days;
   unitElement.textContent = next.days === 1 ? "day to go" : "days to go";
   sentenceElement.textContent = `The next Monthly Gathering is on ${longDate}, in ${next.days} ${
     next.days === 1 ? "day" : "days"
   }.`;
-
-  // No counting: just show the number
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-    numberElement.textContent = next.days;
-    return;
-  }
-
-  // Count up from 0, once, when the card scrolls into view
-  numberElement.textContent = "0";
-  const card = numberElement.closest(".countdown__card");
-
-  const observer = new IntersectionObserver((entries) => {
-    if (!entries[0].isIntersecting) return;
-    observer.disconnect(); // only once
-
-    const duration = 800; // ms
-    const startTime = performance.now();
-
-    function step(now) {
-      const progress = Math.min((now - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // starts quick, ends gently
-      numberElement.textContent = Math.round(eased * next.days);
-      if (progress < 1) requestAnimationFrame(step);
-    }
-
-    requestAnimationFrame(step);
-  });
-
-  observer.observe(card);
 }
 
 /* ---------------------------------------------------------

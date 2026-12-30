@@ -59,9 +59,14 @@
   <body>
     <!-- =====================================================
          WELCOME DOOR  (Home only, once per visit)
-         Two dark door panels with a welcome in the middle.
-         "Come in" opens the doors. "Maybe later" shows a
-         playful line, then lets the visitor in anyway.
+         Arriving at a members' club at night: a dark panelled
+         wall with two brass wall lights, and a pair of oxblood
+         doors with warm candlelight showing through the gap
+         and underneath. "Come in" swings the doors open.
+         "Maybe later" shows a playful line, then lets the
+         visitor in anyway.
+         Everything is drawn with CSS (gathered.css, 12a): no
+         image files to download.
          Hidden unless the little script in <head> added
          "door-open" (so without JavaScript, there's no door).
          The behaviour is in gathered.js, section 6.
@@ -73,31 +78,67 @@
       aria-modal="true"
       aria-labelledby="door-title"
     >
-      <div class="welcome-door__panel welcome-door__panel--left" aria-hidden="true"></div>
-      <div class="welcome-door__panel welcome-door__panel--right" aria-hidden="true"></div>
+      <div class="door-stage">
+        <!-- The doorway: frame, light inside, and the two doors -->
+        <div class="doorway">
+          <!-- Brass wall lights either side (only for looks) -->
+          <span class="sconce sconce--left" aria-hidden="true"></span>
+          <span class="sconce sconce--right" aria-hidden="true"></span>
 
-      <div class="welcome-door__content">
-        <span class="welcome-door__monogram" aria-hidden="true">G</span>
-        <h2 class="welcome-door__title" id="door-title">
-          Welcome to <span class="welcome-door__name">Gathered</span>
-        </h2>
-        <!-- From the welcome sign at the Sunday Lunch Table -->
-        <p class="welcome-door__line">
-          <span class="draft">You're in good company.</span>
-        </p>
+          <!-- The brass plaque, centred on the frame above both doors.
+               It's also the door's title for screen readers
+               ("Welcome to Gathered"). -->
+          <h2 class="door-plaque" id="door-title">
+            <span class="visually-hidden">Welcome to </span>Gathered
+          </h2>
 
-        <div class="welcome-door__buttons">
-          <button class="button button--solid" type="button" id="door-come-in">
-            Come in
-          </button>
-          <button class="button button--outline" type="button" id="door-later">
-            Maybe later
-          </button>
+          <div class="doorway__opening">
+            <!-- The warm room behind the doors, seen through the gaps -->
+            <span class="doorway__light" aria-hidden="true"></span>
+
+            <div class="door-leaf door-leaf--left" aria-hidden="true">
+              <span class="door-leaf__panel door-leaf__panel--top"></span>
+              <span class="door-leaf__panel door-leaf__panel--bottom"></span>
+              <span class="door-leaf__handle"></span>
+            </div>
+
+            <div class="door-leaf door-leaf--right" aria-hidden="true">
+              <span class="door-leaf__panel door-leaf__panel--top"></span>
+              <span class="door-leaf__panel door-leaf__panel--bottom"></span>
+              <span class="door-leaf__handle"></span>
+            </div>
+
+            <!-- Candlelight glowing through the gap between the doors -->
+            <span class="doorway__seam-glow" aria-hidden="true"></span>
+          </div>
+
+          <!-- The step, and the light spilling out under the doors -->
+          <span class="doorway__threshold" aria-hidden="true"></span>
+          <span class="doorway__floor-glow" aria-hidden="true"></span>
         </div>
 
-        <!-- Shown after "Maybe later". Read out by screen readers. -->
-        <p class="welcome-door__later" id="door-later-line" aria-live="polite"></p>
+        <div class="welcome-door__content">
+          <!-- From the welcome sign at the Sunday Lunch Table -->
+          <p class="welcome-door__line">
+            You're in good company.
+          </p>
+
+          <div class="welcome-door__buttons">
+            <button class="button button--solid" type="button" id="door-come-in">
+              Come in
+            </button>
+            <button class="button button--outline" type="button" id="door-later">
+              Maybe later
+            </button>
+          </div>
+
+          <!-- Shown after "Maybe later". Read out by screen readers. -->
+          <p class="welcome-door__later" id="door-later-line" aria-live="polite"></p>
+        </div>
       </div>
+
+      <!-- The warm light that floods out when the doors open -->
+      <span class="door-flood" aria-hidden="true"></span>
     </div>
 
     <!-- =====================================================
@@ -230,9 +271,10 @@
 
       <!-- =====================================================
            COUNTDOWN  (olive)
-           gathered.js (section 7) works out the next first
-           Saturday of the month and fills in the date and the
-           number of days. Nothing to update by hand.
+           gathered.js (section 7) works out the next Monthly
+           Gathering and fills in the date and the number of days.
+           To change the start date, skip a month or move a date,
+           edit monthlyGatherings in data.js.
       ====================================================== -->
       <section
         class="section section--olive countdown"
@@ -263,7 +305,7 @@
             <p class="visually-hidden" id="countdown-sentence"></p>
 
             <p class="countdown__date" aria-hidden="true">
-              <span class="countdown__weekday">Saturday</span>
+              <span class="countdown__weekday" id="countdown-weekday">Saturday</span>
               <span class="countdown__day" id="countdown-day">–</span>
               <span class="countdown__month" id="countdown-month">–</span>
             </p>
@@ -361,7 +403,7 @@
               Conversation <em>cards</em>
             </h2>
             <p class="cards__intro">
-              <span class="draft">Tap the deck to draw a question.</span>
+              Tap the deck to draw a question.
             </p>
           </div>
 

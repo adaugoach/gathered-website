@@ -42,12 +42,34 @@ const SITE = {
   },
 
   /*
+    MONTHLY GATHERINGS (the countdown on Home)
+    They're on the first Saturday of every month, worked out
+    automatically. Dates are written year-month-day: "2027-02-06".
+
+    startDate  the first Monthly Gathering. Nothing before it.
+
+    skip       months with no Monthly Gathering, written
+               year-month. Example: skip: ["2027-04"]
+               For more than one: skip: ["2027-04", "2027-08"]
+
+    changes    a different date for one month. On the left, the
+               month; on the right, the new date. Example:
+                 changes: {
+                   "2027-05": "2027-05-08",
+                 },
+  */
+  monthlyGatherings: {
+    startDate: "2027-02-06",
+    skip: [],
+    changes: {},
+  },
+
+  /*
     WELCOME DOOR (Home)
     The playful line shown when someone taps "Maybe later".
     After it appears, the door opens by itself a moment later.
-    DRAFT: built from "No pressure, no agenda" in the copy.
   */
-  doorLaterLine: "No pressure, no agenda. We'll let you in anyway.",
+  doorLaterLine: "No pressure. We saved you a seat anyway.",
 
   /*
     CONVERSATION CARDS (Home)
