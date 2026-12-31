@@ -47,7 +47,7 @@ const SITE = {
 
     // Paystack payment links: the "Pay" buttons (Membership)
     paystackMonthly: "https://paystack.shop/pay/gathered-monthly",
-    paystackTwoMonths: "https://paystack.shop/pay/gathered-2months",
+    paystackQuarterly: "https://paystack.shop/pay/gathered-quarterly",
     paystackAnnual: "https://paystack.shop/pay/gathered-annual",
     paystackFounding: "https://paystack.shop/pay/gathered-founding", // the founding member offer
   },
@@ -119,7 +119,7 @@ const SITE = {
   */
   plans: [
     { name: "Monthly", perMonth: "₦10,000 / month", total: "₦10,000 a month", payLink: "paystackMonthly" },
-    { name: "Two months", perMonth: "₦9,000 / month", total: "₦18,000 for two months", payLink: "paystackTwoMonths" },
+    { name: "Quarterly", perMonth: "₦8,667 / month", total: "₦26,000 every 3 months", payLink: "paystackQuarterly" },
     { name: "Annual", perMonth: "₦8,333 / month", total: "₦100,000 a year", payLink: "paystackAnnual" },
   ],
 
@@ -150,7 +150,7 @@ const SITE = {
     },
     {
       question: "What happens at a Monthly Gathering?",
-      answer: "Small chops, drinks, good conversation and a few light activities to help people connect. There's no pressure to perform. Just come and meet people.",
+      answer: "Finger foods, drinks, good conversation and a few light activities to help people connect. There's no pressure to perform. Just come and meet people.",
     },
     {
       question: "Where do gatherings happen?",
@@ -179,7 +179,7 @@ const SITE = {
     Adaugo's 15 lines.
   */
   cardLines: [
-    "Came for the small chops. Stayed for the people.",
+    "Came for the finger foods. Stayed for the people.",
     "Showed up alone. Left with a table.",
     "Strangers at 7. Group chat by 10.",
     "Talks to strangers. On purpose.",

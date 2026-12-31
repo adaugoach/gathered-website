@@ -623,7 +623,7 @@ function makeEventCard(event) {
     title = "The Monthly Gathering";
     when = formatLongDate(event.date);
     body = `
-      <p>A relaxed meetup with small chops, drinks and a few light activities to get people talking. No pressure, no agenda.</p>
+      <p>A relaxed meetup with finger foods, drinks and a few light activities to get people talking. No pressure, no agenda.</p>
       <dl class="event-card__facts">
         <div><dt>Where</dt><dd>We share the venue with members and ticket holders before each event.</dd></div>
         <div><dt>Members</dt><dd>Included</dd></div>
